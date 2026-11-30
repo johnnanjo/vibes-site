@@ -41,5 +41,5 @@ vibesbilliards.com（VIBES BILLIARDS）の中身は、すべてこのリポジ�
 
 
 ## 大会データを壊さないための決まり（2026-11-30）
-- `data/tournaments.json`・`data/shops.json`・`data/articles.json` は**丸ごと書きかえない**（2026-11-30 に自動更新が tournaments.json を 249件→48件に置きかえ、サイトの大会が 305→115 件に減った）。追加・修正は `data/inbox/<種類>/` に新しいファイルを1つ置く。
+- `data/tournaments-base.json`（大会の元データ。`data/tournaments.json` は運営者の GAS が毎朝書きかえる取り込み用）・`data/shops.json`・`data/articles.json` は**丸ごと書きかえない**（2026-11-30 に自動更新が tournaments.json を 249件→48件に置きかえ、サイトの大会が 305→115 件に減った）。追加・修正は `data/inbox/<種類>/` に新しいファイルを1つ置く。
 - push の前に `node build.mjs` の最後の行を見て、tournaments の件数が大きく減っていないか確かめる。
