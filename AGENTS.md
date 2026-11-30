@@ -38,3 +38,8 @@ vibesbilliards.com（VIBES BILLIARDS）の中身は、すべてこのリポジ�
 - 作る・直す・公開する：主担当の AI（いまは Claude）
 - 別の目での点検・原因さがし・案出し：もう一方の AI（プルリクエストかレビューで）
 - 最終の判断・実機での確認・鍵の操作：運営者
+
+
+## 大会データを壊さないための決まり（2026-11-30）
+- `data/tournaments.json`・`data/shops.json`・`data/articles.json` は**丸ごと書きかえない**（2026-11-30 に自動更新が tournaments.json を 249件→48件に置きかえ、サイトの大会が 305→115 件に減った）。追加・修正は `data/inbox/<種類>/` に新しいファイルを1つ置く。
+- push の前に `node build.mjs` の最後の行を見て、tournaments の件数が大きく減っていないか確かめる。
