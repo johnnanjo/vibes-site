@@ -61,6 +61,11 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
 #cfL .panel{width:min(96vw,1280px);max-height:96vh;overflow:auto;padding:2.2vh 2.4vw}#cfL .panel h2{margin-bottom:.6vh}#cfL .panel>p{margin-bottom:1vh}
 @media (min-aspect-ratio:5/4){#cfR{grid-template-columns:repeat(3,1fr);gap:1vh 1.2vw;align-items:end}#cfR label{font-size:1.7vh}#cfR input,#cfR select{font-size:2.2vh;padding:.8vh .8vw}}
 #cfL .acts{margin-top:1.4vh}
+#nxL .panel{width:min(98vw,1800px);max-height:97vh;overflow:auto;padding:1.6vh 1.8vw}
+.nx-h{display:flex;align-items:baseline;justify-content:space-between;gap:2vw}.nx-h h2{margin:0}.nx-h span{font-size:2vh;font-weight:900;color:var(--sub)}
+.nx-m{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4vh 1.6vw;margin:.8vh 0 1vh;text-align:left}.nx-m b{font-size:3.2vh;font-weight:900;background:#C0FC09;color:#171A22;border-radius:1vh;padding:.2vh 1.2vw;white-space:nowrap}.nx-m strong{font-size:3vh;font-weight:900;line-height:1.35}.nx-m span{font-size:2.1vh;font-weight:700;color:var(--sub)}
+.nx-i{background:#fff;border-radius:1.4vh;overflow:hidden;display:grid;place-items:center;min-height:20vh}.nx-i img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto}.nx-i p{color:#171A22;font-size:2.4vh;font-weight:900;padding:4vh 2vw;margin:0;line-height:1.8}
+#nxL .acts{margin-top:1vh}
 .cfk{margin:1.4vh 0 0;font-size:1.7vh;line-height:1.8;color:var(--sub)}.cfk b{color:var(--night);background:var(--chalk);border-radius:.6vh;padding:0 .8vh;margin-left:.6vw}
 #cfF input:focus,#cfF select:focus,#cfF .btn:focus{outline:.5vh solid var(--lime);outline-offset:.3vh}
 .pf{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1.4vw;text-align:left}.pf label{display:block;font-weight:700;font-size:1.8vh;margin-bottom:.4vh;color:var(--chalk)}
@@ -215,6 +220,11 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
   <p style="text-align:left;font-size:1.8vh;margin:.9vh 0;line-height:1.6"><b>④ 配信ソフト（OBS）にスコアの帯を出す</b><br>OBS の「ブラウザ」ソースのアドレスに <b class="cmU" id="cmU4"></b> を入れます（幅1920・高さ1080）。</p>
   <p style="text-align:left;font-size:1.8vh;margin:.9vh 0;line-height:1.6"><b>⑤ スタジオモニター</b><br>映像・点数・リプレイを1画面にまとめた別の画面です（選手登録・音声コールはつながっていません）。</p>
   <div class="acts"><button type="button" class="btn" id="cmS">スタジオモニターをひらく</button><button type="button" class="btn" id="cmCf">各種設定をひらく</button><button type="button" class="btn go" id="cmX">閉じる (Esc)</button></div></div></div>
+<div class="ov" id="nxL" hidden><div class="panel" role="dialog" aria-label="次の公式戦"><div class="nx-h"><h2>次の公式戦</h2><span id="nxN"></span></div>
+  <div class="nx-m"><b id="nxD"></b><strong id="nxT"></strong><span id="nxV"></span></div>
+  <div class="nx-i" id="nxI"></div>
+  <p class="cfk" style="margin-top:1vh">テンキーで操作：<b>＋</b> 次の大会　<b>−</b> 前の大会　<b>Enter</b>・<b>＊</b> 閉じる</p>
+  <div class="acts"><button type="button" class="btn" id="nxP">← 前の大会</button><button type="button" class="btn" id="nxF">次の大会 →</button><button type="button" class="btn go" id="nxX">閉じる (Enter)</button></div></div></div>
 <div class="ov" id="trL" hidden><div class="panel" role="dialog" aria-label="リーグ戦"><h2>リーグ戦（試合モード）</h2>
   <div class="qrw"><div class="qr" id="trQ"></div><p><b>受付のタブレットかパソコンで開きます</b><br>このQRコードを読むか、下のページを開いてください。エントリー、リーグ分け、対戦表、リーグ表を進められます。</p></div>
   <div class="u">vibesbilliards.com/pages/count-tour</div>
@@ -259,11 +269,11 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     nine: { t: '9ボール', back: 'pocket', items: [{ id: 'nine-set', b: 'セットマッチ', s: '9-BALL', c: 'pocket', d: '2人・ハンデはセット数で設定', go: 1 }, { id: 'g59', b: '5-9', s: '9-BALL', c: 'pocket', d: '2〜4人・かけ玉の点を自動計算', go: 1 }] },
     ten: { t: '10ボール', back: 'pocket', items: [{ id: 'ten-set', b: 'セットマッチ', s: '10-BALL', c: 'pocket', d: '2人・ハンデはセット数で設定', go: 1 }, { id: 'g510', b: '5-10', s: '10-BALL', c: 'pocket', d: '2〜4人・かけ玉の点を自動計算', go: 1 }] }
   };
-  function edMenu() { MENU.top.items = ED === 'carom' ? [{ id: 'carom', b: 'ニューゲーム', s: 'NEW GAME', c: 'carom', d: '' }, { id: 'again', b: '同じ人とゲーム', s: 'REMATCH', c: 'pocket', d: '' }, { id: 'tour', b: 'リーグ戦', s: 'LEAGUE', c: 'pocket', d: 'ハンデキャップ戦・リーグ表と対戦表' }, { id: 'prequeen', b: 'プレクイーン', s: 'PRE QUEEN CUP', c: 'carom', d: '予選7点／決勝10点' }].concat(TOOLS.filter(function (it) { return it.id === 'config'; }))
-    : ED === 'pocket' ? [{ id: 'pocket', b: 'ニューゲーム', s: 'NEW GAME', c: 'pocket', d: 'ボーラード・9ボール・10ボール' }, { id: 'again', b: '同じ人とゲーム', s: 'REMATCH', c: 'pocket', d: '' }].concat(TOOLS) : []; }
+  function edMenu() { MENU.top.items = ED === 'carom' ? [{ id: 'carom', b: 'ニューゲーム', s: 'NEW GAME', c: 'carom', d: '' }, { id: 'again', b: '同じ人とゲーム', s: 'REMATCH', c: 'pocket', d: '' }, { id: 'tour', b: 'リーグ戦', s: 'LEAGUE', c: 'pocket', d: 'ハンデキャップ戦・リーグ表と対戦表' }, { id: 'prequeen', b: 'プレクイーン', s: 'PRE QUEEN CUP', c: 'carom', d: '予選7点／決勝10点' }, { id: 'next', b: '次の公式戦', s: 'NEXT EVENT', c: 'carom', d: '日程・組合せを見る' }].concat(TOOLS.filter(function (it) { return it.id === 'config'; }))
+    : ED === 'pocket' ? [{ id: 'pocket', b: 'ニューゲーム', s: 'NEW GAME', c: 'pocket', d: 'ボーラード・9ボール・10ボール' }, { id: 'again', b: '同じ人とゲーム', s: 'REMATCH', c: 'pocket', d: '' }, { id: 'next', b: '次の公式戦', s: 'NEXT EVENT', c: 'pocket', d: '日程・要項を見る' }].concat(TOOLS) : []; }
   edMenu();
   var COL = { carom: ['#2468C0', '#1E5AA8', '#164482'], pocket: ['#6E7683', '#5A616C', '#434953'], purple: ['#8656C4', '#6A3FA0', '#4C2B78'], green: ['#1F9A5C', '#14804A', '#0D5C35'], yellow: ['#FFD83A', '#F2C200', '#C79E00', 1], blue: ['#3A66E8', '#1D4ED8', '#1539A3'], red: ['#E04A52', '#C4262E', '#8F1A21'] };
-  var KOL = { shop: 'yellow', again: 'green', tour: 'red', roster: 'purple', config: 'pocket', 'ed-carom': 'carom', 'ed-pocket': 'pocket', prequeen: 'purple', 'prequeen-qual': 'carom', 'prequeen-final': 'purple', bowlard: 'green', nine: 'yellow', ten: 'blue', 'nine-set': 'yellow', g59: 'red', 'ten-set': 'blue', g510: 'red' };
+  var KOL = { next: 'blue', shop: 'yellow', again: 'green', tour: 'red', roster: 'purple', config: 'pocket', 'ed-carom': 'carom', 'ed-pocket': 'pocket', prequeen: 'purple', 'prequeen-qual': 'carom', 'prequeen-final': 'purple', bowlard: 'green', nine: 'yellow', ten: 'blue', 'nine-set': 'yellow', g59: 'red', 'ten-set': 'blue', g510: 'red' };
   var colOf = function (it) { return COL[KOL[it.id] || it.c]; };
   var lv = ED ? 'top' : 'pick', tiles = [], sel = -1;
   function prequeenUrl(id) {
@@ -283,6 +293,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     if (id === 'back' && !$('againL').hidden) return againClose();
     if (id.indexOf('prequeen') === 0 && (!CM || !CM.preQueenOpen())) return;
     if (id === 'ed-carom' || id === 'ed-pocket') { if (lv !== 'pick') return; ED = id.slice(3); try { localStorage.setItem(EDK, ED); } catch (e) {} edMenu(); lv = 'top'; menu(); ttDraw(); return; }
+    if (id === 'next') return nxPanel();
     if (id === 'tour') return tourPanel();
     if (id === 'again') return againPanel();
     if (id === 'roster') return roPanel();
@@ -291,6 +302,22 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     if (id === 'back') { if (MENU[lv].back) { lv = MENU[lv].back; menu(); } return; }
     if (MENU[id] && id !== 'top') { if (MENU[lv].items.some(function (x) { return x.id === id; })) { lv = id; menu(); } return; }
     var it = null; Object.keys(MENU).forEach(function (k) { MENU[k].items.forEach(function (x) { if (x.id === id && x.go) it = x; }); }); if (it) { var target = url(id); if (target) location.href = target; }
+  }
+  /* 次の公式戦：サイトの大会データ（/data/lab-next.json）から、この種目のこれからの公式戦を近い順に見せる。組合せや要項の画像があれば大きく出す */
+  var NX = { list: [], i: 0 };
+  function nxDraw() {
+    var L = NX.list, x = L[NX.i], box = $('nxI'); box.textContent = '';
+    if (!x) { $('nxN').textContent = ''; $('nxD').textContent = ''; $('nxT').textContent = NX.msg || '読み込み中です…'; $('nxV').textContent = ''; return; }
+    var md = function (s) { return (+s.slice(5, 7)) + '/' + (+s.slice(8, 10)); }, W = ['日', '月', '火', '水', '木', '金', '土'], wd = function (s) { return W[new Date(s + 'T00:00:00Z').getUTCDay()]; };
+    $('nxN').textContent = (NX.i + 1) + ' / ' + L.length; $('nxD').textContent = x.e && x.e !== x.d ? md(x.d) + '〜' + md(x.e) + '（' + wd(x.e) + '）' : md(x.d) + '（' + wd(x.d) + '）';
+    $('nxT').textContent = x.t; $('nxV').textContent = [x.dl, x.v, x.st].filter(Boolean).join('　／　');
+    if (x.img) { var im = document.createElement('img'); im.alt = x.t; im.src = x.img; box.appendChild(im); } else { var p = document.createElement('p'); p.textContent = '組合せ・要項の画像は、まだ登録されていません。くわしくは vibesbilliards.com の大会ページをご覧ください。'; box.appendChild(p); }
+  }
+  function nxMove(d) { var n = NX.list.length; if (!n) return; NX.i = (NX.i + d + n) % n; nxDraw(); }
+  function nxPanel() {
+    NX.list = []; NX.i = 0; NX.msg = ''; $('nxL').hidden = false; nxDraw();
+    fetch('/data/lab-next.json?' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { NX.list = (j && j[ED === 'pocket' ? 'pocket' : 'carom']) || []; if (!NX.list.length) NX.msg = '予定されている公式戦は、いま登録されていません。'; nxDraw(); })
+      .catch(function () { NX.msg = '大会の情報を読み込めませんでした。インターネットにつながっているか確かめてください。'; nxDraw(); });
   }
   function note(t) { $('ntT').textContent = t; $('ntL').hidden = false; }
   var recentRows = [], rosterFromSettings = false, eventStatus = null;
@@ -468,6 +495,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
   $('bCamP').onclick = function () { if (!rm || !/^\d{6}$/.test(rm.code || '')) rm = { code: String(Math.floor(100000 + Math.random() * 900000)), on: true }; rm.on = true; saveRm(); connect(); draw();
     try { var q = qrcode(0, 'M'); q.addData('https://vibesbilliards.com/pages/count-cam/?r=' + rm.code); q.make(); $('cmQ').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {} $('cmC').textContent = rm.code.slice(0, 3) + ' ' + rm.code.slice(3); $('cmU2').textContent = 'vibesbilliards.com/pages/count-cam/?r=' + rm.code + '&bar=0'; $('cmU4').textContent = 'vibesbilliards.com/pages/count-overlay/?r=' + rm.code; $('cmL').hidden = false; };
   $('cmS').onclick = function () { location.href = '/pages/count-studio/'; }; $('cmCf').onclick = function () { $('cmL').hidden = true; cfPanel(); };
+  $('nxX').onclick = function () { $('nxL').hidden = true; }; $('nxP').onclick = function () { nxMove(-1); }; $('nxF').onclick = function () { nxMove(1); };
   $('cmX').onclick = function () { $('cmL').hidden = true; }; $('trX').onclick = function () { $('trL').hidden = true; };
   function rmOpen() {
     if (!rm || !/^\d{6}$/.test(rm.code || '')) rm = { code: String(Math.floor(100000 + Math.random() * 900000)), on: true };
@@ -481,6 +509,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     if (!$('ttl').hidden) { if (k === 'Enter' || k === ' ' || k === 'Escape') { e.preventDefault(); ttOff(); } else if (k === 'f' || k === 'F') { e.preventDefault(); goFull(); } return; }
     if (!$('ntL').hidden) { if (k === 'Enter' || k === 'Escape') { e.preventDefault(); $('ntL').hidden = true; } return; }
     if (!$('againL').hidden) { if (/^[1-3]$/.test(k)) { e.preventDefault(); replayChoice(+k - 1); } else if (k === 'Escape' || k === 'Backspace' || k === '*') { e.preventDefault(); againClose(); } return; }
+    if (!$('nxL').hidden) { if (k === 'Enter' || k === 'Escape' || k === '*' || k === 'Backspace') { e.preventDefault(); $('nxL').hidden = true; } else if (k === '+' || k === 'ArrowRight') { e.preventDefault(); nxMove(1); } else if (k === '-' || k === 'ArrowLeft') { e.preventDefault(); nxMove(-1); } return; }
     if (!$('roL').hidden && (k === 'Escape' || k === '*')) { e.preventDefault(); closeRoster(); return; }
     if (!$('cfL').hidden && k !== 'Escape' && k !== '*') return cfKey(e);
     if (!$('cfL').hidden || !$('roL').hidden || !$('shL').hidden || !$('cmL').hidden || !$('trL').hidden) { if (k === 'Escape' || k === '*' || (k === 'Enter' && (!$('cmL').hidden || !$('trL').hidden))) { /* '*' closes a panel from a numeric keypad, which has no Esc */ e.preventDefault(); $('cfL').hidden = true; $('roL').hidden = true; $('shL').hidden = true; $('cmL').hidden = true; $('trL').hidden = true; } return; }

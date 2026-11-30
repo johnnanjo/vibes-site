@@ -680,6 +680,18 @@ function feeds() {
     };
     fs.writeFileSync(path.join(DIST, 'data/line-feed.json'), JSON.stringify(lf));
   }
+  /* DIGITAL LAB（お店のモニター）の「次の公式戦」が読む一覧：種目ごとに、これからの公式戦・月例会を近い順に8件。
+     lab_pin の付いた大会は先頭に出す。img＝大会要項や組合せの画像（サイト内の画像だけ）。2026-11-30 運営者の依頼 */
+  {
+    const isImg = (u) => (u && /^\/img\/.+\.(jpe?g|png|webp)$/i.test(u) ? u : '');
+    const nx = {};
+    for (const disc of ['carom', 'pocket']) {
+      nx[disc] = D.tours.filter((t) => t.disc === disc && (t.cat === 'official' || t.cat === 'monthly') && !t.dead && t.end >= D.today)
+        .sort((x, y) => (y.lab_pin ? 1 : 0) - (x.lab_pin ? 1 : 0) || x.d.localeCompare(y.d)).slice(0, 8)
+        .map((t) => ({ d: t.d, e: t.end, dl: t.date_label || '', t: t.title, v: [t.venue, t.pref && !String(t.venue).includes(t.pref) ? t.pref : ''].filter(Boolean).join('・'), img: isImg(t.source_url) || isImg(t.results_url), st: t.entry_status === 'open' ? '受付中' : '' }));
+    }
+    fs.writeFileSync(path.join(DIST, 'data/lab-next.json'), JSON.stringify({ updated: D.today, ...nx }));
+  }
   /* usage codes for DIGITAL LAB: only the derived values go out, never names */
   fs.writeFileSync(path.join(DIST, 'data/lab-codes.json'), JSON.stringify({ codes: (JSON.parse(fs.readFileSync(path.join(ROOT, 'data/lab-codes.json'), 'utf8')).codes || []).map((c) => ({ h: c.h, on: c.on !== false })) }));
   const nearItems = shops.map((s) => ({ h: s.handle, n: s.name, a: s.address || (s.prefecture || '') + (s.city || ''), p: s.prefecture || '', c: s.city || '', st: s.station || '', tel: s.phone || '', hr: s.hours || '', tb: s.tables.join('・'), u: s.url, lat: s.lat || '', lng: s.lng || '', exact: !!s.address }));
