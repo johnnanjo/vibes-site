@@ -441,7 +441,8 @@ test('admin issues the new mode separately from the existing qualifying and fina
   assert.equal(queen.c.title, 'W3C PRE QUEEN CUP 2026');
   assert.equal(queen.c.h[0], 25); assert.equal(queen.c.to, 2);
   assert.equal(presets.find(preset => preset.id === 'queenL').c.h[0], 7);
-  assert.equal(presets.find(preset => preset.id === 'queenF').c.h[0], 10);
+  assert.equal(presets.find(preset => preset.id === 'queenF').c.h[0], 7);
+  assert.equal(presets.find(preset => preset.id === 'queenS').c.h[0], 10);
 });
 
 test('matched studio is a remote viewer and never overwrites the operator score', () => {
