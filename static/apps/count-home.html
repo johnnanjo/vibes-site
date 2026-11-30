@@ -319,6 +319,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     fetch('/data/lab-next.json?' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { NX.list = (j && j[ED === 'pocket' ? 'pocket' : 'carom']) || []; if (!NX.list.length) NX.msg = '予定されている公式戦は、いま登録されていません。'; nxDraw(); })
       .catch(function () { NX.msg = '大会の情報を読み込めませんでした。インターネットにつながっているか確かめてください。'; nxDraw(); });
   }
+  function refreshHome() { var q = location.search.replace(/([?&])u=\d+(&|$)/, '$1').replace(/[?&]$/, ''); location.replace(location.pathname + q + (q ? '&' : '?') + 'u=' + Date.now()); }
   function note(t) { $('ntT').textContent = t; $('ntL').hidden = false; }
   var recentRows = [], rosterFromSettings = false, eventStatus = null;
   function againRender() {
@@ -371,7 +372,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     if (lv === 'prequeen') { lg.className += ' prequeen-logo'; lg.appendChild(prequeenMark(false)); }
     else { var im = document.createElement('img'); im.src = $('logoSrc').src; im.alt = 'VIBES BILLIARDS'; lg.appendChild(im); }
     var lb = document.createElement('div'); lb.className = 'lab'; lb.textContent = 'DIGITAL LAB'; lb.setAttribute('data-ed', EDN[ED] || ''); lg.appendChild(lb); if (edTop) { var ep = document.createElement('div'); ep.className = 'edp'; edPlate(ep); lg.appendChild(ep); } r.insertBefore(lg, m.items.length === 2 ? tiles[1] : tiles[0]);
-    var f = $('foot'); f.textContent = ''; [['1', '〜'], [String(m.items.length), '選ぶ'], ['Enter', '決定']].concat(m.back ? [['BackSpace', 'もどる']] : []).concat([['F', '全画面']]).forEach(function (x, i) { var sp2 = i === 1 ? f.lastChild : document.createElement('span'); var k2 = document.createElement('kbd'); k2.textContent = x[0]; sp2.appendChild(k2); sp2.appendChild(document.createTextNode(x[1])); if (i !== 1) f.appendChild(sp2); });
+    var f = $('foot'); f.textContent = ''; [['1', '〜'], [String(m.items.length), '選ぶ'], ['Enter', '決定']].concat(m.back ? [['BackSpace', 'もどる']] : []).concat([['0', '最新に更新'], ['F', '全画面']]).forEach(function (x, i) { var sp2 = i === 1 ? f.lastChild : document.createElement('span'); var k2 = document.createElement('kbd'); k2.textContent = x[0]; sp2.appendChild(k2); sp2.appendChild(document.createTextNode(x[1])); if (i !== 1) f.appendChild(sp2); });
     if (typeof shopDraw === 'function') shopDraw();
     eventButtons(true);
     if (typeof push === 'function') push();
@@ -515,6 +516,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     if (!$('cfL').hidden || !$('roL').hidden || !$('shL').hidden || !$('cmL').hidden || !$('trL').hidden) { if (k === 'Escape' || k === '*' || (k === 'Enter' && (!$('cmL').hidden || !$('trL').hidden))) { /* '*' closes a panel from a numeric keypad, which has no Esc */ e.preventDefault(); $('cfL').hidden = true; $('roL').hidden = true; $('shL').hidden = true; $('cmL').hidden = true; $('trL').hidden = true; } return; }
     if (!$('rmL').hidden) { if (k === 'Enter' || k === 'Escape') { e.preventDefault(); $('rmL').hidden = true; } return; }
     if (k === 'f' || k === 'F') { e.preventDefault(); goFull(); return; }
+    if (k === '0') { e.preventDefault(); refreshHome(); return; }   /* テンキーの 0＝この画面を最新の状態に読み込み直す（2026-11-30 運営者の依頼） */
     if (!$('solo').hidden) { if (k === 'Escape' || k === 'Enter') { e.preventDefault(); showMenu = true; draw(); } return; }
     var n = tiles.length;
     if (k >= '1' && k <= String(n)) { e.preventDefault(); var i2 = +k - 1; if (sel === i2) tiles[i2].click(); else pick(i2); }
