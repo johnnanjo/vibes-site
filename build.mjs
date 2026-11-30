@@ -195,7 +195,41 @@ function tDetail(t) {
   const same = upcoming.filter((x) => x !== t && x.cat === t.cat && x.disc === t.disc && x.d >= today && !x.dead).slice(0, 5);
   const daysTo = daysBetween(today, t.d);
   const st = ENTRY[t.entry_status];
-  const res = t.results ? `<section class="sec"><div class="sec-h"><h2>試合結果</h2></div><div class="card pad prose" style="white-space:pre-line">${esc(t.results)}</div>${t.results_url ? `<a href="${esc(t.results_url)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:900">結果の詳細</a>` : ''}</section>` : '';
+  /* スリークッション（キャロム）の結果は「入賞選手の表」で出す（2026-11-30 運営者の指定。見本＝NBA関東支部の結果表）。
+     ①大会データに result_table があればそれを使う ②なければ 結果の1行目（🥇 …／🥈 …）から順位・氏名・所属を組み立てる。
+     出場選手が分かっているときは entrants を表で出す。 */
+  const obj = (v) => { if (!v) return null; if (typeof v === 'string') { try { return JSON.parse(v); } catch { return null; } } return v; };
+  const RANK = { '🥇': '優勝', '🥈': '準優勝', '🥉': '第三位' }, KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const autoTable = (txt) => {
+    const line = String(txt || '').split('\n').map((x) => x.trim()).find((x) => /^🥇/.test(x));
+    if (!line || /ペア|代表|チーム/.test(line)) return null;
+    const rows = [];
+    for (const seg of line.replace(/※.*$/, '').split('／')) {
+      const m = seg.trim().match(/^(🥇|🥈|🥉|(\d{1,2})位|ベスト\s?\d{1,2})\s*(.+)$/);
+      if (!m) return null;
+      const rank = RANK[m[1]] || (m[2] ? '第' + (KAN[+m[2]] || m[2]) + '位' : m[1].replace(/\s/g, ''));
+      for (const one of m[3].split(/・(?![^（]*）)/)) {
+        const n = one.trim().match(/^([^（]+?)\s*(?:（([^）]*)）)?\s*$/);
+        if (!n) return null;
+        const shop = n[2] && !/[：:]|勝利|決定戦/.test(n[2]) ? n[2] : '';
+        rows.push({ rank, name: n[1].trim(), shop });
+      }
+    }
+    return rows.length ? { rows } : null;
+  };
+  const rt = t.disc === 'carom' ? (obj(t.result_table) || autoTable(t.results)) : null;
+  const rkCls = (r) => (r === '優勝' ? ' r1' : r === '準優勝' ? ' r2' : '');
+  const rtHtml = rt ? `<div class="rt-x"><table class="rt">${(() => {
+    const g = rt.groups || [], cols = rt.cols || [];
+    const h1 = g.length ? `<tr><th rowspan="2" colspan="2">入賞選手</th>${g.map((x) => `<th colspan="${x.span}"${x.span === 1 ? ' rowspan="2"' : ''}>${esc(x.label)}</th>`).join('')}</tr><tr>${cols.filter((c) => c).map((c) => `<th>${esc(c)}</th>`).join('')}</tr>`
+      : `<tr><th colspan="2">入賞選手</th>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>`;
+    const nCol = g.length ? g.reduce((a, x) => a + x.span, 0) : cols.length;
+    return `<thead>${h1}</thead><tbody>${rt.rows.map((r) => `<tr><th class="rk${rkCls(r.rank)}">${esc(r.rank)}</th><td class="nm"><b>${esc(r.name)}</b>${r.shop ? `<small>${esc(r.shop)}</small>` : ''}</td>${Array.from({ length: nCol }, (_, i) => `<td class="v">${esc((r.v || [])[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  })()}</table></div>${(rt.awards || []).length ? `<table class="rt rt-a"><tbody>${rt.awards.map((a) => `<tr><th class="rk">${esc(a.label)}</th><td class="nm"><b>${esc(a.name)}</b>${a.shop ? `<small>${esc(a.shop)}</small>` : ''}</td><td class="v"><b>${esc(a.value || '')}</b></td></tr>`).join('')}</tbody></table>` : ''}${(rt.notes || []).length ? `<p class="rt-n">${rt.notes.map(esc).join('<br>')}</p>` : ''}` : '';
+  const restTxt = rt ? String(t.results || '').split('\n').filter((x, i, a) => !(/^🥇/.test(x.trim()) && a.findIndex((y) => /^🥇/.test(y.trim())) === i)).join('\n').trim() : String(t.results || '');
+  const en = obj(t.entrants);
+  const enHtml = en && (en.list || []).length ? `<section class="sec"><div class="sec-h"><h2>${esc(en.label || '出場選手')}（${en.list.length}${esc(en.unit || '名')}）</h2></div><div class="rt-x"><table class="rt rt-e"><thead><tr><th>${esc(en.nl || '選手')}</th><th>所属</th>${en.hl ? `<th>${esc(en.hl)}</th>` : ''}</tr></thead><tbody>${en.list.map((r) => `<tr><td class="nm"><b>${esc(r[0])}</b></td><td>${esc(r[1] || '')}</td>${en.hl ? `<td class="v">${esc(r[2] ?? '')}</td>` : ''}</tr>`).join('')}</tbody></table></div>${en.note ? `<p class="rt-n">${esc(en.note)}</p>` : ''}</section>` : '';
+  const res = (t.results || rt) ? `<section class="sec"><div class="sec-h"><h2>試合結果</h2></div>${rtHtml}${restTxt ? `<div class="card pad prose" style="white-space:pre-line">${esc(restTxt)}</div>` : ''}${t.results_url ? `<a href="${esc(t.results_url)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:900">結果の詳細</a>` : ''}</section>` : '';
   const station = t.shop?.station || '';
   const body = `
 <div class="band"><div class="wrap band-in">
@@ -212,6 +246,7 @@ ${t.dead ? `<div class="msg ng">この大会は「${st}」となっています�
 ${flyer ? `<a href="${flyer}" target="_blank" rel="noopener" class="card" style="display:block;overflow:hidden"><img src="${flyer}" alt="${esc(t.title)}の大会要項" loading="lazy" style="display:block;width:100%"></a>` : ''}
 <div class="btns"><a class="btn btn-dark" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${t.starts_at.replace(/[-:]/g, '').slice(0, 15)}/${(t.ends_at || t.starts_at).replace(/[-:]/g, '').slice(0, 15)}&ctz=Asia/Tokyo&location=${encodeURIComponent(t.venue)}" target="_blank" rel="noopener">${svg('cal', 18)}予定に追加</a><a class="btn btn-line" href="https://line.me/R/share?text=${encodeURIComponent(t.title + ' ' + SITE + t.url)}" target="_blank" rel="noopener">LINEで送る</a></div>
 ${res}
+${enHtml}
 </div>
 <div style="display:flex;flex-direction:column;gap:14px;padding-top:20px">
 <a class="card pad" href="${LINE_ADD}" target="_blank" rel="noopener" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--lime);box-shadow:none;text-decoration:none"><span><b style="display:block;font-size:15px">結果をLINEで受け取る</b><small style="font-size:12px">公式LINEで大会情報と結果を配信中</small></span><span class="go-c" style="background:var(--night)">${svg('next', 16, '#C0FC09', 2.6)}</span></a>
