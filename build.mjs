@@ -631,6 +631,20 @@ function feeds() {
   const tf = upcoming.map((t) => ({ d: t.d, e: t.end, p: t.pref, c: t.cat, g: t.games, h: t.handle }));
   fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
   fs.writeFileSync(path.join(DIST, 'data/tfeed.json'), JSON.stringify(tf));
+  /* 公式LINE の自動配信（Make「VIBES 公式LINE配信」）が読む一覧：前後35日の公式戦・月例会・イベント（ハウスは Make 側の受付データから）。
+     events＝これからの大会、results＝結果の入った大会（1行にまとめた入賞者）。2026-11-30 運営者の指示で、配信の中身をサイトのデータに合わせる */
+  {
+    const dd = (iso, n) => { const x = new Date(iso + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+    const lo = dd(D.today, -35), hi = dd(D.today, 35);
+    const offi = D.tours.filter((t) => t.cat !== 'house' && !t.dead && t.end >= lo && t.d <= hi).sort((x, y) => x.d.localeCompare(y.d));
+    const one = (t) => { const r = String(t.results || '').split('\n').map((x) => x.trim()).find((x) => /🥇/.test(x)); return (r || (t.winner ? '🥇 ' + t.winner : '結果をサイトに掲載しました')).slice(0, 160); };
+    const lf = {
+      updated: D.today,
+      events: offi.filter((t) => t.end >= D.today).map((t) => ({ s: t.d, e: t.end, t: t.title, v: [t.venue, t.pref && !String(t.venue).includes(t.pref) ? t.pref : ''].filter(Boolean).join('・').slice(0, 60), n: t.entry_status === 'open' ? '受付中' : '', u: SITE + t.url })),
+      results: offi.filter((t) => t.end <= D.today && (t.results || t.winner)).map((t) => ({ d: t.end, t: t.title, w: one(t), u: SITE + t.url })),
+    };
+    fs.writeFileSync(path.join(DIST, 'data/line-feed.json'), JSON.stringify(lf));
+  }
   /* usage codes for DIGITAL LAB: only the derived values go out, never names */
   fs.writeFileSync(path.join(DIST, 'data/lab-codes.json'), JSON.stringify({ codes: (JSON.parse(fs.readFileSync(path.join(ROOT, 'data/lab-codes.json'), 'utf8')).codes || []).map((c) => ({ h: c.h, on: c.on !== false })) }));
   const nearItems = shops.map((s) => ({ h: s.handle, n: s.name, a: s.address || (s.prefecture || '') + (s.city || ''), p: s.prefecture || '', c: s.city || '', st: s.station || '', tel: s.phone || '', hr: s.hours || '', tb: s.tables.join('・'), u: s.url, lat: s.lat || '', lng: s.lng || '', exact: !!s.address }));
