@@ -114,4 +114,5 @@ AI 共通の進め方は `AGENTS.md`（ChatGPT / Codex もここを読む。決�
 - 色：夜色 #171A22／ライム #C0FC09／チョーク #F3F4EF。オレンジは使わない。ライムは文字色に使わない
 - ラシャ色＝種目：ポケット #5A616C／キャロム #1E5AA8／ヘイボール #0E6B47
 - コンテンツ更新時は NEWS に日付入りで告知（【更新情報】YYYY年M月D日｜…）
+- 2026-12-01 運営者「会場のURLを追記して」：Pre Queen Cup のエントリーリスト・試合方式の記事（`/blogs/news/pre-queen-cup-5-entry-list-2026-11-30`）の会場住所・アクセスの直後に、Billiards E-place 公式サイト `https://e-place.storeinfo.jp/` へのリンクを表示する。
 - `legacy/` は旧テーマの移植元（ヘイボール・JPA・アプリ・Wear・シャフト・キッズ・デジタルカウント）
