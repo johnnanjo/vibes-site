@@ -173,16 +173,17 @@ test('Pre Queen games use independent rooms and rereading their setup preserves 
   assert.equal(p.S.p[0].s, 1); assert.equal(p.S.p[0].h, 7);
 });
 
-test('carom home has choices 1–5 and keeps pocket and shop settings available', () => {
+test('carom home includes the next event and keeps pocket and shop settings available', () => {
   const { context: p } = menuLaunch('prequeen-qual');
   p.ED = 'carom';
   vm.runInContext(section(home, '  var TOOLS =', '  var MENU ='), p);
   vm.runInContext(section(home, '  function edMenu()', '  var COL ='), p);
   p.ED = 'carom'; p.edMenu();
-  assert.deepEqual(Array.from(p.MENU.top.items, x => x.id), ['carom', 'again', 'tour', 'prequeen', 'config']);
+  assert.deepEqual(Array.from(p.MENU.top.items, x => x.id), ['carom', 'again', 'tour', 'prequeen', 'next', 'config']);
   p.ED = 'pocket'; p.edMenu();
-  assert.equal(p.MENU.top.items.length, 5);
-  assert.equal(p.MENU.top.items[4].id, 'shop');
+  assert.equal(p.MENU.top.items.length, 6);
+  assert.equal(p.MENU.top.items[2].id, 'next');
+  assert.equal(p.MENU.top.items[5].id, 'shop');
   assert.match(home, /id="cfShop">店名登録/);
 });
 
