@@ -1,0 +1,68 @@
+[
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "ADAM JAPAN杯 第37回 全日本プロ3C選手権大会 最終予選",
+    "date": "2026-12-03",
+    "date_display": "12月3日（木）",
+    "venue": "MARS・GLANZ",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/news/2026_alljapan3c_qualifier/"
+  },
+  {
+    "organization": "JHBA",
+    "category": "heyball",
+    "status": "upcoming",
+    "title": "【第五回】HEYBALL JAPAN OPEN 2026",
+    "date": "2026-12-05",
+    "date_display": "12月5日（土）〜6日（日）",
+    "venue": "JOY ACE BILLIARDS",
+    "result_summary": "",
+    "source_url": "https://heyball-joy-japan.jp/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第23回 東日本埼玉選手権",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "セスパ東大宮店",
+    "result_summary": "",
+    "source_url": "https://japa.ne.jp/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "2026 SAPPORO オープン",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "VIVA POOL",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "第73回 全日本アマチュアポケットビリヤード選手権大会",
+    "date": "2026-11-28",
+    "date_display": "11月28日（土）〜29日（日）",
+    "venue": "名東スポーツセンター",
+    "result_summary": "優勝：重田寛之、準優勝：吉喜隆一、3位タイ：杉本優太",
+    "source_url": "https://japa.ne.jp/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "令和8年度 岩手県メンバーズカップ",
+    "date": "2026-11-29",
+    "date_display": "11月29日（日）",
+    "venue": "ビリヤード屋",
+    "result_summary": "優勝：佐藤隆宏",
+    "source_url": "https://japa.ne.jp/"
+  }
+]
