@@ -609,7 +609,7 @@ function contact() {
 }
 
 function order() {
-  const sel = (id, name, label, opts, def) => `<label id="${id}">${label}<span class="req">必須</span><select name="${name}" required>${opts.map((o) => `<option${o === def ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
+  const sel = (id, name, label, opts, def, hint = '') => `<label id="${id}">${label}<span class="req">必須</span><select name="${name}" required${hint ? ` aria-describedby="${id}-hint"` : ''}>${opts.map((o) => `<option${o === def ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>${hint ? `<span class="hint" id="${id}-hint">${esc(hint)}</span>` : ''}</label>`;
   const body = `<div class="band"><div class="wrap band-in narrow"><p class="crumb"><a href="/">トップ</a> ／ <a href="/pages/shaft">Vibes Carbon Shaft</a></p>
 <div class="ph"><h1>Vibes Carbon Shaft をつくる</h1><p>仕様を選んで、公式LINEで送信してください。スタッフがLINEでご注文内容を確認し、お届け先と振込先をご案内します。お支払いは銀行振込のみです（ご入金確認後に工場へ発注します）。カード決済は12月から対応予定です。</p></div>
 <span class="disp" style="font-size:52px;color:var(--lime)" data-price>¥25,000</span><span class="hero-sub">税込・送料込・刻印込み・納期3〜4週間</span></div></div>
@@ -619,7 +619,7 @@ ${sel('vb-len', 'length', '01 長さ', ['27in（68.6cm）標準', '28in（71.1cm
 ${sel('vb-taper', 'taper', '02 テーパー', ['MELLOW（ストレート・ポケット向き）', 'JAZZY（コニカル・スリークッション向き）'])}
 ${sel('vb-tip', 'tip', '03 先端径', ['10.5mm', '11.8mm', '12.0mm', '12.4mm', '12.5mm', '12.8mm'], '12.4mm')}
 ${sel('vb-joint', 'joint', '04 ジョイント', ['Radial', '3/8×10', '3/8×11', '3/8×14', '5/16×14', 'United', '5/16×18', 'Uni-Loc', 'VP2（Longoni）', '分からない（写真で相談）'])}
-${sel('vb-weight', 'weight', '05 ウェイト', ['110g', '112g', '114g', '115g', '116g', '118g', '120g', '122g', '125g', '110g未満（相談）'], '115g')}
+${sel('vb-weight', 'weight', '05 ウェイト', ['110g', '112g', '114g', '115g'], '115g', '※重量には多少の誤差が生じます。')}
 ${sel('vb-engrave', 'engrave', '06 刻印', ['① なし（Vibesの刻印のみ）', '② なし＋自分の名前', '③ あり（オリジナルロゴのみ）', '④ あり＋自分の名前'])}
 <label>刻印する名前（ローマ字）<input name="engrave_name" placeholder="例：TATSUYA ANDO" autocomplete="off"><span class="hint">②④を選んだ方のみ</span></label>
 <label id="vb-color">07 ロゴの色<span class="req">必須</span><select name="color" required data-color><option value="単色（標準）">単色（標準・追加料金なし）</option><option value="カラー（+2,500円）">カラー（+¥2,500）</option></select><span class="hint">③④のオリジナルロゴが対象。ロゴデータ（PNG・PDF）は、ご注文のあと公式LINEでお送りください。</span></label>
