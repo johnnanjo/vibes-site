@@ -1,0 +1,57 @@
+[
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第25回 JPBAシニアオープン",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "ビリヤード・ロサ",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/wp/info2026/senioropen25_pair/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "第73回 全日本アマチュアポケットビリヤード選手権大会",
+    "date": "2026-11-28",
+    "date_display": "11月28日（土）〜29日（日）",
+    "venue": "名東スポーツセンター",
+    "result_summary": "優勝：重田寛之(A級)・原口さゆり(女子級)・横田大地(B級)",
+    "source_url": "https://japa.ne.jp/2026_all_japan_amateur_rotation_results/"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "第36回 全日本プロスリークッション選手権大会 ADAM JAPAN杯",
+    "date": "2026-12-20",
+    "date_display": "12月20日（日）〜21日（月）",
+    "venue": "Billiard New Bunka",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/news/2026_alljapan3c_adam/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第23回 東日本埼玉選手権",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "Link和光市",
+    "result_summary": "",
+    "source_url": "https://japa.ne.jp/23rd_east_saitama_entry_list/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "2026 全日本女子プロツアー第4戦 茨城",
+    "date": "2026-12-12",
+    "date_display": "12月12日（土）〜13日（日）",
+    "venue": "ビリヤード・アリス",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/wp/info2026/womens-tour-4th-ibaraki-info/"
+  }
+]
