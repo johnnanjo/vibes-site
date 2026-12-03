@@ -1,0 +1,51 @@
+[
+  {
+    "updatedAt": "2026-12-03T10:23:36Z",
+    "category": "official",
+    "organizer": "PBA",
+    "venue_name": "Goyang Kintex PBA Stadium（韓国・高陽）",
+    "region": "overseas",
+    "games": "[\"3cushion\"]",
+    "entry_status": "not_applicable",
+    "source_url": "https://jpbf.net/news/2026-2027_pbalpba_vol7/",
+    "source_name": "JPBF（PBA公式ツアーガイド・組合せ）",
+    "handle": "official-pba-20261205-pi10a",
+    "title": "Harim The Mishik Artisan Ramen LPBA Championship 2026（女子・第7戦）",
+    "starts_at": "2026-12-05T11:00:00+09:00",
+    "ends_at": "2026-12-12T23:59:59+09:00",
+    "date_label": "12/5（土）〜12/12（土）",
+    "classes": "[\"pro\",\"ladies\"]",
+    "women_only": true,
+    "notes": "女子LPBA：12/5（土）11:00に予選開始。決勝は12/12（土）21:30予定。時刻は日本時間・韓国時間共通で、主催者の発表により変更される場合があります。男子PBAは別日程（12/7〜13）です。",
+    "summary": "女子LPBA第7戦：12/5〜12。初日11:00予選開始。"
+  },
+  {
+    "updatedAt": "2026-12-03T10:23:36Z",
+    "category": "official",
+    "organizer": "PBA",
+    "venue_name": "Goyang Kintex PBA Stadium（韓国・高陽）",
+    "region": "overseas",
+    "games": "[\"3cushion\"]",
+    "entry_status": "not_applicable",
+    "source_url": "https://jpbf.net/news/2026-2027_pbalpba_vol7/",
+    "source_name": "JPBF（PBA公式ツアーガイド・組合せ）",
+    "handle": "official-pba-20261205-pba-lpba-tour-7",
+    "title": "Harim The Mishik Artisan Ramen PBA Championship 2026（男子・第7戦）",
+    "starts_at": "2026-12-07T12:30:00+09:00",
+    "ends_at": "2026-12-13T22:30:00+09:00",
+    "date_label": "12/7（月）〜12/13（日）",
+    "classes": "[\"pro\"]",
+    "notes": "PBA／LPBAツアー第7戦（全体日程12/5〜13）の男子部門です。12/7（月）12:00開会式、12:30試合開始。決勝は12/13（日）20:00予定。時刻は日本時間・韓国時間共通で、変更される場合があります。女子LPBAは12/5〜12の別日程です。",
+    "summary": "男子PBA第7戦：12/7〜13。初日12:00開会式、12:30試合開始。"
+  },
+  {
+    "handle": "official-pba-20261205-dvvkq",
+    "status": "DRAFT",
+    "updatedAt": "2026-12-03T10:23:36Z",
+    "title": "Harim The Mishik Artisan Ramen LPBA Championship 2026",
+    "starts_at": "2026-12-05T11:00:00+09:00",
+    "ends_at": "2026-12-12T23:59:59+09:00",
+    "category": "official",
+    "organizer": "PBA"
+  }
+]
