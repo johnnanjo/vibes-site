@@ -130,6 +130,18 @@
 @media(min-width:760px){.l3-tabs{max-width:640px}.l3-sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.l3-sys header{grid-column:1/-1}}
 .l3-c dd.sm{font-size:16px;font-weight:900;line-height:1.75}
 @media(min-width:760px){.l3-rule,.l3-next{grid-template-columns:repeat(3,minmax(0,1fr))}.l3-dic{grid-template-columns:repeat(2,minmax(0,1fr))}.l3-stick{margin:0}.l3-chips{padding-left:0;padding-right:0;flex-wrap:wrap}}
+
+.l3-guide{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(18px,3vw,40px);padding:clamp(16px,3vw,32px);margin:22px 0;border:1.5px solid var(--line);border-radius:22px;background:#fff;scroll-margin-top:80px}
+.l3-guide h2{margin:0 0 8px;font-size:clamp(23px,3vw,32px);line-height:1.4}
+.l3-guide p{margin:0 0 10px;line-height:1.7}
+.l3-guide video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111b2b;border-radius:12px}
+.l3-guide summary{cursor:pointer;font-weight:750;padding:8px 0}
+.l3-guide ol{padding-left:1.6em;margin:5px 0 10px}
+.l3-guide li{margin-bottom:6px}
+.l3-guide .guide-links{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:.9rem}
+.l3-guide .guide-links a{color:#184c89;text-underline-offset:3px}
+@media(max-width:740px){.l3-guide{grid-template-columns:1fr;gap:12px}.l3-guide header{grid-row:1}.l3-guide video{grid-row:2}.l3-guide footer{grid-row:3}}
+@media(min-width:741px){.l3-guide video{grid-column:2;grid-row:1 / span 2}.l3-guide header{align-self:end}.l3-guide footer{align-self:start}}
 </style>
 <div class="l3">
 <div class="l3-band"><div class="wrap">
@@ -139,6 +151,21 @@
 <p class="l3-sub">__POSN__の配置カード、8つの取り口、3つのシステム計算でスリークッションを練習できます。</p>
 </div></div>
 <main class="wrap">
+<section class="l3-guide" id="beginner-guide" aria-labelledby="l3-guide-title">
+<header><h2 id="l3-guide-title">動画でわかる 3C LABの使い方</h2><p>初めての方はここから。初級の21番カードを一緒に開いて、手球の動きを見てみましょう。</p><small>1分54秒 · 日本語音声・字幕付き</small></header>
+<video controls playsinline preload="none" width="1280" height="720" poster="/media/3c-lab/beginner-poster.jpg" aria-label="3C LABの初心者向け操作ガイド">
+<source src="/media/3c-lab/beginner-guide.mp4" type="video/mp4">
+<track kind="captions" src="/media/3c-lab/beginner-ja.vtt" srclang="ja" label="日本語">
+</video>
+<footer><details><summary>操作手順を文字で読む</summary><ol>
+<li>「学習メニュー」の「配置カード」を開き、「配置名・番号で探す」に「21」と入力します。「半球で最初の長クッションを合わせる」を選びます。</li>
+<li>図では白が手球、黄色が第1的球、赤が第2的球。丸数字は手球がクッションに入る順番です。</li>
+<li>カードの図の下で「この配置の動きを見る」→「軌道を再生」を押します。「最初に戻す」→「1区間進む」で区切って確認できます。</li>
+<li>基準の説明の「マイ帳面に保存」で登録。あとで同じ端末・同じブラウザの「マイ帳面」から開けます。</li>
+<li>実際の台に3球を置き、白から見て黄色が半分重なる厚みを狙い、横のヒネリを使わずに1球。手球が最初の長クッションに入った位置を図の①と比べましょう。</li>
+</ol></details><div class="guide-links"><a href="#pos-aim-half">動画と同じ21番の配置を開く</a><a href="/media/3c-lab/beginner-guide.mp4">動画だけを開く</a></div></footer>
+</section>
+
 <a class="l3-course-entry" href="/pages/3c-lab/lessons/"><span><b>実戦講座</b>　厚み・取り口・キス・空クッション・台の補正</span><strong>講座を選ぶ <span aria-hidden="true">›</span></strong></a>
 <div class="l3-shell">
 <aside class="l3-menu" id="l3-learning-menu" hidden>
