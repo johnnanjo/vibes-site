@@ -5,6 +5,24 @@
   var ID = 'w3c-queen';
   var TITLE = 'W3C PRE QUEEN CUP 2026';
 
+  // December 5 Pre Queen Cup. The separate W3C preset below is for 25 points.
+  var preQueenRounds = [
+    { id: 'prequeen-qual', admin: 'queenL', name: 'ゼッケン決定戦', points: 7, limit: 20, back: true, end: 'both', note: '裏撞きあり・未達は両者負け' },
+    { id: 'prequeen-final', admin: 'queenF', name: 'ベスト8まで', points: 7, limit: 20, back: false, end: 'sd', note: '決勝トーナメント・準々決勝まで' },
+    { id: 'prequeen-semi', admin: 'queenS', name: '準決勝', points: 10, limit: 25, back: false, end: 'sd', note: '相手審判' },
+    { id: 'prequeen-referee', admin: 'queenZ', name: '決勝', points: 10, limit: 0, back: false, end: 'pts', referee: true, note: '審判のスマホで入力' }
+  ];
+  function preQueenFormat(points, limit) {
+    return points + '点・' + (limit ? limit + 'キュー' : '打ち切りなし');
+  }
+  function preQueenConfig(round) {
+    return {
+      title: 'Pre Queen Cup 2026-2027｜第5回 アマチュアスリークッションビリヤード 女王杯',
+      round: round.name, mode: '3c', h: [round.points, round.points], limit: round.limit,
+      back: round.back, end: round.end, clk: 0, warn: true, to: 0, stats: true, brk: 'alt'
+    };
+  }
+
   function active(config) {
     return !!config && config.preset === ID;
   }
@@ -54,6 +72,7 @@
   window.VibesQueenCup = {
     id: ID,
     title: TITLE,
+    preQueenRounds: preQueenRounds, preQueenFormat: preQueenFormat, preQueenConfig: preQueenConfig,
     active: active,
     preset: preset,
     status: status,

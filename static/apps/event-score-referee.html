@@ -37,7 +37,7 @@ button:disabled{opacity:.32;cursor:default}button:not(:disabled):active{transfor
   <section id="bank" hidden><p>台でバンキングをしてください。先攻が「白球」になるよう、必要なら入れ替えます。</p><button data-op="swap" disabled>先攻・後攻を入れ替える</button><button class="primary" data-op="start" disabled>ゲーム開始</button></section>
   <section id="playing" hidden><div class="inning">イニング <b id="inning">1</b><span id="turn"></span></div><button class="primary" data-op="next" disabled>選手交代<small id="next"></small></button><p id="sudden" hidden>同点のためサドンデスです。先に1点を取った選手が勝ちます。</p></section>
   <section id="result" hidden><p id="winner"></p><p id="summary"></p><button data-op="undo" disabled>結果を取り消す（訂正する）</button><button class="primary" data-op="menu" disabled>操作終了・メニューへ</button></section>
-  <div class="rule">10点先取／25イニング／裏撞きなし</div>
+  <div class="rule" id="matchRule">10点先取／打ち切りなし／裏撞きなし</div>
   <button id="again" type="button" hidden>接続を確認する</button>
   <footer>スマホでの操作は会場画面に反映されます。会場画面はタッチしても反応しません。通信が切れた場合、操作は停止し、点数は保持されます。</footer>
 </main>
@@ -61,6 +61,7 @@ button:disabled{opacity:.32;cursor:default}button:not(:disabled):active{transfor
     $('pair').hidden = !view; $('bank').hidden = !view || !bank || ended; $('playing').hidden = !view || bank || over || ended; $('result').hidden = !over || ended;
     [].forEach.call(document.querySelectorAll('[data-score-actions]'), function (e) { e.hidden = bank || over || ended; });
     if (view) {
+      $('matchRule').textContent = view.p[0].h + '点先取／' + (view.limit ? view.limit + 'キュー' : '打ち切りなし') + '／裏撞き' + (view.back ? 'あり' : 'なし');
       view.p.forEach(function (p, i) {
         $('name' + i).textContent = p.n; $('score' + i).textContent = p.s;
         $('stat' + i).textContent = '目標 ' + p.h + '点｜HR ' + p.hr + '｜AVG ' + p.avg;
