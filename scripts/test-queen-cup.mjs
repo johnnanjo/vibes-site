@@ -125,7 +125,7 @@ function reloadEntry(env) {
 test('new-game menu replaces band with Pre Queen and preserves the regular 3C route', () => {
   const { context: p, address } = menuLaunch('prequeen-qual');
   assert.deepEqual(Array.from(p.MENU.carom.items, x => x.b), ['スリークッション', 'プレクイーン']);
-  assert.deepEqual(Array.from(p.MENU.prequeen.items, x => x.id), ['prequeen-qual', 'prequeen-final', 'prequeen-referee']);
+  assert.deepEqual(Array.from(p.MENU.prequeen.items, x => x.id), ['prequeen-qual', 'prequeen-final', 'prequeen-semi', 'prequeen-referee']);
   assert.equal(p.url('prequeen-w3c'), '');
   assert.equal(p.url('3c'), '/pages/count-3c/?g=three&n=new&t=2');
   assert.equal(address.pathname, '/event-score-pad/');
@@ -133,33 +133,62 @@ test('new-game menu replaces band with Pre Queen and preserves the regular 3C ro
   assert.equal(address.searchParams.get('t'), '2');
 });
 
-test('Pre Queen qualifying launches with seven points and retains the both-lose cap rule', () => {
+test('qualifying gives both players their 20th visit and records both losses below seven', () => {
   const { context: p } = menuLaunch('prequeen-qual');
   beginEntry(p);
   assert.deepEqual(Array.from(p.S.p, x => x.h), [7, 7]);
-  assert.equal(p.S.cfg.limit, 25); assert.equal(p.S.cfg.back, true); assert.equal(p.S.cfg.clk, 0);
-  assert.equal(p.S.round, '予選リーグ');
-  p.S.inn = 25; p.S.turn = 1; p.S.p[0].s = 6; p.S.p[1].s = 5; p.next();
+  assert.equal(p.S.cfg.limit, 20); assert.equal(p.S.cfg.clk, 0);
+  assert.equal(p.S.round, 'ゼッケン決定戦');
+  p.S.inn = 20; p.S.p[0].s = 6; p.S.p[1].s = 5; p.next();
+  assert.equal(p.S.turn, 1); assert.equal(p.S.over, null); p.next();
   assert.equal(p.S.over.w, -2);
 });
 
-test('Pre Queen final launches with ten points and retains sudden death on a tied cap', () => {
-  const { context: p } = menuLaunch('prequeen-final');
-  beginEntry(p);
-  assert.deepEqual(Array.from(p.S.p, x => x.h), [10, 10]);
-  assert.equal(p.S.cfg.back, false); assert.equal(p.S.cfg.limit, 25); assert.equal(p.S.cfg.clk, 0);
-  p.S.inn = 25; p.S.turn = 1; p.S.p[0].s = 8; p.S.p[1].s = 8; p.next();
-  assert.equal(p.S.sd, true); assert.equal(p.S.over, null);
-  p.add(0, 1); assert.equal(p.S.over.w, 0);
+test('qualifying target at the cap still grants the equalizing visit', () => {
+  const { context: p } = menuLaunch('prequeen-qual');
+  beginEntry(p); p.S.inn = 20;
+  for (let i = 0; i < 8; i++) p.add(0, 1);
+  assert.equal(p.S.p[0].s, 7); p.next();
+  assert.equal(p.S.rep, true); assert.equal(p.S.over, null);
+  for (let i = 0; i < 7; i++) p.add(1, 1);
+  assert.equal(p.S.over.w, -1);
 });
 
-test('refereed championship has the final rules and ordinary matches stay touch-operated', () => {
+for (const [id, stage, target, limit] of [['prequeen-final', 'ベスト8まで', 7, 20], ['prequeen-semi', '準決勝', 10, 25]]) {
+  test(stage + ' applies the correct target, cap and existing tie-break', () => {
+    const { context: p } = menuLaunch(id);
+    beginEntry(p);
+    assert.equal(p.S.round, stage); assert.deepEqual(Array.from(p.S.p, x => x.h), [target, target]);
+    assert.equal(p.S.cfg.back, false); assert.equal(p.S.cfg.referee, false);
+    assert.equal(p.S.cfg.limit, limit); assert.equal(p.S.cfg.clk, 0);
+    p.S.inn = limit; p.next(); assert.equal(p.S.over, null); p.next();
+    assert.equal(p.S.sd, true); p.add(0, 1); assert.equal(p.S.over.w, 0);
+    const second = menuLaunch(id).context;
+    beginEntry(second); second.S.inn = limit; second.S.turn = 1;
+    second.add(1, 1); second.next(); assert.equal(second.S.over.w, 1);
+  });
+}
+
+test('refereed final continues through inning 26 until the tenth point without an answering visit', () => {
   const { context: p } = menuLaunch('prequeen-referee');
+  beginEntry(p);
   assert.equal(p.S.cfg.referee, true); assert.equal(p.S.round, '決勝');
   assert.deepEqual(Array.from(p.S.p, x => x.h), [10, 10]);
-  assert.equal(p.S.cfg.limit, 25); assert.equal(p.S.cfg.back, false); assert.equal(p.S.cfg.end, 'sd');
-  assert.equal(menuLaunch('prequeen-final').context.S.cfg.referee, false);
-  assert.equal(menuLaunch('prequeen-qual').context.S.cfg.referee, false);
+  assert.equal(p.S.cfg.limit, 0); assert.equal(p.S.cfg.clk, 0); assert.equal(p.S.cfg.back, false);
+  p.S.inn = 25; p.S.p[1].s = 2; p.next(); p.next();
+  assert.equal(p.S.inn, 26); assert.equal(p.S.sd, false); assert.equal(p.S.over, null);
+  for (let i = 0; i < 10; i++) p.add(0, 1);
+  assert.equal(p.S.over.w, 0);
+});
+
+test('legacy final reload keeps players and score but discards the obsolete sudden death state', () => {
+  const match = menuLaunch('prequeen-referee'), p = match.context;
+  beginEntry(p); p.S.cfg.limit = 25; p.S.cfg.end = 'sd'; p.S.sd = true;
+  p.S.inn = 26; p.S.p[0].s = 8; p.S.p[1].s = 8;
+  const { context: r } = reloadEntry(match);
+  assert.equal(r.S.cfg.limit, 0); assert.equal(r.S.cfg.referee, true);
+  assert.equal(r.S.inn, 26); assert.equal(r.S.sd, false); r.add(0, 1);
+  assert.equal(r.S.p[0].s, 9); assert.equal(r.S.over, null); r.add(0, 1); assert.equal(r.S.over.w, 0);
 });
 
 test('Pre Queen games use independent rooms and rereading their setup preserves the score', () => {
@@ -168,7 +197,7 @@ test('Pre Queen games use independent rooms and rereading their setup preserves 
   beginEntry(p);
   assert.notEqual(first.address.searchParams.get('match'), second.address.searchParams.get('match'));
   assert.deepEqual(Array.from(p.S.p, x => x.h), [7, 7]);
-  assert.equal(p.S.cfg.limit, 25); assert.equal(p.S.cfg.clk, 0);
+  assert.equal(p.S.cfg.limit, 20); assert.equal(p.S.cfg.clk, 0);
   p.add(0, 1); p.takeCfg();
   assert.equal(p.S.p[0].s, 1); assert.equal(p.S.p[0].h, 7);
 });
@@ -241,7 +270,7 @@ test('picking the second name enables banking and Start on the same screen witho
 });
 
 test('older saved setups with both names can start without a retired banking button', () => {
-  const env = menuLaunch('prequeen-final'), p = env.context;
+  const env = menuLaunch('prequeen-semi'), p = env.context;
   p.prepSelect(0, { key: 'a', n: 'テスト選手 A' }); p.prepSelect(1, { key: 'b', n: 'テスト選手 B' });
   const reloaded = reloadEntry(env), r = reloaded.context;
   r.window.addEventListener = () => {};
@@ -252,7 +281,7 @@ test('older saved setups with both names can start without a retired banking but
 });
 
 test('reload preserves selected names, banking order and a started match', () => {
-  const first = menuLaunch('prequeen-final'); let p = first.context;
+  const first = menuLaunch('prequeen-semi'); let p = first.context;
   p.prepSelect(0, { key: 'a', n: '選手A' });
   const picking = reloadEntry(first); p = picking.context;
   assert.equal(p.S.prep.players[0].n, '選手A'); assert.equal(p.S.prep.stage, 'players');
@@ -441,7 +470,10 @@ test('admin issues the new mode separately from the existing qualifying and fina
   assert.equal(queen.c.preset, 'w3c-queen');
   assert.equal(queen.c.title, 'W3C PRE QUEEN CUP 2026');
   assert.equal(queen.c.h[0], 25); assert.equal(queen.c.to, 2);
-  assert.equal(presets.find(preset => preset.id === 'queenL').c.h[0], 7);
+  for (const [id, points, cap, control] of [['queenL',7,20,'pad'], ['queenF',7,20,'pad'], ['queenS',10,25,'pad'], ['queenZ',10,0,'phone']]) {
+    const c = presets.find(preset => preset.id === id).c;
+    assert.equal(c.h[0], points); assert.equal(c.limit, cap); assert.equal(c.clk, 0); assert.equal(c.ctl, control);
+  }
   assert.equal(presets.find(preset => preset.id === 'queenF').c.h[0], 7);
   assert.equal(presets.find(preset => preset.id === 'queenS').c.h[0], 10);
 });
