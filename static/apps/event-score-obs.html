@@ -61,6 +61,15 @@ body.bar .rw{flex:1 1 0;min-width:0;min-height:0;padding-right:20px}
 body.bar .rw .n{font-size:30px}body.bar .rw .s{font-size:56px;min-width:70px}
 body.bar .sp{flex:none;border-top:0;padding:0 20px;gap:10px}
 body.bar .sp img{height:66px}
+/* Preserve space for scores and names alongside all three sponsor marks at 720p. */
+body.bar #card{container-type:inline-size}
+@container (max-width:1600px){
+  body.bar #card:has(.sp:not([hidden])) .hd{max-width:19cqw;padding-inline:12px;gap:6px}
+  body.bar #card:has(.sp:not([hidden])) .rw{gap:5px;padding-right:10px}
+  body.bar #card:has(.sp:not([hidden])) .rw .s{min-width:48px}
+  body.bar .sp{gap:6px;padding-inline:10px}
+  body.bar .sp img{height:clamp(30px,3.5cqw,54px)}
+}
 /* whole screen for a monitor in the room */
 body.mon{background:#060D18}
 body.mon #card{left:0;top:0;width:100vw;height:100vh;border-radius:0;box-shadow:none;display:grid;grid-template-columns:minmax(0,1fr) 20vw minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;background:#060D18;gap:1.4vh 1vw;padding:1.6vh 1.2vw}
@@ -153,9 +162,21 @@ body.queen.mon .rw .o{font-size:2.4vh}
     if (pos === 'tr' || pos === 'br') { c.style.left = 'auto'; c.style.right = '40px'; c.style.transformOrigin = '100% ' + (pos === 'br' ? '100%' : '0'); }
     if (pos === 'bl' || pos === 'br') { c.style.top = 'auto'; c.style.bottom = '40px'; if (pos === 'bl') c.style.transformOrigin = '0 100%'; }
   }
-  /* sponsors' logos shown with the score, per event (the match id may carry a suffix such as w3c-1205-t2). Files are the ones the organiser supplied. */
-  var SPONSORS = { 'w3c-1205': [['/img/event/w3c-1205/sp-3seconds.jpg', '3seconds'], ['/img/event/w3c-1205/sp-labeaute.png', 'La Beaute']] };
-  Object.keys(SPONSORS).forEach(function (k) { if (match === k || match.indexOf(k + '-') === 0) { SPONSORS[k].forEach(function (s) { var i = new Image(); i.src = s[0]; i.alt = s[1]; $('sp').appendChild(i); }); $('sp').hidden = /[?&]sponsor=0/.test(q); } });
+  var eventSponsors = [
+    ['/img/event/w3c-1205/sp-3seconds.jpg', '3seconds'],
+    ['/img/event/w3c-1205/sp-labeaute.png', 'La Beaute'],
+    ['/img/event/w3c-1205/sp-marutomo.png', 'マルトモ']
+  ];
+  var sponsorStrip = $('sp'), venueMatch = /^w3c-1205(?:-|$)/.test(match);
+  var sponsorsOff = /[?&]sponsor=0(?:&|$)/.test(q);
+  function showSponsors(cfg) {
+    // The venue uses table IDs; matches started from the Pre Queen menu identify themselves in cfg.
+    sponsorStrip.hidden = sponsorsOff || !(venueMatch || cfg.entry === 'prequeen');
+    if (sponsorStrip.hidden || sponsorStrip.querySelector('img')) return;
+    eventSponsors.forEach(function (sponsor) {
+      var img = new Image(); img.src = sponsor[0]; img.alt = sponsor[1]; sponsorStrip.appendChild(img);
+    });
+  }
   /* Between games the stream shows the organiser's tables (event-board): the result panel first, then the standings or the bracket,
      until the next game starts at this table. &board=0 turns this off, &boardwait=<seconds> sets how long the result stays (default 10).
      The board page says when it has something to show; without that (no draw made yet) nothing covers the picture. */
@@ -219,6 +240,7 @@ body.queen.mon .rw .o{font-size:2.4vh}
   function draw(m, live) {
     if (!m || m.type !== 'state' || !m.p || m.p.length !== 2 || (m.m && m.m !== match)) return;
     var g = m.cfg || {}, pk = g.mode === 'pocket', stats = g.stats !== false && !pk;
+    showSponsors(g);
     queen = QC.active(g); clockLength = g.clk | 0;
     document.body.classList.toggle('queen', queen);
     var badges = QC.status(m);
