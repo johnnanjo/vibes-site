@@ -19,6 +19,21 @@ function part(source, start, end) { const a = source.indexOf(start), b = source.
 let passed = 0;
 function test(name, run) { run(); console.log(`ok ${++passed} - ${name}`); }
 
+// CI runs the site build first. Source-only tests can also run in a fresh checkout.
+const startPage = 'dist/pages/count/index.html';
+if (fs.existsSync(new URL(startPage, root))) {
+  test('the published start page carries matching QR, event and menu scripts before initialization', () => {
+    const html = read(startPage);
+    const init = html.indexOf('CM = window.VibesCountMenu');
+    assert(init > 0);
+    for (const file of ['qr', 'queen-cup', 'count-menu']) {
+      assert(!html.includes('src="/js/' + file + '.js"'));
+      const script = read('static/js/' + file + '.js').replace(/<\/script/gi, '<\\/script');
+      assert(html.slice(0, init).includes('<script>' + script + '</script>'), file);
+    }
+  });
+}
+
 test('expiry uses the exact 23:59 Japan-time boundary', () => {
   const { cm } = environment();
   assert.equal(cm.preQueenOpen(Date.parse('2026-12-05T23:58:59.999+09:00')), true);
