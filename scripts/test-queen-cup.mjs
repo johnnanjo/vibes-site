@@ -70,10 +70,17 @@ function operator() {
   return env;
 }
 
-function display() {
+function display(match = 'test', query = '') {
   const env = environment();
-  Object.assign(env.context, { c: env.element('card'), queen: false, clockLength: 0,
+  const logos = [];
+  Object.assign(env.element('sp'), {
+    querySelector: () => logos[0],
+    appendChild: img => logos.push(img),
+    children: logos
+  });
+  Object.assign(env.context, { match, q: query, Image: class {}, c: env.element('card'), queen: false, clockLength: 0,
     CK: null, showRes: false, boardShow() {}, esc: String });
+  vm.runInContext(section(overlay, '  var eventSponsors =', '  /* Between games'), env.context);
   vm.runInContext(section(overlay, '  function draw(m, live)', '  function connect() {'), env.context);
   return env;
 }
@@ -415,6 +422,21 @@ test('OBS receives title, cap, both status badges and the exact used EXT slot', 
   assert.equal(output.element('queenFinal').hidden, false);
   assert.equal(output.element('queenEqual').hidden, false);
   assert.match(output.element('oA').innerHTML, /^<u><\/u><u class="used">/);
+});
+
+test('Pre Queen streams display the three sponsors once and honor the hide option', () => {
+  for (const [match, cfg, query, visible] of [
+    ['w3c-1205-t2', {}, '', true], ['pq-round', { entry: 'prequeen' }, '', true],
+    ['w3c-1205', {}, '?sponsor=0', false], ['other-event', {}, '', false]
+  ]) {
+    const out = display(match, query);
+    out.context.showSponsors(cfg);
+    out.context.showSponsors(cfg);
+    const strip = out.element('sp');
+    assert.equal(strip.hidden, !visible);
+    assert.deepEqual(strip.children.map(i => i.alt), visible ? ['3seconds', 'La Beaute', 'マルトモ'] : []);
+    for (const image of strip.children) assert(fs.existsSync(new URL('static' + image.src, root)));
+  }
 });
 
 test('OBS gauge turns red only below 10 seconds and stops flashing after extension', () => {
