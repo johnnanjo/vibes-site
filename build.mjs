@@ -30,7 +30,9 @@ const cur = { news: 'n', results: 'r', 'house-tournament': 't', live: 'l' };
 
 /* ================= HOME ================= */
 function home() {
-  const n1 = official[0], n2 = official[1];
+  const [first, highlight] = official;
+  const n1 = official.find((t) => t.homeNextOfficial === true && t.d === first?.d) || first;
+  const n2 = highlight === n1 ? first : highlight;
   const days = [...byDay(upcoming.filter((t) => t.d >= today && t.d <= addDays(today, 13))).entries()].slice(0, 7);
   const firstWeekend = days.find(([d]) => [0, 6].includes(wdOf(d)))?.[0] || days[0]?.[0];
   const recentOff = withResults.filter((t) => t.cat === 'official').slice(0, 6);
