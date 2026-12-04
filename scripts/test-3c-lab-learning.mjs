@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { buildLabCourses } from '../lib/3c-lab-courses.mjs';
 import { pageData } from './lab-positions.mjs';
 import { matchesCard, viewFromHash, copyPositions, transformPositions, moveBall,
   rankConfigurations, samplePath, pathLength, makeDeck, tipZone, restoreProgress }
@@ -9,7 +10,7 @@ import { matchesCard, viewFromHash, copyPositions, transformPositions, moveBall,
 const { cards } = pageData();
 let passed = 0;
 function test(name, fn) { fn(); passed++; console.log('OK ' + name); }
-test('20枚すべてを元の配置で検索できる', () => {
+test('全カードを元の配置で検索できる', () => {
   for (const card of cards) {
     const [match] = rankConfigurations(cards, copyPositions(card.geo));
     assert.equal(match.card.id, card.id); assert.equal(match.error, 0);
@@ -112,5 +113,31 @@ test('公開ページは外部素材・外部APIなしで拡張できる', () =>
   assert.match(html, /vibes-3c-fav/);
   assert.match(html, /id="pc-data">__POS__/);
   assert.match(html, /id="l3-legacy"/);
+});
+test('実戦講座の各配置・復習リンク・症状別の飛び先が一致する', () => {
+  const courses = JSON.parse(fs.readFileSync(new URL('../data/3c-lab-courses.json', import.meta.url)));
+  const pages = new Map();
+  buildLabCourses((url, html) => pages.set(url, html), courses, cards);
+  const guide = '/pages/3c-lab/lessons';
+  const home = pages.get(guide);
+  const legacy = fs.readFileSync(new URL('../static/apps/3c-lab.html', import.meta.url), 'utf8');
+  assert.equal(pages.size, courses.length + 1);
+  for (const c of courses) {
+    const page = pages.get(guide + '/' + c.id);
+    assert.ok(home.includes(guide + '/' + c.id + '/'));
+    assert.ok(page.includes(c.answer));
+    for (const lesson of c.lessons) assert.ok(page.includes('id="' + lesson.id + '"'));
+    for (const id of c.cards) {
+      assert.ok(cards.some(card => card.id === id));
+      assert.ok(page.includes('/pages/3c-lab/#practice-' + id));
+    }
+    for (const link of c.links) {
+      if (link.startsWith('practice-')) assert.ok(cards.some(card => 'practice-' + card.id === link));
+      else if (link !== 'cards') assert.ok(legacy.includes('id="' + link + '"'));
+    }
+  }
+  for (const match of home.matchAll(/href="(\/pages\/3c-lab\/lessons\/[^"]+)\/#([^"]+)"/g)) {
+    assert.ok(pages.get(match[1]).includes('id="' + match[2] + '"'));
+  }
 });
 console.log(passed + ' learning checks passed');

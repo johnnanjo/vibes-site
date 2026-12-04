@@ -5,6 +5,7 @@ import path from 'node:path';
 import { esc, write, copyDir, md, mdJa, ymdJa, wdEn, wdOf, wdJa, addDays, daysBetween, hm, svg, ball, trunc, SITE, LINE_ADD, LINE_ID, EMAIL } from './lib/util.mjs';
 import { loadAll, GAME, CLS, FEAT, ENTRY, ORG, DISC } from './lib/data.mjs';
 import { page, LANGS, VER, TOOLS } from './lib/layout.mjs';
+import { buildLabCourses } from './lib/3c-lab-courses.mjs';
 import { pageData as labPositions } from './scripts/lab-positions.mjs';
 import { tRow, rRow, nRow, pCard, nextOfficial, oRow, todayBlock, transitBlock, discTiles, shopCta, dayGroup, catBadge, gamesLabel, classLabel, fdot } from './lib/parts.mjs';
 
@@ -508,6 +509,8 @@ function contentPages() {
   {
     const lab = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/3c-lab.json'), 'utf8'));
     const labPos = labPositions(); /* position cards: paths worked out from data/3c-lab-shots.json */
+    const courses = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/3c-lab-courses.json'), 'utf8'));
+    buildLabCourses(put, courses, labPos.cards);
     const nm = (v) => { const k = String(v || '').match(/^(.*?)（(.*)）$/); return k ? [k[1], k[2]] : [String(v || ''), '']; };
     const P = lab.patterns.map((x, i) => ({ ...x, no: String(i + 1).padStart(2, '0'), nm: nm(x.pattern_jp) }));
     const chips = P.map((x) => `<a href="#pat-${x.no}">${esc(x.nm[0])}</a>`).join('');
@@ -517,7 +520,7 @@ function contentPages() {
     const fig = (x) => { const g = labSvg(x.id, esc(x.nm[0] + 'の軌道図。' + (x.cushion_route || ''))); return g ? `<div class="fg">${g}</div>` : ''; };
     const cats = [...new Set(P.map((x) => x.category))];
     const cards = cats.map((c) => `<h3 class="l3-cat">${esc(c)}</h3><div class="l3-dic">${P.filter((x) => x.category === c).map(card).join('')}</div>`).join('');
-    put('/pages/3c-lab', page({ title: 'VIBES 3C LAB｜スリークッションの取り口辞典・基礎理論・システム計算', desc: 'スリークッションをこれから楽しみたい人へ。実戦の配置カード20枚と「取り口」の辞典、厚み・回転・クッションの基礎理論、ファイブ＆ハーフ・プラス・短長短の3つのシステムの自動計算をまとめました。', path: '/pages/3c-lab', cur: 'cr', body: fs.readFileSync(path.join(ROOT, 'static/apps/3c-lab.html'), 'utf8').replace('__CHIPS__', () => chips).replace('__CARDS__', () => cards).replace('__POSN__', () => String(labPos.cards.length)).replace('__POS__', () => JSON.stringify(labPos).replace(/</g, '\\u003c')) }));
+    put('/pages/3c-lab', page({ title: 'VIBES 3C LAB｜スリークッションの取り口辞典・基礎理論・システム計算', desc: `スリークッションの取り口を学ぶ実戦講座と配置カード${labPos.cards.length}枚。厚み・回転・キスの見直し、空クッション、3つのシステム計算を実台の練習につなげます。`, path: '/pages/3c-lab', cur: 'cr', body: fs.readFileSync(path.join(ROOT, 'static/apps/3c-lab.html'), 'utf8').replace('__CHIPS__', () => chips).replace('__CARDS__', () => cards).replaceAll('__POSN__', () => String(labPos.cards.length)).replace('__POS__', () => JSON.stringify(labPos).replace(/</g, '\\u003c')) }));
   }
   /* VIBES DIGITAL LAB: intro pages (screens only for now; the flow to start using it is published once decided) */
   {

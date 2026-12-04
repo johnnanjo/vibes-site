@@ -103,3 +103,7 @@
  .l3-workbench .l3-panel-body,.l3-workbench .l3-panel-head{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.l3-enhanced *{scroll-behavior:auto!important}}
+
+.l3 .l3-course-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:20px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;color:var(--night);text-decoration:none;font-size:.94rem}
+.l3 .l3-course-entry strong{color:var(--blue);white-space:nowrap}
+.l3 .l3-course-entry:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
