@@ -1,5 +1,6 @@
+import { board, BALLS, esc } from './3c-lab-board.mjs';
 import { TIP_ZONES, copyPositions, transformPositions, moveBall, rankConfigurations,
-  pathLength, samplePath, makeDeck, tipZone, restoreProgress, viewFromHash } from './3c-lab-learning-core.mjs';
+  pathLength, makeDeck, tipZone, restoreProgress, viewFromHash } from './3c-lab-learning-core.mjs';
 
 /* Original VIBES interface. All diagrams use the existing, locally built teaching data. */
 function init() {
@@ -10,8 +11,6 @@ function init() {
   try { data = JSON.parse($('pc-data').textContent); } catch { return; }
   if (!data.cards?.length) return;
   const cards = data.cards, known = new Set(cards.map((c) => c.id)), byId = new Map(cards.map((c) => [c.id, c]));
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const emit = (name, detail) => window.dispatchEvent(new CustomEvent('vibes:3c-' + name, { detail }));
   const KEY = 'vibes-3c-learning-v1';
   let progress = restoreProgress(null, known), canSave = true, favorites = [];
@@ -23,7 +22,6 @@ function init() {
   let choice = '', answered = false, explanation = false, speed = 1, fraction = 0, raf = 0, lastFrame = 0;
   let drag = null;
   const decks = new Map(), reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const BALLS = [['cue', '手球（白）', '#FFFFFF'], ['o1', '第1的球（黄）', '#FACC15'], ['o2', '第2的球（赤）', '#F43F5E']];
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { canSave = false; }
   }
@@ -41,38 +39,6 @@ function init() {
   function labels(c) {
     return '<div class="l3-labels"><span class="blue">' + esc(c.level) + '</span><span>' +
       esc(c.cat) + '</span><span>配置 #' + String(c.no).padStart(2, '0') + '</span></div>';
-  }
-  function board(geo, title, options = {}) {
-    const p = (q) => [60 + q[0] * 100, 60 + q[1] * 100];
-    const pointList = (a) => a.map((q) => p(q).join(',')).join(' ');
-    let s = '<svg class="l3-board' + (options.edit ? ' editable' : '') + '" viewBox="0 0 920 520" role="img" aria-label="' + esc(title) + '">';
-    s += '<rect width="920" height="520" rx="10" fill="#171A22"/><rect x="42" y="42" width="836" height="436" rx="8" fill="#153F78"/><rect x="60" y="60" width="800" height="400" fill="#1E5AA8"/>';
-    for (let x = 1; x < 8; x++) s += '<path d="M' + (60 + x * 100) + ',60V460" stroke="#FFFFFF" stroke-opacity=".1" stroke-dasharray="4 7"/><circle cx="' + (60 + x * 100) + '" cy="26" r="3" fill="#F3F4EF"/><circle cx="' + (60 + x * 100) + '" cy="494" r="3" fill="#F3F4EF"/>';
-    for (let y = 1; y < 4; y++) s += '<path d="M60,' + (60 + y * 100) + 'H860" stroke="#FFFFFF" stroke-opacity=".1" stroke-dasharray="4 7"/><circle cx="26" cy="' + (60 + y * 100) + '" r="3" fill="#F3F4EF"/><circle cx="894" cy="' + (60 + y * 100) + '" r="3" fill="#F3F4EF"/>';
-    if (options.edit) {
-      for (let x = 0; x <= 8; x++) s += '<text x="' + (60 + x * 100) + '" y="48" text-anchor="middle" fill="#F3F4EF" font-size="17">' + x + '</text>';
-      for (let y = 0; y <= 4; y++) s += '<text x="48" y="' + (66 + y * 100) + '" text-anchor="end" fill="#F3F4EF" font-size="17">' + y + '</text>';
-    }
-    if (options.trace && geo.pre) {
-      s += '<polyline points="' + pointList(geo.pre) + '" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><polyline points="' + pointList(geo.post) + '" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linejoin="round"/>';
-      geo.marks.forEach((q, i) => {
-        const [x, y] = p(q);
-        const tx = Math.max(78, Math.min(842, x)), ty = Math.max(78, Math.min(442, y));
-        s += '<circle cx="' + tx + '" cy="' + ty + '" r="13" fill="#38BDF8"/><text x="' + tx + '" y="' + (ty + 6) + '" text-anchor="middle" font-size="18" fill="#111827">' + (i + 1) + '</text>';
-      });
-    }
-    let cue = geo.cue, o1 = geo.o1;
-    if (options.fraction != null && geo.pre) {
-      const full = geo.pre.concat(geo.post.slice(1)), contact = pathLength(geo.pre) / pathLength(full);
-      cue = samplePath(full, options.fraction);
-      o1 = samplePath(geo.ob, Math.max(0, (options.fraction - contact) / (1 - contact || 1)));
-    }
-    for (const [key, label, color] of BALLS.slice().reverse()) {
-      const [x, y] = p(key === 'cue' ? cue : key === 'o1' ? o1 : geo.o2);
-      if (options.edit && selectedBall === key) s += '<circle cx="' + x + '" cy="' + y + '" r="22" fill="none" stroke="#F3F4EF" stroke-width="2" stroke-dasharray="5 4"/>';
-      s += '<g' + (options.edit ? ' data-ball-key="' + key + '"' : '') + '><circle cx="' + x + '" cy="' + y + '" r="12" fill="' + color + '" stroke="#111827" stroke-width="2"/><circle cx="' + (x - 3) + '" cy="' + (y - 4) + '" r="3.5" fill="#FFFFFF" fill-opacity=".55"/>' + (options.edit ? '<circle cx="' + x + '" cy="' + y + '" r="25" fill="transparent"/>' : '') + '</g>';
-    }
-    return s + '</svg>';
   }
   function controls() {
     return '<div class="l3-actions"><button type="button" class="primary" data-action="play">軌道を再生</button><button type="button" data-action="reset-motion">最初に戻す</button><button type="button" data-action="step">1区間進む</button><label>再生速度<select id="l3-speed"><option value=".5"' + (speed === .5 ? ' selected' : '') + '>ゆっくり</option><option value="1"' + (speed === 1 ? ' selected' : '') + '>ふつう</option><option value="2"' + (speed === 2 ? ' selected' : '') + '>速い</option></select></label></div><p class="l3-help" id="l3-motion-status" aria-live="polite">白が手球、黄が第1的球、赤が第2的球。数字はクッションに入る順番です。</p>';
@@ -95,7 +61,7 @@ function init() {
       '<div class="l3-intro-links"><a href="#cards" data-view="cards">配置カード・取り口辞典</a><a href="#theory" data-view="theory">基礎理論を学ぶ</a><a href="#system" data-view="system">システムを計算する</a><a href="/pages/personal-data-note">練習の成績を記録する</a></div>' + note() + '<p class="l3-help" id="l3-storage-message">' + (canSave ? 'マイ帳面と学習状況は、この端末のブラウザ内に保存します。会員登録は不要です。' : 'このブラウザでは学習状況を保存できません。画面を閉じると今回の記録が消えます。') + '</p></div>';
   }
   function search() {
-    return '<div class="l3-flow"><header><p class="eyebrow">配置検索</p><h2 tabindex="-1">3球を置いて、似た配置を探す</h2><p class="muted">球のボタンを選び、台をタップするか球をドラッグしてください。数字や矢印キーでも動かせます。</p></header><div class="l3-panel"><div id="l3-search-board" tabindex="0" role="group" aria-label="球の配置を編集。選んだ球を矢印キーで動かせます。">' + board(positions, '配置検索用の3球', { edit: true }) + '</div><div class="l3-panel-body"><div class="l3-ball-buttons">' + BALLS.map(([key, label, color]) => '<button type="button" data-action="select-ball" data-ball="' + key + '" aria-pressed="' + (key === selectedBall) + '"><span class="l3-ball-dot" style="--ball:' + color + '" aria-hidden="true"></span>' + label + '</button>').join('') +
+    return '<div class="l3-flow"><header><p class="eyebrow">配置検索</p><h2 tabindex="-1">3球を置いて、似た配置を探す</h2><p class="muted">球のボタンを選び、台をタップするか球をドラッグしてください。数字や矢印キーでも動かせます。</p></header><div class="l3-panel"><div id="l3-search-board" tabindex="0" role="group" aria-label="球の配置を編集。選んだ球を矢印キーで動かせます。">' + board(positions, '配置検索用の3球', { edit: true, selectedBall }) + '</div><div class="l3-panel-body"><div class="l3-ball-buttons">' + BALLS.map(([key, label, color]) => '<button type="button" data-action="select-ball" data-ball="' + key + '" aria-pressed="' + (key === selectedBall) + '"><span class="l3-ball-dot" style="--ball:' + color + '" aria-hidden="true"></span>' + label + '</button>').join('') +
       '</div><div class="l3-field-row"><label>選んだ球の横位置（0〜8）<input id="l3-ball-x" type="number" min=".14" max="7.86" step=".01" value="' + positions[selectedBall][0] + '"></label><label>選んだ球の縦位置（0〜4）<input id="l3-ball-y" type="number" min=".14" max="3.86" step=".01" value="' + positions[selectedBall][1] + '"></label></div><p class="l3-help" id="l3-position-status" aria-live="polite">左上が横0・縦0。矢印キーは0.1ずつ、Shiftと一緒なら0.5ずつ動きます。</p><div class="l3-actions"><button type="button" class="primary" data-action="search">この配置で探す</button><button type="button" data-action="flip-x">左右を反転</button><button type="button" data-action="flip-y">上下を反転</button><button type="button" data-action="reset-search">初めの配置に戻す</button></div></div></div>' +
       '<div><h3 id="l3-search-count" aria-live="polite"></h3><p class="l3-help">登録した' + cards.length + '配置の球の位置を比べ、近い順に表示します。左右・上下を反転した配置も含みます。取り口や得点の正解を判定する機能ではありません。</p></div><div id="l3-search-results" class="l3-result-grid"></div></div>';
   }
@@ -131,7 +97,7 @@ function init() {
   }
   function paintSearch(updateResults = true) {
     if (view !== 'search') return;
-    $('l3-search-board').innerHTML = board(positions, '配置検索用の3球', { edit: true });
+    $('l3-search-board').innerHTML = board(positions, '配置検索用の3球', { edit: true, selectedBall });
     stage.querySelectorAll('[data-action=select-ball]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ball === selectedBall));
     $('l3-ball-x').value = positions[selectedBall][0]; $('l3-ball-y').value = positions[selectedBall][1];
     if (updateResults) results();
