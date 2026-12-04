@@ -492,7 +492,16 @@ function contentPages() {
   put('/pages/count-studio', { raw: fs.readFileSync(path.join(ROOT, 'static/apps/count-studio.html'), 'utf8').replace('<head>', () => '<head><script>if(!/[?&]r=\\d{6}/.test(location.search)){' + gateSrc + '}</script>') });
   put('/pages/digilab-intro', { raw: '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://vibesbilliards.com/pages/digital-lab"><meta http-equiv="refresh" content="0;url=/pages/digital-lab#studio"><title>VIBES DIGITAL LAB</title><a href="/pages/digital-lab#studio">VIBES DIGITAL LAB の紹介ページへ</a>' });
   /* guide page is unpublished for now (static/apps/count-3c-guide.html). Re-add put('/pages/count-3c-guide', …) to publish. */
-  put('/pages/count', { raw: gated('count-home.html') });
+  // Keep the start menu and its startup scripts in one offline-cached document.
+  // Installed monitors can still have an older cache-first service worker.
+  const countHome = gated('count-home.html').replace(
+    /<script src="\/js\/([\w-]+\.js)"><\/script>/g,
+    (_, name) => {
+      const source = fs.readFileSync(path.join(ROOT, 'static/js', name), 'utf8');
+      return '<script>' + source.replace(/<\/script/gi, '<\\/script') + '</script>';
+    }
+  );
+  put('/pages/count', { raw: countHome });
   put('/pages/count-pocket', { raw: gated('count-pocket.html') });
   put('/pages/count-remote', { raw: fs.readFileSync(path.join(ROOT, 'static/apps/count-remote.html'), 'utf8') });
   put('/pages/count-tour', { raw: gated('count-tour.html') });
