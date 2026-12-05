@@ -79,7 +79,8 @@ function display(match = 'test', query = '') {
     children: logos
   });
   Object.assign(env.context, { match, q: query, Image: class {}, c: env.element('card'), queen: false, clockLength: 0,
-    CK: null, showRes: false, boardShow() {}, esc: String });
+    CM: true, CK: null, showRes: false, boardShow() {}, esc: String });
+  vm.runInContext(section(overlay, '  var CMNOW =', '  function cmStop()'), env.context);
   vm.runInContext(section(overlay, '  var eventSponsors =', '  /* Between games'), env.context);
   vm.runInContext(section(overlay, '  function draw(m, live)', '  function connect() {'), env.context);
   return env;
