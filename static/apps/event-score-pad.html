@@ -490,7 +490,18 @@ button:active{transform:scale(.97)}
   }
   setInterval(function () { tick(false); }, 200);
   function snap() { var o = JSON.parse(JSON.stringify(S)); [0, 1].forEach(function (i) { o.p[i].avg = avg(i); o.p[i].in = Math.max(0, inns(i)); }); if (o.ck) { o.ck.left = ckLeft(); o.ck.t = Date.now(); } o.log = LOG.slice(-25); return o; }
-  function push() { if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify(snap())); } catch (e) {} } }
+  function push() { var o = null; if (ws && ws.readyState === 1) { try { o = snap(); ws.send(JSON.stringify(o)); } catch (e) {} } if (lws && lws.readyState === 1) { try { o = o || snap(); o.dev = liveDev(); lws.send(JSON.stringify(o)); } catch (e) {} } }
+  /* 2026-12-05: the menu gives every Pre Queen game a new match id, so the stream overlay lost the table between games. Games opened from the menu (ids "pq-…") are also sent to one fixed room, "pq-live"; the overlay opened with ?match=pq-live follows the table all day. */
+  var lws = null, ltimer = null, ltries = 0;
+  function liveDev() { var k = 'vibes-pad-dev', v = ''; try { v = localStorage.getItem(k) || ''; if (!v) { v = Math.random().toString(36).slice(2, 10); localStorage.setItem(k, v); } } catch (e) {} return v || 'x'; }
+  function liveConnect() {
+    if (!/^pq-/.test(match) || match === 'pq-live') return;
+    try { lws = new WebSocket('wss://' + WSH + '/api/count/' + room('pq-live') + '?role=display'); } catch (e) { return; }
+    var lp; lws.onopen = function () { ltries = 0; push(); lp = setInterval(function () { if (lws.readyState === 1) lws.send('ping'); }, 25000); };
+    lws.onmessage = function (ev) { if (ev.data === 'pong') return; var m; try { m = JSON.parse(ev.data); } catch (e) { return; } if (m && m.type === 'hello') push(); };
+    lws.onclose = function () { clearInterval(lp); clearTimeout(ltimer); ltimer = setTimeout(liveConnect, Math.min(8000, 500 * Math.pow(2, ltries++))); };
+    lws.onerror = function () { try { lws.close(); } catch (e) {} };
+  }
   function store() { S.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function save() { store(); draw(); push(); }
   /* ---- connection: this page is the "display" side of the relay (the side whose state is kept and handed to late joiners) ---- */
@@ -504,6 +515,7 @@ button:active{transform:scale(.97)}
   }
   /* a device that has never held this match (swapped device, cleared browser) first asks the relay for the last known score */
   function start() {
+    liveConnect();
     if (!fresh) { takeCfg(); draw(); return connect(); }
     var w, done = false, go = function () { if (done) return; done = true; try { w.close(); } catch (e) {} entryLoading = false; takeCfg(); draw(); connect(); };
     try { w = new WebSocket('wss://' + WSH + '/api/count/' + room(match) + '?role=remote'); } catch (e) { return go(); }
