@@ -221,6 +221,8 @@ body.queen.mon .rw .o{font-size:2.4vh}
     var i = by(qu.shift());
     return { i: i, st: { q: qu, s: sp(list[i]) } };
   }
+  /* &cmnow=1 (2026-12-05, operator: 「CMを流して下さい」): the sponsor films start as soon as the page loads, with no finished game on screen. The next score change from the tablet ends the break as usual. */
+  var CMNOW = CM && /[?&]cmnow=1/.test(q), CMT0 = Date.now();
   function cmStop() { clearTimeout(cmTimer); clearTimeout(cmGuard); var v = $('cmv'); if (!v.hidden) { try { v.pause(); } catch (e) {} v.hidden = true; v.removeAttribute('src'); try { v.load(); } catch (e) {} bgm(true); } }
   function cmQueue() { clearTimeout(cmTimer); if (!CM) return; cmLeft = 0; cmTimer = setTimeout(cmPlay, CMWAIT * 1000); }
   function cmPlay() {
@@ -279,7 +281,7 @@ body.queen.mon .rw .o{font-size:2.4vh}
       $('ft').innerHTML = '<tr><th></th><th>' + (pk ? 'セット' : '得点') + '</th>' + (pk ? '' : '<th>イニング</th><th>アベレージ</th><th>ハイラン</th>') + '</tr>' + [0, 1].map(function (i) { var p = m.p[i]; return '<tr' + (w === i ? ' class="win"' : '') + '><td>' + esc(p.n) + '</td><td>' + (p.s | 0) + '</td>' + (pk ? '' : '<td>' + (p.in | 0) + '</td><td>' + esc(p.avg || '-') + '</td><td>' + (p.hr | 0) + '</td>') + '</tr>'; }).join('');
       $('fy').textContent = m.over.why === 'sd' ? 'サドンデスで決着' : m.over.why === 'limit' ? '打切り ' + lim + ' キュー' + (w === -2 ? '（どちらも試合点数に届かず）' : '') : '';
     }
-    boardShow(!!m.over && live !== false);
+    if (!(CMNOW && Date.now() - CMT0 < 8000)) boardShow(!!m.over && live !== false);   /* &cmnow=1: the score remembered by the relay must not end the break that was just started by hand */
     c.hidden = false; $('msg').hidden = true; try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {}
   }
   function tick() {
@@ -303,6 +305,7 @@ body.queen.mon .rw .o{font-size:2.4vh}
   if (!match) { $('msg').hidden = false; $('msg').textContent = 'アドレスの最後に、試合IDを付けて開いてください。例：/event-score-obs?match=w3c-1205'; return; }
   /* the last score seen stays on screen through a reload or a short loss of connection (a running clock is shown stopped until the next message) */
   try { var j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j) draw(j, false); } catch (e) {}
+  if (CMNOW) { bdOn = true; cmLeft = 0; clearTimeout(cmTimer); cmTimer = setTimeout(cmPlay, 4000); }
   connect(); window.addEventListener('online', function () { if (!ws || ws.readyState > 1) { clearTimeout(timer); connect(); } });
 })();
 </script>
