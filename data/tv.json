@@ -5,8 +5,10 @@
   "date": "2026-12-05",
   "title": "第5回 アマチュアスリークッションビリヤード 女王杯（Pre Queen Cup 2026-2027）",
   "place": "Billiards E-place",
-  "note": "配信予定。スコアは VIBES DIGITAL LAB の画面で表示します。",
-  "href": "/pages/tournament/w3c-20261205-pre-queen-cup-5"
+  "note": "御茶ノ水のBilliards E-placeから、スコア付きの大会映像をお届けします。",
+  "href": "/pages/tournament/w3c-20261205-pre-queen-cup-5",
+  "watchUrl": "https://youtube.com/live/5UW4QGrDPRk?feature=share",
+  "shortTitle": "女王杯"
  },
  "programs": [
   {
@@ -14,8 +16,7 @@
    "en": "LIVE",
    "ja": "大会ライブ配信・試合ハイライト",
    "note": "スコアつきの映像で、会場の「いま」を届けます。",
-   "on": false,
-   "st": "12.5 配信予定"
+   "on": true
   },
   {
    "ch": "02",

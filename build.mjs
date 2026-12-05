@@ -29,6 +29,14 @@ const blogs = { news: 'NEWS / 大会情報', results: '試合結果', 'house-tou
 const artsOf = (b) => articles.filter((a) => a.blog === b);
 const cur = { news: 'n', results: 'r', 'house-tournament': 't', live: 'l' };
 
+const tv = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tv.json'), 'utf8'));
+const broadcast = tv.next;
+function watchBroadcast() {
+  if (!broadcast?.watchUrl) return '';
+  const label = today === broadcast.date ? 'ライブ配信中' : '配信映像';
+  return `<a class="btn btn-lime" href="${esc(broadcast.watchUrl)}"><span data-live-date="${esc(broadcast.date)}">${label}</span>｜${esc(broadcast.shortTitle || broadcast.title)}をYouTubeで見る</a>`;
+}
+
 /* ================= HOME ================= */
 function home() {
   const [first, highlight] = official;
@@ -51,7 +59,8 @@ function home() {
   const body = `
 <div class="band"><div class="wrap">
 <div class="hero">
-<div style="display:flex;flex-direction:column;gap:14px">${n1 ? nextOfficial(n1, today, daysBetween(today, n1.d)) : ''}
+<div style="display:flex;flex-direction:column;gap:14px">${broadcast?.date === today ? watchBroadcast() : ''}
+${n1 ? nextOfficial(n1, today, daysBetween(today, n1.d)) : ''}
 ${n2 ? `<a class="mini-next" href="${n2.url}"><span class="cal-chip"><b>${+n2.d.slice(8)}</b><small>${+n2.d.slice(5, 7)}月</small></span><span style="min-width:0"><span style="display:block;font-size:11px;font-weight:700;color:var(--lime)">注目 あと${daysBetween(today, n2.d)}日</span><span style="display:block;font-size:14px;font-weight:900;line-height:1.4">${esc(n2.title)}</span><span style="display:block;font-size:11px;color:var(--sub-d)">${esc(n2.venue)}</span></span>${svg('next', 18, '#A3A8B5', 2.4)}</a>` : ''}</div>
 <div class="olist">
 <a class="btn btn-lime btn-block" href="/pages/tournaments">大会をさがす</a>
@@ -244,6 +253,7 @@ function tDetail(t) {
 </div></div>
 <main class="wrap"><div class="cols">
 <div style="display:flex;flex-direction:column;gap:14px;padding-top:20px">
+${broadcast?.href === t.url ? watchBroadcast() : ''}
 ${t.dead ? `<div class="msg ng">この大会は「${st}」となっています。最新情報は主催者にご確認ください。</div>` : ''}
 <dl class="card dl">${rows.join('')}</dl>
 ${flyer ? `<a href="${flyer}" target="_blank" rel="noopener" class="card" style="display:block;overflow:hidden"><img src="${flyer}" alt="${esc(t.title)}の大会要項" loading="lazy" style="display:block;width:100%"></a>` : ''}
@@ -557,10 +567,9 @@ ${o.extra || ''}<section class="sec"><div class="sec-h"><h2>${o.h2}</h2></div><d
   // 2026-11-24 ヘッダーの「ツール」の行き先（運営者の指定でボーラード単体のリンクをまとめた）。中身は lib/layout.mjs の TOOLS
   // 2026-11-24 VIBES BILLIARDS TV（運営者「VIBES BILLIARDS TV のコンテンツページの作成」）。中身は data/tv.json
   {
-    const tv = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tv.json'), 'utf8'));
     const ch = tv.channel || config.youtubeChannel || '';
     const nx = tv.next;
-    const next = nx ? `<section><div class="h"><h2>${esc(nx.label || '次のライブ配信')}</h2><span class="k mono">NEXT LIVE</span></div><a class="next" href="${esc(nx.href || ch)}"><span class="cd" data-until="${esc(nx.date)}"><b>${+nx.date.slice(8)}</b><small>${+nx.date.slice(5, 7)}月</small></span><span><span class="d mono">${esc(nx.date.replace(/-/g, '.'))}　${esc(nx.place || '')}</span><span class="t">${esc(nx.title)}</span><span class="n">${esc(nx.note || '')}</span></span></a></section>` : '';
+    const next = nx?.watchUrl ? `<section><div class="h"><h2>${esc(nx.title)}</h2></div><p>${esc(nx.note)}</p>${watchBroadcast()}</section>` : nx ? `<section><div class="h"><h2>${esc(nx.label || '次のライブ配信')}</h2><span class="k mono">NEXT LIVE</span></div><a class="next" href="${esc(nx.href || ch)}"><span class="cd" data-until="${esc(nx.date)}"><b>${+nx.date.slice(8)}</b><small>${+nx.date.slice(5, 7)}月</small></span><span><span class="d mono">${esc(nx.date.replace(/-/g, '.'))}　${esc(nx.place || '')}</span><span class="t">${esc(nx.title)}</span><span class="n">${esc(nx.note || '')}</span></span></a></section>` : '';
     const programs = (tv.programs || []).map((x) => `<div><span class="c mono">CH.${esc(x.ch)}</span><span class="st${x.st ? ' soon' : x.on ? '' : ' off'}">${esc(x.st || (x.on ? '公開中' : '準備中'))}</span><span class="e">${esc(x.en)}</span><b>${esc(x.ja)}</b><p>${esc(x.note || '')}</p></div>`).join('');
     const videos = (tv.videos || []).map((v) => `<a class="v" href="${esc(v.url || ch)}" target="_blank" rel="noopener"><span class="th"><span class="bg" aria-hidden="true">${esc(v.cat || '')}</span><span class="ct">${esc(v.cat || '')}</span><span class="pl"><span class="tri"></span></span>${v.len ? `<span class="ln2 mono">${esc(v.len)}</span>` : ''}</span><span class="tx"><b>${esc(v.title)}</b><small>${esc(v.note || '')}</small></span></a>`).join('');
     const body = fs.readFileSync(path.join(ROOT, 'static/apps/tv.html'), 'utf8').replace(/\{\{CH\}\}/g, esc(ch)).replace('{{NEXT}}', next).replace('{{PROGRAMS}}', programs).replace('{{VIDEOS}}', videos).replace('{{LINE}}', LINE_ADD);
