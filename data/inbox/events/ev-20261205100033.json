@@ -1,0 +1,68 @@
+[
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "文部科学大臣賞 第73回 全日本アマチュアポケットビリヤード選手権大会",
+    "date": "2026-11-28",
+    "date_display": "11月28日（土）〜29日（日）",
+    "venue": "名古屋市名東スポーツセンター",
+    "result_summary": "優勝：重田寛之、準優勝：吉喜隆一、3位：杉本優太",
+    "source_url": "https://japa.ne.jp/73rd_alljapan_amateur_result/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第23回 東日本埼玉選手権",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "セスパ東大宮店",
+    "result_summary": "",
+    "source_url": "https://japa.ne.jp/23rd_east_japan_saitama_entry/"
+  },
+  {
+    "organization": "NBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "2026 SAPPOROオープン",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "スポーツビリヤードキャノン",
+    "result_summary": "",
+    "source_url": "https://www.onthehill.jp/archives/65432"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "2026 全日本女子プロツアー第4戦",
+    "date": "2026-12-12",
+    "date_display": "12月12日（土）〜13日（日）",
+    "venue": "ビリヤードクラブ勝田",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/wp/2026/11/2026-ladies-tour-4th/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第25回 JPBAシニアオープン",
+    "date": "2026-12-13",
+    "date_display": "12月13日（日）",
+    "venue": "ビリヤード・ロサ",
+    "result_summary": "",
+    "source_url": "https://www.jpba-east.jp/news/25th-senior-open-info/"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "第37回 全日本プロ3C選手権大会 ADAM JAPAN杯",
+    "date": "2026-12-19",
+    "date_display": "12月19日（土）〜20日（日）",
+    "venue": "アカデミーZ",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/news/37th_all_japan_pro_3c_adam_cup/"
+  }
+]
