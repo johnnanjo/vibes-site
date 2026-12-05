@@ -162,12 +162,12 @@ test('qualifying target at the cap still grants the equalizing visit', () => {
   assert.equal(p.S.over.w, -1);
 });
 
-for (const [id, stage, target, limit] of [['prequeen-final', 'ベスト8まで', 7, 20], ['prequeen-semi', '準決勝', 10, 25]]) {
+for (const [id, stage, target, limit, referee] of [['prequeen-final', 'ベスト8まで', 7, 20, false], ['prequeen-semi', '準決勝', 10, 25, true]]) {
   test(stage + ' applies the correct target, cap and existing tie-break', () => {
     const { context: p } = menuLaunch(id);
     beginEntry(p);
     assert.equal(p.S.round, stage); assert.deepEqual(Array.from(p.S.p, x => x.h), [target, target]);
-    assert.equal(p.S.cfg.back, false); assert.equal(p.S.cfg.referee, false);
+    assert.equal(p.S.cfg.back, false); assert.equal(p.S.cfg.referee, referee);
     assert.equal(p.S.cfg.limit, limit); assert.equal(p.S.cfg.clk, 0);
     p.S.inn = limit; p.next(); assert.equal(p.S.over, null); p.next();
     assert.equal(p.S.sd, true); p.add(0, 1); assert.equal(p.S.over.w, 0);
@@ -278,18 +278,18 @@ test('picking the second name enables banking and Start on the same screen witho
 });
 
 test('older saved setups with both names can start without a retired banking button', () => {
-  const env = menuLaunch('prequeen-semi'), p = env.context;
+  const env = menuLaunch('prequeen-final'), p = env.context;
   p.prepSelect(0, { key: 'a', n: 'テスト選手 A' }); p.prepSelect(1, { key: 'b', n: 'テスト選手 B' });
   const reloaded = reloadEntry(env), r = reloaded.context;
   r.window.addEventListener = () => {};
   vm.runInContext(section(pad, '  var prepChoosing =', '  /* ---- actions ---- */'), r);
   r.prepDraw();
   assert.equal(r.S.prep.stage, 'bank'); assert.equal(reloaded.element('pgStart').disabled, false);
-  assert.equal(r.prepBegin(), true); assert.deepEqual(Array.from(r.S.p, x => x.h), [10, 10]);
+  assert.equal(r.prepBegin(), true); assert.deepEqual(Array.from(r.S.p, x => x.h), [7, 7]);
 });
 
 test('reload preserves selected names, banking order and a started match', () => {
-  const first = menuLaunch('prequeen-semi'); let p = first.context;
+  const first = menuLaunch('prequeen-final'); let p = first.context;
   p.prepSelect(0, { key: 'a', n: '選手A' });
   const picking = reloadEntry(first); p = picking.context;
   assert.equal(p.S.prep.players[0].n, '選手A'); assert.equal(p.S.prep.stage, 'players');
@@ -299,7 +299,7 @@ test('reload preserves selected names, banking order and a started match', () =>
   p.prepBegin(); p.add(0, 1);
   const running = reloadEntry(banking); p = running.context;
   assert.equal(p.prepActive(), false); assert.equal(p.S.p[0].n, '選手B');
-  assert.equal(p.S.p[0].s, 1); assert.equal(p.S.p[0].h, 10); assert.equal(p.S.cfg.back, false);
+  assert.equal(p.S.p[0].s, 1); assert.equal(p.S.p[0].h, 7); assert.equal(p.S.cfg.back, false);
   p.newGame(); assert.equal(p.prepActive(), true); assert.equal(p.S.prep.stage, 'players');
 });
 
@@ -493,7 +493,7 @@ test('admin issues the new mode separately from the existing qualifying and fina
   assert.equal(queen.c.preset, 'w3c-queen');
   assert.equal(queen.c.title, 'W3C PRE QUEEN CUP 2026');
   assert.equal(queen.c.h[0], 25); assert.equal(queen.c.to, 2);
-  for (const [id, points, cap, control] of [['queenL',7,20,'pad'], ['queenF',7,20,'pad'], ['queenS',10,25,'pad'], ['queenZ',10,0,'phone']]) {
+  for (const [id, points, cap, control] of [['queenL',7,20,'pad'], ['queenF',7,20,'pad'], ['queenS',10,25,'phone'], ['queenZ',10,0,'phone']]) {
     const c = presets.find(preset => preset.id === id).c;
     assert.equal(c.h[0], points); assert.equal(c.limit, cap); assert.equal(c.clk, 0); assert.equal(c.ctl, control);
   }

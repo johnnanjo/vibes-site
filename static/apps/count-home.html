@@ -265,7 +265,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     top: { t: '', items: [] },
     carom: { t: 'ニューゲーム', back: 'top', items: [{ id: '3c', b: 'スリークッション', s: 'CAROM', c: 'carom', d: '2〜4人・持ち点・タイムアウト', go: 1 }, { id: 'prequeen', b: 'プレクイーン', s: 'PRE QUEEN CUP', c: 'carom', d: '大会用・ゼッケン決定戦・ベスト8まで・準決勝・決勝' }] },
     prequeen: { t: 'プレクイーン', back: 'carom', items: window.VibesQueenCup.preQueenRounds.map(function (round) {
-      return { id: round.id, b: round.referee ? '優勝決定戦（審判あり）' : round.name, s: 'プレクイーン', c: 'carom', go: 1,
+      return { id: round.id, b: round.referee ? (round.id === 'prequeen-semi' ? '準決勝（審判あり）' : '優勝決定戦（審判あり）') : round.name, s: 'プレクイーン', c: 'carom', go: 1,
         d: window.VibesQueenCup.preQueenFormat(round.points, round.limit) + '｜' + round.note };
     }) },
     pocket: { t: 'ニューゲーム', back: 'top', items: [{ id: 'bowlard', b: 'ボーラード', s: 'POCKET', c: 'pocket', d: '1〜4人・ボウリングのスコア', go: 1 }, { id: 'nine', b: '9ボール', s: 'POCKET', c: 'pocket', d: 'セットマッチ・5-9' }, { id: 'ten', b: '10ボール', s: 'POCKET', c: 'pocket', d: 'セットマッチ・5-10' }] },
@@ -284,7 +284,7 @@ html,body{height:100%;margin:0;color:var(--chalk);font-family:VLDig,"Noto Sans J
     var round = window.VibesQueenCup.preQueenRounds.find(function (rule) { return rule.id === id; });
     if (!round) return '';
     var cfg = window.VibesQueenCup.preQueenConfig(round);
-    cfg.entry = 'prequeen'; cfg.referee = !!round.referee;
+    cfg.entry = 'prequeen'; cfg.referee = !!round.referee; cfg.semi = round.id === 'prequeen-semi';
     /* Each new game owns its room; refreshing the same address preserves its score. */
     var issue = 'pq-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
     cfg.id = issue;

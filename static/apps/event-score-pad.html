@@ -273,7 +273,7 @@ button:active{transform:scale(.97)}
   if (countHome) document.body.classList.add('from-count');
   $$('[data-count-home]').forEach(function (b) { b.hidden = !countHome; b.onclick = function () { location.href = countHome; }; });
   var match = clean(qs('match')) || 'test';
-  var CFG0 = { id: '', preset: '', entry: '', referee: false, mode: '3c', limit: 0, back: false, clk: 0, warn: true, to: 0, stats: true, brk: 'alt', end: 'pts' };   /* end = what the inning cap decides: pts = more points wins (level = draw), both = neither reached the target, both lose, sd = level scores go to sudden death */
+  var CFG0 = { id: '', preset: '', entry: '', referee: false, semi: false, mode: '3c', limit: 0, back: false, clk: 0, warn: true, to: 0, stats: true, brk: 'alt', end: 'pts' };   /* end = what the inning cap decides: pts = more points wins (level = draw), both = neither reached the target, both lose, sd = level scores go to sudden death */
   function cfgOf(o) {
     var c = {}, k;
     for (k in CFG0) c[k] = CFG0[k];
@@ -281,6 +281,7 @@ button:active{transform:scale(.97)}
     c.id = String(o.id || '');
     c.entry = o.entry === 'prequeen' ? 'prequeen' : '';
     c.referee = c.entry === 'prequeen' && o.referee === true;
+    c.semi = c.referee && o.semi === true;   /* 2026-12-05: the semi-final is also run from the referee's phone, but keeps its own rules (10 points, 25 innings, sudden death) */
     c.preset = QC.active(o) ? QC.id : '';
     if (/^(3c|pocket|free)$/.test(o.mode)) c.mode = o.mode;
     c.limit = Math.max(0, Math.min(200, o.limit | 0));
@@ -292,7 +293,7 @@ button:active{transform:scale(.97)}
     if (/^(alt|win|manual)$/.test(o.brk)) c.brk = o.brk;
     if (/^(pts|both|sd)$/.test(o.end)) c.end = o.end;
     // Correct the unambiguous legacy presets when opening an old URL, saved match or rematch.
-    if (c.referee) { c.limit = 0; c.back = false; c.end = 'pts'; }
+    if (c.referee && !c.semi) { c.limit = 0; c.back = false; c.end = 'pts'; }
     else if (c.entry === 'prequeen' && c.back && c.end === 'both' && c.limit === 25) c.limit = 20;
     if (QC.active(c)) {
       c.mode = '3c'; c.back = true; c.end = 'pts';
@@ -408,7 +409,7 @@ button:active{transform:scale(.97)}
   function rememberRecent() {
     var cm = window.VibesCountMenu; if (!cm || S.cfg.entry !== 'prequeen' || !S.startedAt || S.prep) return;
     cm.record({ id: match + ':' + S.gid, at: S.startedAt, kind: 'prequeen', table: +qs('t') || 0,
-      title: 'プレクイーン・' + (S.cfg.referee ? '優勝決定戦（審判あり）' : S.round || '決勝トーナメント'), players: S.p.map(function (p) { return p.n; }),
+      title: 'プレクイーン・' + (S.cfg.referee ? (S.cfg.semi ? '準決勝（審判あり）' : '優勝決定戦（審判あり）') : S.round || '決勝トーナメント'), players: S.p.map(function (p) { return p.n; }),
       cfg: Object.assign({}, S.cfg, { h: S.p.map(function (p) { return p.h; }), title: S.title, round: S.round }) });
   }
   function prepRoster() {
@@ -575,7 +576,7 @@ button:active{transform:scale(.97)}
   /* ---- authenticated referee control: the venue remains the only score owner ---- */
   var refereeHost = null, refereeError = '', refereeEnded = false;
   function refereeView() {
-    return { title: S.title, round: '優勝決定戦', inn: S.inn, turn: S.turn, prep: S.prep ? S.prep.stage : '', over: S.over, ended: refereeEnded,
+    return { title: S.title, round: S.cfg.semi ? '準決勝' : '優勝決定戦', inn: S.inn, turn: S.turn, prep: S.prep ? S.prep.stage : '', over: S.over, ended: refereeEnded,
       p: S.p.map(function (p, i) { return { n: p.n, h: p.h, s: p.s, hr: p.hr, avg: avg(i), in: Math.max(0, inns(i)) }; }),
       limit: S.cfg.limit, back: S.cfg.back, sd: !!S.sd };
   }
@@ -647,7 +648,7 @@ button:active{transform:scale(.97)}
     if (!busy && prepChoosing < 0 && S.prep.stage === 'players' && prepPairReady()) prepBank();
     if (refereeLocked()) { layer.hidden = true; return; }
     var bank = !busy && S.prep.stage === 'bank', choosing = !busy && prepChoosing >= 0;
-    $('pgRule').textContent = busy ? 'プレクイーン' : (S.cfg.referee ? '優勝決定戦（審判あり）' : S.round || '決勝トーナメント') + '｜' + QC.preQueenFormat(S.p[0].h, S.cfg.limit) + (S.cfg.back ? '｜裏撞きあり・3名×7組・全員進出' : '');
+    $('pgRule').textContent = busy ? 'プレクイーン' : (S.cfg.referee ? (S.cfg.semi ? '準決勝（審判あり）' : '優勝決定戦（審判あり）') : S.round || '決勝トーナメント') + '｜' + QC.preQueenFormat(S.p[0].h, S.cfg.limit) + (S.cfg.back ? '｜裏撞きあり・3名×7組・全員進出' : '');
     $('pgTitle').textContent = busy ? '試合を準備しています' : bank ? 'バンキング・順番の確認' : '対戦する2人を選ぶ';
     $('pgHelp').textContent = busy ? '' : bank ? '台でバンキングをしてください。決まったら、先攻の選手が左になるよう入れ替えて「ゲーム開始」を押します。' : 'それぞれの名前ボタンを押すと、登録されている選手全員の一覧が開きます。';
     $('pgBusy').hidden = !busy; $('pgPlayers').hidden = busy || choosing; $('pgRoster').hidden = !choosing;

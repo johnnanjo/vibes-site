@@ -9,7 +9,7 @@
   var preQueenRounds = [
     { id: 'prequeen-qual', admin: 'queenL', name: 'ゼッケン決定戦', points: 7, limit: 20, back: true, end: 'both', note: '裏撞きあり・未達は両者負け' },
     { id: 'prequeen-final', admin: 'queenF', name: 'ベスト8まで', points: 7, limit: 20, back: false, end: 'sd', note: '決勝トーナメント・準々決勝まで' },
-    { id: 'prequeen-semi', admin: 'queenS', name: '準決勝', points: 10, limit: 25, back: false, end: 'sd', note: '相手審判' },
+    { id: 'prequeen-semi', admin: 'queenS', name: '準決勝', points: 10, limit: 25, back: false, end: 'sd', referee: true, note: '審判のスマホで入力' }   /* 2026-12-05 運営者「準決勝から（審判のスマホを）使う」 */,
     { id: 'prequeen-referee', admin: 'queenZ', name: '決勝', points: 10, limit: 0, back: false, end: 'pts', referee: true, note: '審判のスマホで入力' }
   ];
   function preQueenFormat(points, limit) {
