@@ -44,12 +44,30 @@
    "notes": [
     "出場21名。ゼッケン決定戦（3名×7組・7点）のあと、全員が決勝トーナメントへ進出。",
     "ベスト8まで7点・20キュー、準決勝10点・25キュー、決勝10点。",
-    "全試合の結果は「結果の詳細」の画像をご覧ください。"
+    "全試合の結果は、下の表の画像をご覧ください（画像を押すと大きく開きます）。"
    ]
   },
-  "results_url": "/img/results/w3c-pre-queen-cup-5-bracket-20261205.jpg",
+  "results_url": "/img/results/w3c-pre-queen-cup-5-official-bracket-20261205.jpg",
   "lab_pin": false,
   "homeNextOfficial": false,
-  "updatedAt": "2026-12-05T09:30:00Z"
+  "updatedAt": "2026-12-05T11:05:00Z",
+  "result_images": [
+   {
+    "src": "/img/results/w3c-pre-queen-cup-5-official-bracket-20261205.jpg",
+    "label": "決勝トーナメント表（主催者発表）"
+   },
+   {
+    "src": "/img/results/w3c-pre-queen-cup-5-official-league-20261205.jpg",
+    "label": "予選リーグ表（主催者発表）"
+   },
+   {
+    "src": "/img/results/w3c-pre-queen-cup-5-bracket-20261205.jpg",
+    "label": "決勝トーナメント（VIBES まとめ）"
+   },
+   {
+    "src": "/img/results/w3c-pre-queen-cup-5-league-20261205.jpg",
+    "label": "予選リーグ（VIBES まとめ）"
+   }
+  ]
  }
 ]
