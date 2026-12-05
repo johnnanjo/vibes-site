@@ -239,11 +239,12 @@ body.queen.mon .rw .o{font-size:2.4vh}
   function boardShow(on) { if (!BOARD) return; if (on === bdOn) return; bdOn = on; bdDue = false; clearTimeout(bdTimer); if (!on) { $('bd').hidden = true; cmStop(); return; } bdTimer = setTimeout(function () { bdDue = true; if (bdOn && bdReady) $('bd').hidden = false; cmQueue(); }, (showRes ? BWAIT : 3) * 1000); }
   var KEY = 'vibes-event-obs:' + match, ws = null, tries = 0, timer = null, last = 0, CK = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var liveDev = ''; try { if (/[?&]relock=1/.test(location.search)) localStorage.removeItem('vibes-obs-live-dev'); liveDev = localStorage.getItem('vibes-obs-live-dev') || ''; } catch (e) {}
+  var liveT = 0, liveDev = ''; try { if (/[?&]relock=1/.test(location.search)) localStorage.removeItem('vibes-obs-live-dev'); liveDev = localStorage.getItem('vibes-obs-live-dev') || ''; } catch (e) {}
   function draw(m, live) {
     if (!m || m.type !== 'state' || !m.p || m.p.length !== 2) return;
     /* ?match=pq-live follows whichever Pre Queen game the table's tablet has open (the tablet mirrors every "pq-…" game there). The overlay keeps to the first tablet it hears; &relock=1 forgets it. */
-    if (match === 'pq-live') { if (!/^pq-/.test(m.m || '')) return; if (live && m.dev) { if (!liveDev) { liveDev = m.dev; try { localStorage.setItem('vibes-obs-live-dev', liveDev); } catch (e) {} } else if (m.dev !== liveDev) return; } }
+    /* 2026-12-05 (later): the newest score wins, whichever device sent it, so a phone can take the table over from a tablet nobody can reach; a stale tablet re-sending its old score is ignored. */
+    if (match === 'pq-live') { if (!/^pq-/.test(m.m || '')) return; if (live) { var lt = +m.t || 0; if (lt < liveT) return; liveT = lt; } }
     else if (m.m && m.m !== match) return;
     var g = m.cfg || {}, pk = g.mode === 'pocket', stats = g.stats !== false && !pk;
     showSponsors(g);
