@@ -7,6 +7,12 @@
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   if (dr) dr.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href').charAt(0) === '#') close(); });
 
+  // A cached event page can outlive the broadcast day in Japan.
+  d.querySelectorAll('[data-live-date]').forEach(function (label) {
+    var day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    if (label.dataset.liveDate !== day) label.textContent = '配信映像';
+  });
+
   /* language links keep the current page */
   var m = location.pathname.match(/^\/(en|ko|zh|vi)(\/|$)/), pre = m ? '/' + m[1] : '', rest = location.pathname.slice(pre.length) || '/';
   [].forEach.call(d.querySelectorAll('[data-langs] a'), function (a) { var p = a.getAttribute('data-prefix'); a.href = p + rest + location.search; if (p === pre) a.className = 'cur'; });
