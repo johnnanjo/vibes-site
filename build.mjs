@@ -47,6 +47,12 @@ function home() {
   const recentOff = withResults.filter((t) => t.cat === 'official').slice(0, 6);
   const lastDay = recentOff[0]?.d;
   const housePending = tours.filter((t) => t.cat === 'house' && !t.results && !t.winner && t.d < today && t.d >= addDays(today, -7) && !t.dead).length;
+  /* 2026-12-06 operator: 「トップの NEW に最新の結果をアップするようにして」. The newest official results (or a result sheet posted for a tournament still in play) from the last 10 days go to the top of NEW, two at most; the hand-kept list in config.homeNew follows. */
+  const hasImgs = (t) => Array.isArray(t.result_images) && t.result_images.length > 0;
+  const newRes = tours.filter((t) => t.cat !== 'house' && !t.dead && t.d <= today && t.d >= addDays(today, -10) && (t.winner || t.results || hasImgs(t)))
+    .sort((x, y) => (String(y.updatedAt || y.d) > String(x.updatedAt || x.d) ? 1 : -1)).slice(0, 2)
+    .map((t) => ({ label: String(t.title).replace(/^【[^】]*】\s*/, ''), note: t.winner ? `試合結果｜優勝 ${String(t.winner).split(/[／・]/)[0].trim()}` : (hasImgs(t) && t.result_images[0].label ? `試合結果｜${String(t.result_images[0].label).split('｜')[0]}` : '試合結果を掲載'), href: '/pages/tournament/' + t.handle }));
+  const homeNew = [...newRes, ...(config.homeNew || [])].slice(0, 4);
   const month = today.slice(0, 7);
   const prevMonth = addDays(month + '-01', -1).slice(0, 7);
   const inMonth = (m) => [...players.values()].filter((p) => p.wins.length && p.wins[0].d.startsWith(m)).sort((a, b) => (a.wins[0].d < b.wins[0].d ? 1 : -1));
@@ -65,7 +71,7 @@ ${n2 ? `<a class="mini-next" href="${n2.url}"><span class="cal-chip"><b>${+n2.d.
 <div class="olist">
 <a class="btn btn-lime btn-block" href="/pages/tournaments">大会をさがす</a>
 <a href="/pages/tournaments?k=official" style="align-self:flex-start;font-size:13px;font-weight:700;color:var(--chalk)">これからの公式戦を一覧で見る ›</a>
-${(config.homeNew || []).length ? `<div class="hnew"><span class="hnew-b">NEW</span><ul>${config.homeNew.slice(0, 4).map((n) => `<li><a href="${esc(n.href)}"><b>${esc(n.label)}</b>${n.note ? `<small>${esc(n.note)}</small>` : ''}</a></li>`).join('')}</ul></div>` : ''}
+${homeNew.length ? `<div class="hnew"><span class="hnew-b">NEW</span><ul>${homeNew.map((n) => `<li><a href="${esc(n.href)}"><b>${esc(n.label)}</b>${n.note ? `<small>${esc(n.note)}</small>` : ''}</a></li>`).join('')}</ul></div>` : ''}
 </div></div></div></div>
 
 <main class="wrap">
