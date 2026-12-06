@@ -5,6 +5,11 @@
  "homeWinners": false,
  "homeNew": [
   {
+   "label": "試合速報の送り方（動画）",
+   "note": "写真をLINEで送るだけ・1分40秒",
+   "href": "/blogs/news/live-report-howto-video-20261207"
+  },
+  {
    "label": "VIBES 3C LAB",
    "note": "はじめての操作動画・配置検索・練習",
    "href": "/pages/3c-lab"
