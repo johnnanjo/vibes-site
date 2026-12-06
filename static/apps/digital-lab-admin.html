@@ -161,6 +161,7 @@ details>div{display:flex;flex-direction:column;gap:10px;padding:0 0 14px}
     <section class="box"><h2><i>2</i>こまかい設定</h2>
       <div class="f"><span>操作のしかた</span><div class="seg two" data-k="ctl"><button type="button" data-v="pad">相手レフリー<br>台のわきのタブレットで操作</button><button type="button" data-v="phone">専属の審判<br>スマホで操作（QRコード）</button></div></div>
       <div class="f"><span>種目</span><div class="seg" data-k="mode"><button type="button" data-v="3c">スリークッション</button><button type="button" data-v="pocket">ポケット</button><button type="button" data-v="free">フリープレイ</button></div></div>
+      <div class="f" data-3c><span>PBAルール（バンクショット2点・初球の配置を27通りから抽選）</span><div class="seg" data-k="pba"><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div></div>
       <div class="f" data-3c><span>裏撞き（先攻があがったあと、後攻がもう1回撞く）</span><div class="seg" data-k="back"><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div></div>
       <div class="f" data-3c><span>打切りキュー数（イニングの上限）</span><div class="seg" data-k="limit"><button type="button" data-v="0">なし</button><button type="button" data-v="20">20</button><button type="button" data-v="25">25</button><button type="button" data-v="30">30</button><button type="button" data-v="35">35</button></div><input id="limit" type="number" inputmode="numeric" min="0" max="200" aria-label="打切りキュー数を数字で入れる"><small>ほかの数字は、上のらんに直接入れます。残りのキュー数が画面に出て、上限で試合終了になります。</small></div>
       <div class="f" data-3c><span>打切りになったときの決め方</span><div class="seg" data-k="end"><button type="button" data-v="pts">点の多いほうが勝ち<br>（同点は引き分け）</button><button type="button" data-v="both">両者負け<br>（予選リーグ）</button><button type="button" data-v="sd">同点はサドンデス<br>（決勝）</button></div></div>
@@ -334,6 +335,7 @@ details>div{display:flex;flex-direction:column;gap:10px;padding:0 0 14px}
     };
   }), [
     { id: 'official', b: '3C 公式戦（専属審判・クロックあり）', s: '持ち点制・40秒・タイムアウト3枚・審判がスマホで操作', c: { ctl: 'phone', mode: '3c', h: [30, 30], back: 1, limit: 0, clk: 40, warn: 1, to: 3, stats: 1, brk: 'alt', lay: 'top', match: '', label: '', title: '3-CUSHION' } },
+    { id: 'pba', b: '3C PBAルール', s: 'バンクショット2点・初球の配置を27通りから抽選・15点・35秒', c: { ctl: 'pad', mode: '3c', pba: 1, h: [15, 15], back: 0, limit: 0, clk: 35, warn: 1, to: 1, stats: 1, brk: 'alt', lay: 'top', match: '', label: '', title: '3-CUSHION' } },
     { id: 'house', b: '3C ハウス・段位戦', s: 'ハンデ持ち点・40秒・タイムアウト2枚・打切りあり', c: { ctl: 'pad', mode: '3c', h: [20, 15], back: 1, limit: 35, clk: 40, warn: 1, to: 2, stats: 1, brk: 'alt', lay: 'monitor', match: '', label: '', title: '3-CUSHION' } },
     { id: 'pocket', b: 'ポケット（9ボール・10ボール）', s: 'セット先取・ブレイクの表示・35秒・エクステンション1回', c: { ctl: 'pad', mode: 'pocket', h: [5, 5], back: 0, limit: 0, clk: 35, warn: 1, to: 1, stats: 0, brk: 'alt', lay: 'monitor', match: '', label: '', title: '9-BALL' } },
     { id: 'free', b: 'お店のフリープレイ', s: '得点とイニングだけ・クロックなし・制限なし', c: { ctl: 'pad', mode: 'free', h: [0, 0], back: 0, limit: 0, clk: 0, warn: 0, to: 0, stats: 0, brk: 'alt', lay: 'monitor', match: '', label: '', title: 'VIBES BILLIARDS' } }
@@ -342,7 +344,7 @@ details>div{display:flex;flex-direction:column;gap:10px;padding:0 0 14px}
   function rnd() { var s = 't-', a = 'abcdefghjkmnpqrstuvwxyz23456789'; for (var i = 0; i < 6; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
   function clean(m) { return String(m || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); }
   $('pre').innerHTML = PRE.map(function (p) { return '<button type="button" data-p="' + p.id + '" aria-pressed="false"><b>' + p.b + '</b><span>' + p.s + '</span></button>'; }).join('');
-  function pick(id) { var p = PRE.filter(function (x) { return x.id === id; })[0]; pre = id; C = JSON.parse(JSON.stringify(p.c)); if (!C.end) C.end = 'pts'; if (!C.match) C.match = rnd(); $('h0').value = C.h[0]; $('h1').value = C.h[1]; $('limit').value = C.limit || ''; $('match').value = C.match; $('label').value = C.label || ''; $('title').value = C.title; if (p.c.round != null) $('round').value = p.c.round; $('out').hidden = true; drawSet(); }
+  function pick(id) { var p = PRE.filter(function (x) { return x.id === id; })[0]; pre = id; C = JSON.parse(JSON.stringify(p.c)); if (!C.end) C.end = 'pts'; C.pba = C.pba ? 1 : 0; if (!C.match) C.match = rnd(); $('h0').value = C.h[0]; $('h1').value = C.h[1]; $('limit').value = C.limit || ''; $('match').value = C.match; $('label').value = C.label || ''; $('title').value = C.title; if (p.c.round != null) $('round').value = p.c.round; $('out').hidden = true; drawSet(); }
   function drawSet() {
     $$('#pre button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === pre); });
     $$('.seg[data-k]').forEach(function (g) { var k = g.getAttribute('data-k'); [].forEach.call(g.children, function (b) { b.setAttribute('aria-pressed', String(C[k]) === b.getAttribute('data-v')); }); });
@@ -389,7 +391,7 @@ details>div{display:flex;flex-direction:column;gap:10px;padding:0 0 14px}
   $('issue').addEventListener('click', function () {
     var m = clean($('match').value) || rnd(); $('match').value = m; watch(m, $('label').value.trim());
     var h = hs(), pk = C.mode === 'pocket';
-    var cfg = { id: Date.now().toString(36), preset: QC.active(C) ? QC.id : '', mode: C.mode, limit: pk ? 0 : C.limit | 0, back: !pk && !!C.back, end: pk || !C.limit ? 'pts' : C.end || 'pts', clk: C.clk | 0, warn: !!C.warn, to: C.clk ? C.to | 0 : 0, stats: !pk && !!C.stats, brk: C.brk, h: h, title: $('title').value.trim().slice(0, 60) };
+    var cfg = { id: Date.now().toString(36), preset: QC.active(C) ? QC.id : '', mode: C.mode, limit: pk ? 0 : C.limit | 0, back: !pk && !!C.back, end: pk || !C.limit ? 'pts' : C.end || 'pts', clk: C.clk | 0, warn: !!C.warn, to: C.clk ? C.to | 0 : 0, stats: !pk && !!C.stats, brk: C.brk, pba: !pk && C.mode === '3c' && !!C.pba, h: h, title: $('title').value.trim().slice(0, 60) };
     var n = [$('n0').value.trim().slice(0, 16), $('n1').value.trim().slice(0, 16)]; if (n[0] || n[1]) cfg.n = n; if ($('round').value) cfg.round = $('round').value;
     var base = location.origin, e = encodeURIComponent(m);
     var uC = base + '/event-score-pad?match=' + e + '&cfg=' + b64(cfg), uM = base + '/event-score-obs?match=' + e + '&layout=monitor', uT = base + '/event-score-obs?match=' + e, uB = uT + '&pos=bl';

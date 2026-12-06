@@ -56,6 +56,13 @@ button{font-family:inherit}
 .pl .bt button{appearance:none;border:0;cursor:pointer;border-radius:2.2vh;min-height:14vh;font:400 8vh/1 VLNum,system-ui,sans-serif}
 .pl .bt .mn{background:#0B192C;color:#fff;box-shadow:inset 0 0 0 .3vh #2B4A7A;font-size:5.4vh}
 .pl .bt .pp{background:#fff;color:#0B192C}.pl.b .bt .pp{background:#FFD700}
+.pl .bt:has(.bk:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.2fr)}
+.pl .bt .bk{background:#1E5AA8;color:#fff;font:900 2.4vh/1.2 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh}
+.pl .bt .bk b{font:400 6vh/1 VLNum,system-ui,sans-serif}.pl .bt .bk:disabled,.ph-bank:disabled{opacity:.35;cursor:default}
+.b3{display:flex;align-items:center;gap:1vw;flex-wrap:wrap;background:#12284A;border-radius:1.2vh;padding:.8vh 1.2vw;font-weight:800;font-size:2.1vh}
+.b3[hidden]{display:none}.b3>b{display:flex;gap:.6em;align-items:center}.b3 em{font-style:normal;color:#B9C4D6}
+.b3 i{font-style:normal;border-radius:999px;padding:.25em .8em;color:#0B192C;background:#fff}.b3 i.y{background:#FFD700}.b3 i.r{background:#E11D48;color:#fff}
+.b3 button{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:.5em 1.1em;font:inherit;background:#C0FC09;color:#171A22;margin-left:auto}
 button:active{transform:scale(.97)}
 .mid{min-height:0;display:flex;flex-direction:column;gap:1.1vh}
 .inn{flex:1;min-height:0;background:#C0FC09;border:0;border-radius:3vh;padding:1.2vh 1vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vh}
@@ -159,6 +166,8 @@ button:active{transform:scale(.97)}
   .ph-plus.b{background:#FFD700}.ph-plus small{font:900 15px/1.2 "Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
   .ph-next{min-height:92px;background:#FFD700;font-size:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.ph-next small{font-size:13px;font-weight:800}
   .ph-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ph-bank{min-height:64px;background:#1E5AA8;color:#fff;font-size:20px}.ph-bank[hidden]{display:none}
+  .b3{font-size:15px;gap:8px;padding:10px 12px;border-radius:12px}
   .ph-s{min-height:68px;background:#12284A;color:#fff;box-shadow:inset 0 0 0 2px #2B4A7A;font-size:17px;line-height:1.3;padding:4px}
   .ph-s.go{background:#38BDF8;color:#0B192C;box-shadow:none}.ph-s:disabled{opacity:.35}
   details{background:#12284A;border-radius:16px;padding:4px 12px}
@@ -185,10 +194,11 @@ button:active{transform:scale(.97)}
     <button class="tb dg" type="button" data-act="reset">リセット</button>
   </div>
   <div class="info"><span data-o="mode"></span><span data-o="lim" hidden></span><span data-o="ckc" hidden></span><span class="queen-badges" data-queen-badges hidden><span data-queen-final hidden>FINAL INNING<small>最終イニング</small></span><span data-queen-equal hidden>EQUALIZING INNING<small>後攻ラストチャンス</small></span></span><span class="ban" data-o="ban" hidden></span></div>
+  <div class="b3" data-pba hidden><span>初球の配置</span><b data-o="b3t"></b><button type="button" data-act="b3draw" hidden></button></div>
   <div class="main">
     <section class="pl a" data-pl="0"><div class="hd"><span class="ball" style="--b:#E9EEF5"></span><input class="nm" data-f="n0" maxlength="16" autocomplete="off" aria-label="選手A（白球）の名前"><label class="hc">（<input data-f="h0" inputmode="numeric" maxlength="3" aria-label="選手Aの試合点数">）</label><span class="run" data-run><small>連続得点</small><b data-o="run0">0</b></span></div>
       <div class="sc"><b data-o="s0">0</b><span class="rm" data-o="r0"></span><div class="stt" data-stats><span>ハイラン<em data-o="x0">0</em></span><span>アベレージ<em data-o="v0">-</em></span></div><div class="rowb"><button class="tn" type="button" data-turn="0" data-o="tn0">この選手の番にする</button><button class="tob" type="button" data-to="0" hidden></button></div><div class="queen-extensions" data-queen-ext hidden><button type="button" data-ext="0,0" aria-label="選手AのEXT 1を使う。40秒延長">EXT 1</button><button type="button" data-ext="0,1" aria-label="選手AのEXT 2を使う。40秒延長">EXT 2</button></div></div>
-      <div class="bt"><button class="mn" type="button" data-add="0,-1" aria-label="選手Aの得点を1点へらす">−1</button><button class="pp" type="button" data-add="0,1" aria-label="選手Aに1点入れる">+1</button></div></section>
+      <div class="bt"><button class="mn" type="button" data-add="0,-1" aria-label="選手Aの得点を1点へらす">−1</button><button class="pp" type="button" data-add="0,1" aria-label="選手Aに1点入れる">+1</button><button class="bk" type="button" data-add="0,2" data-pba hidden aria-label="選手Aにバンクショットの2点を入れる">バンク<b>+2</b></button></div></section>
     <div class="mid">
       <div class="inn" data-inns><small>イニング</small><b data-o="inn">1</b><div><button type="button" data-inn="-1" aria-label="イニングを1つ戻す">−1</button><button type="button" data-inn="1" aria-label="イニングを1つ進める">+1</button></div></div>
       <div class="ckp" data-ck hidden><small>ショットクロック</small><b data-o="ck">40</b><span class="queen-meter" data-queen-meter hidden><i data-queen-gauge></i></span><div><button class="go" type="button" data-act="ckgo" data-o="ckb">スタート</button><button type="button" data-act="ckre">戻す</button></div></div>
@@ -196,7 +206,7 @@ button:active{transform:scale(.97)}
     </div>
     <section class="pl b" data-pl="1"><div class="hd"><span class="ball" style="--b:#FFD700"></span><input class="nm" data-f="n1" maxlength="16" autocomplete="off" aria-label="選手B（黄球）の名前"><label class="hc">（<input data-f="h1" inputmode="numeric" maxlength="3" aria-label="選手Bの試合点数">）</label><span class="run" data-run><small>連続得点</small><b data-o="run1">0</b></span></div>
       <div class="sc"><b data-o="s1">0</b><span class="rm" data-o="r1"></span><div class="stt" data-stats><span>ハイラン<em data-o="x1">0</em></span><span>アベレージ<em data-o="v1">-</em></span></div><div class="rowb"><button class="tn" type="button" data-turn="1" data-o="tn1">この選手の番にする</button><button class="tob" type="button" data-to="1" hidden></button></div><div class="queen-extensions" data-queen-ext hidden><button type="button" data-ext="1,0" aria-label="選手BのEXT 1を使う。40秒延長">EXT 1</button><button type="button" data-ext="1,1" aria-label="選手BのEXT 2を使う。40秒延長">EXT 2</button></div></div>
-      <div class="bt"><button class="mn" type="button" data-add="1,-1" aria-label="選手Bの得点を1点へらす">−1</button><button class="pp" type="button" data-add="1,1" aria-label="選手Bに1点入れる">+1</button></div></section>
+      <div class="bt"><button class="mn" type="button" data-add="1,-1" aria-label="選手Bの得点を1点へらす">−1</button><button class="pp" type="button" data-add="1,1" aria-label="選手Bに1点入れる">+1</button><button class="bk" type="button" data-add="1,2" data-pba hidden aria-label="選手Bにバンクショットの2点を入れる">バンク<b>+2</b></button></div></section>
   </div>
 </div>
 <!-- phone, portrait -->
@@ -208,8 +218,10 @@ button:active{transform:scale(.97)}
     <div class="ph-in"><span data-o="innl">イニング</span><b data-o="inn">1</b><span data-o="lims"></span><span class="ck" data-o="ck" data-ck hidden></span></div>
     <div class="ph-p b" data-pl="1"><span data-o="n1"></span><b data-o="s1">0</b><small data-o="m1"></small><div class="queen-extensions" data-queen-ext hidden><button type="button" data-ext="1,0" aria-label="選手BのEXT 1を使う。40秒延長">EXT 1</button><button type="button" data-ext="1,1" aria-label="選手BのEXT 2を使う。40秒延長">EXT 2</button></div></div>
   </div>
+  <div class="b3" data-pba hidden><span>初球の配置</span><b data-o="b3t"></b><button type="button" data-act="b3draw" hidden></button></div>
   <div class="ph-ban" data-o="ban" hidden></div>
   <button class="ph-b ph-plus" type="button" data-add="t,1" data-o="plus">+1<small data-o="plusn"></small></button>
+  <button class="ph-b ph-bank" type="button" data-add="t,2" data-pba hidden>バンクショット +2点</button>
   <button class="ph-b ph-next" type="button" data-act="next"><span data-o="nxl">交代</span><small data-o="nxt"></small></button>
   <div class="ph-row"><button class="ph-b ph-s" type="button" data-add="t,-1">−1点<br>（まちがいを戻す）</button><button class="ph-b ph-s" type="button" data-to="t" data-o="tot" hidden></button></div>
   <div class="ph-row" data-ck hidden><button class="ph-b ph-s go" type="button" data-act="ckgo" data-o="ckb">クロック スタート</button><button class="ph-b ph-s" type="button" data-act="ckre">クロックを戻す</button></div>
@@ -234,6 +246,7 @@ button:active{transform:scale(.97)}
     <label>選手Bの持ち点<input id="setupH1" type="number" inputmode="numeric" min="0" max="999"></label>
     <label>上限イニング<input id="setupLimit" type="number" inputmode="numeric" min="0" max="200"></label>
     <label>ショットクロック<select id="setupClock"><option value="0">なし</option><option value="30">30秒</option><option value="35">35秒</option><option value="40">40秒</option></select></label>
+    <label>PBAルール<select id="setupPba"><option value="0">なし</option><option value="1">あり（バンクショット2点・初球の配置を抽選）</option></select></label>
   </div>
   <nav><button class="no" type="button" data-act="setupclose">とじる</button><button class="ye" type="button" id="setupApply" data-act="setupapply">設定を適用する</button></nav>
 </div></div>
@@ -273,7 +286,7 @@ button:active{transform:scale(.97)}
   if (countHome) document.body.classList.add('from-count');
   $$('[data-count-home]').forEach(function (b) { b.hidden = !countHome; b.onclick = function () { location.href = countHome; }; });
   var match = clean(qs('match')) || 'test';
-  var CFG0 = { id: '', preset: '', entry: '', referee: false, semi: false, mode: '3c', limit: 0, back: false, clk: 0, warn: true, to: 0, stats: true, brk: 'alt', end: 'pts' };   /* end = what the inning cap decides: pts = more points wins (level = draw), both = neither reached the target, both lose, sd = level scores go to sudden death */
+  var CFG0 = { id: '', preset: '', entry: '', referee: false, semi: false, mode: '3c', limit: 0, back: false, clk: 0, warn: true, to: 0, stats: true, brk: 'alt', end: 'pts', pba: false };   /* pba = PBA rules (2026-12-06): bank shot scores 2, and the opening formation is drawn from 27. end = what the inning cap decides: pts = more points wins (level = draw), both = neither reached the target, both lose, sd = level scores go to sudden death */
   function cfgOf(o) {
     var c = {}, k;
     for (k in CFG0) c[k] = CFG0[k];
@@ -300,6 +313,7 @@ button:active{transform:scale(.97)}
       c.limit = c.limit || 35; c.clk = c.clk === 30 ? 30 : 40;
       c.to = 2; c.warn = true;
     }
+    c.pba = o.pba === true && c.mode === '3c' && !c.preset && c.entry !== 'prequeen';
     return c;
   }
 
@@ -307,13 +321,13 @@ button:active{transform:scale(.97)}
   function gid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   try { LOG = JSON.parse(localStorage.getItem(LKEY) || '[]') || []; if (!Array.isArray(LOG)) LOG = []; } catch (e) { LOG = []; }
   function logSave() { LOG = LOG.slice(-80); try { localStorage.setItem(LKEY, JSON.stringify(LOG)); } catch (e) {} }
-  function blank() { return { type: 'state', v: 2, m: match, title: 'VIBES BILLIARDS', round: '', inn: 1, turn: 0, p: [{ n: 'PLAYER A', h: 0, s: 0, hr: 0, run: 0, to: 0 }, { n: 'PLAYER B', h: 0, s: 0, hr: 0, run: 0, to: 0 }], cfg: cfgOf(null), over: null, rep: false, sd: false, ck: null, gid: gid(), t: 0 }; }
+  function blank() { return { type: 'state', v: 2, m: match, title: 'VIBES BILLIARDS', round: '', inn: 1, turn: 0, p: [{ n: 'PLAYER A', h: 0, s: 0, hr: 0, run: 0, to: 0 }, { n: 'PLAYER B', h: 0, s: 0, hr: 0, run: 0, to: 0 }], cfg: cfgOf(null), over: null, rep: false, sd: false, ck: null, b3: null, gid: gid(), t: 0 }; }
   var P = function () { return S.cfg.mode === 'pocket'; };
   /* innings a player has had so far (the second player has not yet played in the current inning while the first is at the table) */
   function inns(i) { return i === 0 ? S.inn : (S.turn === 1 ? S.inn : S.inn - 1); }
   function avg(i) { var n = inns(i); return n > 0 ? (S.p[i].s / n).toFixed(3) : '-'; }
   function endRun() { S.p.forEach(function (p) { p.run = 0; p.hb = p.hr | 0; }); }
-  function fix(o) { o.p.forEach(function (p) { p.hr = p.hr | 0; p.run = p.run | 0; p.to = p.to | 0; p.hb = p.hb == null ? p.hr - p.run > 0 ? p.hr : 0 : p.hb | 0; }); if (!o.title) o.title = 'VIBES BILLIARDS'; o.round = String(o.round || '').slice(0, 12); o.cfg = cfgOf(o.cfg); if (o.cfg.referee) o.sd = false; o.over = o.over && typeof o.over.w === 'number' ? o.over : null; o.rep = !!o.rep; o.v = 2; if (!o.gid) o.gid = gid(); return o; }
+  function fix(o) { o.p.forEach(function (p) { p.hr = p.hr | 0; p.run = p.run | 0; p.to = p.to | 0; p.hb = p.hb == null ? p.hr - p.run > 0 ? p.hr : 0 : p.hb | 0; }); if (!o.title) o.title = 'VIBES BILLIARDS'; o.round = String(o.round || '').slice(0, 12); o.cfg = cfgOf(o.cfg); o.b3 = b3ok(o.b3) ? o.b3.map(Number) : null; if (o.cfg.referee) o.sd = false; o.over = o.over && typeof o.over.w === 'number' ? o.over : null; o.rep = !!o.rep; o.v = 2; if (!o.gid) o.gid = gid(); return o; }
   function valid(o) { return o && o.type === 'state' && o.p && o.p.length === 2 && typeof o.inn === 'number'; }
   try { var j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (valid(j)) S = fix(j); } catch (e) {}
   var fresh = !S; if (!S) S = blank();
@@ -373,8 +387,9 @@ button:active{transform:scale(.97)}
   }
   function add(i, d) {
     if (prepBlocked()) return;
-    if (d > 0 && (S.over || ((QC.active(S.cfg) || S.cfg.entry === 'prequeen' || S.round === 'ゼッケン決定戦') && reached(i)))) return; var p = S.p[i], was = p.s; p.s = Math.max(0, Math.min(999, p.s + d));
+    if (d > 0 && (S.over || ((QC.active(S.cfg) || S.cfg.entry === 'prequeen' || S.round === 'ゼッケン決定戦') && reached(i)))) return; var p = S.p[i], was = p.s; p.s = Math.max(0, Math.min(S.cfg.pba && p.h > 0 && d > 0 ? Math.max(was, p.h) : 999, p.s + d));
     if (p.s === was) return;
+    d = p.s - was;   /* a 2-point bank shot at one short of the target counts 1 */
     p.run = Math.max(0, p.run + d); p.hr = Math.max(p.hb | 0, p.run);   /* hb = high run before this visit, so a mistaken +1 taken back with −1 leaves no wrong high run */
     if (d > 0) {
       if (P()) { if (S.cfg.brk === 'alt') S.turn = S.turn ? 0 : 1; else if (S.cfg.brk === 'win') S.turn = i; ckSet(S.cfg.clk * 1000, false); }
@@ -382,6 +397,11 @@ button:active{transform:scale(.97)}
       check(i);
     } else if (S.rep && !reached(0)) S.rep = false;
   }
+  /* PBA opening formation: the white ball on spot 1-3, the yellow on 4-6, the red on 7-9 = 27 ways. Drawn once and kept for the following games (sets) until it is drawn again. */
+  function b3ok(a) { return Array.isArray(a) && a.length === 3 && [0, 1, 2].every(function (k) { return a[k] === k * 3 + 1 || a[k] === k * 3 + 2 || a[k] === k * 3 + 3; }); }
+  function b3rand(n) { try { var u = new Uint32Array(1); do { crypto.getRandomValues(u); } while (u[0] >= 4294967295 - 4294967295 % n); return u[0] % n; } catch (e) { return Math.floor(Math.random() * n); } }
+  function b3open() { return !!S.cfg.pba && !S.over && S.inn === 1 && S.p.every(function (p) { return !p.s; }); }
+  function b3draw() { if (!b3open()) return false; S.b3 = [1 + b3rand(3), 4 + b3rand(3), 7 + b3rand(3)]; return true; }
   function newGame() { S.p.forEach(function (p) { p.s = 0; p.hr = 0; p.run = 0; p.hb = 0; p.to = 0; p.ext = 0; }); S.inn = 1; S.turn = 0; S.over = null; S.rep = false; S.sd = false; S.ck = null; S.gid = gid(); prepReset(); }
   /* Pre Queen's setup belongs to this match and survives a reload, just like its score. */
   function refereeLocked() { return !!(S && S.cfg.referee && (!S.prep || S.prep.stage === 'bank')); }
@@ -445,6 +465,11 @@ button:active{transform:scale(.97)}
       button.setAttribute('aria-pressed', String(used));
       button.disabled = used || S.turn !== player || !!S.over || reached(player);
     });
+    var pba = !!c.pba, b3 = b3ok(S.b3) ? S.b3 : null;
+    $$('[data-pba]').forEach(function (e) { e.hidden = !pba; });
+    $$('[data-o="b3t"]').forEach(function (e) { e.innerHTML = b3 ? '<i class="w">白 ' + b3[0] + '</i><i class="y">黄 ' + b3[1] + '</i><i class="r">赤 ' + b3[2] + '</i>' : '<em>まだ抽選していません</em>'; });
+    $$('[data-act="b3draw"]').forEach(function (e) { e.hidden = !pba || !b3open(); e.textContent = b3 ? '抽選しなおす' : '抽選する（27通り）'; });
+    $$('[data-add$=",2"]').forEach(function (e) { var w = e.dataset.add.charAt(0), i = w === 't' ? S.turn : +w; e.disabled = !!S.over || (w !== 't' && i !== S.turn) || reached(i); });
     $('iMatch').value = match;
     $$('[data-f]').forEach(function (el) { if (document.activeElement === el) return; var f = el.getAttribute('data-f'), v = f === 'title' ? S.title : f.charAt(0) === 'n' ? S.p[+f.charAt(1)].n : (S.p[+f.charAt(1)].h || ''); if (el.value !== String(v)) el.value = v; });
     [0, 1].forEach(function (i) {
@@ -456,7 +481,7 @@ button:active{transform:scale(.97)}
       $$('[data-to="' + i + '"]').forEach(function (b) { b.hidden = queen || !(c.to > 0 && c.clk > 0); b.disabled = S.turn !== i || p.to >= c.to || !!S.over; var lf = Math.max(0, c.to - p.to); b.textContent = (pk ? 'エクステンション' : 'タイムアウト') + ' ' + new Array(lf + 1).join('●') + new Array(Math.min(c.to, p.to) + 1).join('○') + ' 残り' + lf; });
     });
     put('hl', pk ? '先取' : '持ち点'); $$('[data-run]').forEach(function (e) { e.hidden = pk; }); put('ttl', S.title.split('｜')[0] + (S.round ? '　' + S.round : ''));
-    put('mode', queen ? 'W3C QUEEN CUP MODE' : pk ? 'ポケット（セット先取）' : c.mode === 'free' ? 'フリープレイ' : 'スリークッション' + (c.back ? '・裏撞きあり' : ''));
+    put('mode', queen ? 'W3C QUEEN CUP MODE' : pba ? 'PBAルール（バンク2点）' : pk ? 'ポケット（セット先取）' : c.mode === 'free' ? 'フリープレイ' : 'スリークッション' + (c.back ? '・裏撞きあり' : ''));
     var rem = c.limit ? Math.max(0, c.limit - S.inn) : 0, last = c.limit && S.inn >= c.limit && !S.sd;
     $$('[data-o="lim"]').forEach(function (e) { e.hidden = !c.limit || pk; e.className = last ? 'hot' : ''; e.className = last || S.sd ? 'hot' : ''; e.textContent = S.sd ? 'サドンデス（先に1点で勝ち）' : '打切り ' + c.limit + ' キュー｜' + (last ? '最終キュー' : '残り ' + rem); });
     put('lims', S.sd ? 'サドンデス' : c.limit && !pk ? (last ? '最終キュー' : '残り ' + rem) : '');
@@ -530,7 +555,7 @@ button:active{transform:scale(.97)}
   }
   function applyAssign(a) {
     newGame(); [0, 1].forEach(function (i) { if (a.n && a.n[i]) S.p[i].n = String(a.n[i]).slice(0, 16); if (a.h && a.h[i] != null && a.h[i] !== '') S.p[i].h = Math.max(0, Math.min(999, a.h[i] | 0)); });
-    if (a.round != null) { S.round = String(a.round).slice(0, 12); custom = false; } PEND = null; $('asg').hidden = true; save();
+    S.b3 = null; if (a.round != null) { S.round = String(a.round).slice(0, 12); custom = false; } PEND = null; $('asg').hidden = true; save();
   }
   function assign(a) { if (idle()) return applyAssign(a); PEND = a; $('asgT').textContent = (a.n ? a.n[0] + '　対　' + a.n[1] : '') + (a.round ? '（' + a.round + '）' : ''); $('asg').hidden = false; }
   var setupConfig = null;
@@ -541,6 +566,7 @@ button:active{transform:scale(.97)}
     $('setupLimit').value = setupConfig.limit;
     $('setupLimit').min = queen ? '1' : '0';
     $('setupClock').value = setupConfig.clk;
+    $('setupPba').value = setupConfig.pba && !queen ? '1' : '0'; $('setupPba').disabled = queen || setupConfig.mode !== '3c' || setupConfig.entry === 'prequeen';
     [].forEach.call($('setupClock').options, function (option) {
       option.disabled = queen && option.value !== '30' && option.value !== '40';
     });
@@ -565,6 +591,7 @@ button:active{transform:scale(.97)}
     if (!idle() || !setupConfig) return;
     setupConfig.limit = parseInt($('setupLimit').value, 10) || 0;
     setupConfig.clk = +$('setupClock').value;
+    setupConfig.pba = $('setupPba').value === '1';
     S.cfg = cfgOf(setupConfig);
     [0, 1].forEach(function (i) {
       S.p[i].h = Math.max(QC.active(S.cfg) ? 1 : 0, Math.min(999, parseInt($('setupH' + i).value, 10) || 0));
@@ -695,6 +722,7 @@ button:active{transform:scale(.97)}
     else if (d.turn) { if (S.over) return; if (S.turn !== +d.turn) { endRun(); S.rep = false; } S.turn = +d.turn; save(); }
     else if (d.to) { var i = who(d.to), p = S.p[i]; if (S.over || i !== S.turn || p.to >= S.cfg.to || !S.cfg.clk) return; p.to++; ckSet(ckLeft() + S.cfg.clk * 1000, S.ck ? S.ck.run : false); save(); }
     else if (d.act === 'next') { next(); save(); }
+    else if (d.act === 'b3draw') { if (b3draw()) save(); }
     else if (d.act === 'ckgo') { if (S.over) return; var l = ckLeft(); ckSet(l > 0 ? l : S.cfg.clk * 1000, !(S.ck && S.ck.run)); save(); }
     else if (d.act === 'ckre') { ckSet(S.cfg.clk * 1000, false); save(); }
     else if (d.act === 'reset') $('dlg').hidden = false;

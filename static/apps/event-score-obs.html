@@ -260,7 +260,7 @@ body.queen.mon .rw .o{font-size:2.4vh}
     $('inl').textContent = pk ? 'RACK' : 'INN'; $('inn').textContent = pk ? (m.p[0].s | 0) + (m.p[1].s | 0) + 1 : m.inn;
     /* inning as "12 / 35" when the match has a cap; the badge lights only for the moments that matter: the last inning, and the second player's reply after the first has reached the target */
     var lim = g.limit | 0, le = $('lim'), of = $('of'); of.hidden = !lim || pk || !!m.sd; of.textContent = '/ ' + lim;
-    var p0 = m.p[0], up = !pk && g.back && p0.h > 0 && p0.s >= p0.h, st = m.over ? '' : m.sd ? 'サドンデス' : m.rep ? '裏撞き' : up && m.turn === 0 ? '裏撞きへ' : lim && !pk && m.inn >= lim ? '最終キュー' : '';
+    var p0 = m.p[0], up = !pk && g.back && p0.h > 0 && p0.s >= p0.h, b3 = g.pba && Array.isArray(m.b3) && m.b3.length === 3 && m.inn === 1 && !(m.p[0].s | 0) && !(m.p[1].s | 0) ? '初球 ' + m.b3.map(function (x) { return x | 0; }).join('-') : '', st = m.over ? '' : b3 ? b3 : m.sd ? 'サドンデス' : m.rep ? '裏撞き' : up && m.turn === 0 ? '裏撞きへ' : lim && !pk && m.inn >= lim ? '最終キュー' : '';
     le.hidden = !st; le.textContent = st;
     [['A', 0], ['B', 1]].forEach(function (x) {
       var p = m.p[x[1]]; $('n' + x[0]).textContent = p.n; $('s' + x[0]).textContent = p.s; $('h' + x[0]).textContent = p.h > 0 ? '(' + p.h + ')' : ''; $('x' + x[0]).textContent = p.hr | 0; $('xw' + x[0]).hidden = !stats;
