@@ -307,13 +307,13 @@ button:active{transform:scale(.97)}
   function gid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   try { LOG = JSON.parse(localStorage.getItem(LKEY) || '[]') || []; if (!Array.isArray(LOG)) LOG = []; } catch (e) { LOG = []; }
   function logSave() { LOG = LOG.slice(-80); try { localStorage.setItem(LKEY, JSON.stringify(LOG)); } catch (e) {} }
-  function blank() { return { type: 'state', v: 2, m: match, title: 'Pre Queen Cup 2026-2027', round: '', inn: 1, turn: 0, p: [{ n: 'PLAYER A', h: 0, s: 0, hr: 0, run: 0, to: 0 }, { n: 'PLAYER B', h: 0, s: 0, hr: 0, run: 0, to: 0 }], cfg: cfgOf(null), over: null, rep: false, sd: false, ck: null, gid: gid(), t: 0 }; }
+  function blank() { return { type: 'state', v: 2, m: match, title: 'VIBES BILLIARDS', round: '', inn: 1, turn: 0, p: [{ n: 'PLAYER A', h: 0, s: 0, hr: 0, run: 0, to: 0 }, { n: 'PLAYER B', h: 0, s: 0, hr: 0, run: 0, to: 0 }], cfg: cfgOf(null), over: null, rep: false, sd: false, ck: null, gid: gid(), t: 0 }; }
   var P = function () { return S.cfg.mode === 'pocket'; };
   /* innings a player has had so far (the second player has not yet played in the current inning while the first is at the table) */
   function inns(i) { return i === 0 ? S.inn : (S.turn === 1 ? S.inn : S.inn - 1); }
   function avg(i) { var n = inns(i); return n > 0 ? (S.p[i].s / n).toFixed(3) : '-'; }
   function endRun() { S.p.forEach(function (p) { p.run = 0; p.hb = p.hr | 0; }); }
-  function fix(o) { o.p.forEach(function (p) { p.hr = p.hr | 0; p.run = p.run | 0; p.to = p.to | 0; p.hb = p.hb == null ? p.hr - p.run > 0 ? p.hr : 0 : p.hb | 0; }); if (!o.title) o.title = 'Pre Queen Cup 2026-2027'; o.round = String(o.round || '').slice(0, 12); o.cfg = cfgOf(o.cfg); if (o.cfg.referee) o.sd = false; o.over = o.over && typeof o.over.w === 'number' ? o.over : null; o.rep = !!o.rep; o.v = 2; if (!o.gid) o.gid = gid(); return o; }
+  function fix(o) { o.p.forEach(function (p) { p.hr = p.hr | 0; p.run = p.run | 0; p.to = p.to | 0; p.hb = p.hb == null ? p.hr - p.run > 0 ? p.hr : 0 : p.hb | 0; }); if (!o.title) o.title = 'VIBES BILLIARDS'; o.round = String(o.round || '').slice(0, 12); o.cfg = cfgOf(o.cfg); if (o.cfg.referee) o.sd = false; o.over = o.over && typeof o.over.w === 'number' ? o.over : null; o.rep = !!o.rep; o.v = 2; if (!o.gid) o.gid = gid(); return o; }
   function valid(o) { return o && o.type === 'state' && o.p && o.p.length === 2 && typeof o.inn === 'number'; }
   try { var j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (valid(j)) S = fix(j); } catch (e) {}
   var fresh = !S; if (!S) S = blank();
@@ -707,7 +707,7 @@ button:active{transform:scale(.97)}
   document.addEventListener('input', function (e) {
     if (prepBlocked() || refereeLocked()) return;
     var el = e.target, f = el.getAttribute && el.getAttribute('data-f'); if (!f) return; var v = el.value;
-    if (f === 'title') S.title = v.slice(0, 60) || 'Pre Queen Cup 2026-2027';
+    if (f === 'title') S.title = v.slice(0, 60) || 'VIBES BILLIARDS';
     else if (f.charAt(0) === 'n') S.p[+f.charAt(1)].n = v.slice(0, 16) || (f === 'n0' ? 'PLAYER A' : 'PLAYER B');
     else S.p[+f.charAt(1)].h = Math.max(QC.active(S.cfg) ? 1 : 0, Math.min(999, parseInt(String(v).replace(/[^0-9]/g, ''), 10) || 0));
     store(); push(); draw();

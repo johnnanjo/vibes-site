@@ -131,7 +131,7 @@ body.queen.mon .rw .o{font-size:2.4vh}
 </head>
 <body>
 <div id="card" hidden>
-  <div class="hd"><span class="tw"><span id="tt">Pre Queen Cup 2026-2027</span><small id="ts" hidden></small><span class="queen-badges" id="queenBadges" hidden><span id="queenFinal" hidden>FINAL INNING<small>最終イニング</small></span><span id="queenEqual" hidden>EQUALIZING INNING<small>後攻ラストチャンス</small></span></span></span><span id="rd" hidden></span></div>
+  <div class="hd"><span class="tw"><span id="tt">VIBES BILLIARDS</span><small id="ts" hidden></small><span class="queen-badges" id="queenBadges" hidden><span id="queenFinal" hidden>FINAL INNING<small>最終イニング</small></span><span id="queenEqual" hidden>EQUALIZING INNING<small>後攻ラストチャンス</small></span></span></span><span id="rd" hidden></span></div>
   <div class="in"><small id="inl">INN</small><span class="ic"><span class="iv"><b id="inn">1</b><span id="of" hidden></span></span><em id="lim" hidden></em></span></div>
   <div class="ck" id="ck"><b id="ckNumber"></b><span class="queen-meter" id="queenMeter" hidden><i id="queenGauge"></i></span></div>
   <div class="rw a" id="rA"><i></i><span class="n"><span class="d"></span><span id="nA">PLAYER A</span></span><span class="h" id="hA"></span><span class="o" id="oA"></span><span class="x" id="xwA">HR<b id="xA">0</b></span><span class="s" id="sA">0</span></div>
@@ -255,7 +255,7 @@ body.queen.mon .rw .o{font-size:2.4vh}
     $('queenFinal').hidden = !badges.final;
     $('queenEqual').hidden = !badges.equalizing;
     $('queenMeter').hidden = !queen;
-    var tp = String(m.title || 'Pre Queen Cup 2026-2027').split('｜'); $('tt').textContent = tp[0]; $('ts').textContent = tp[1] || ''; $('ts').hidden = !tp[1]; $('rd').textContent = m.round || ''; $('rd').hidden = !m.round;
+    var tp = String(m.title || 'VIBES BILLIARDS').split('｜'); $('tt').textContent = tp[0]; $('ts').textContent = tp[1] || ''; $('ts').hidden = !tp[1]; $('rd').textContent = m.round || ''; $('rd').hidden = !m.round;
     if (queen) $('tt').textContent = QC.title;
     $('inl').textContent = pk ? 'RACK' : 'INN'; $('inn').textContent = pk ? (m.p[0].s | 0) + (m.p[1].s | 0) + 1 : m.inn;
     /* inning as "12 / 35" when the match has a cap; the badge lights only for the moments that matter: the last inning, and the second player's reply after the first has reached the target */

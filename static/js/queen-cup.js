@@ -3,7 +3,8 @@
   'use strict';
 
   var ID = 'w3c-queen';
-  var TITLE = 'W3C PRE QUEEN CUP 2026';
+  // Preserve the tournament-day caption when rendering its historical configuration.
+  var TITLE = Date.now() < Date.parse('2026-12-05T23:59:00+09:00') ? 'W3C PRE QUEEN CUP 2026' : 'W3C QUEEN CUP';
 
   // December 5 Pre Queen Cup. The separate W3C preset below is for 25 points.
   var preQueenRounds = [

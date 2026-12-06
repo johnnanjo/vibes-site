@@ -37,12 +37,13 @@
       return clean({ id: 'legacy-' + kind + '-' + table, kind: kind, at: 0, table: table, title: o.title, players: o.n, cfg: cfg });
     } catch (e) { return null; }
   }
-  function recent(edition, table) {
+  function recent(edition, table, playableOnly) {
     table = table | 0;
-    var rows = read().filter(function (r) { return (r.kind === 'pocket' ? 'pocket' : 'carom') === edition && r.table === table; }).sort(function (a, b) { return b.at - a.at; });
+    var rows = read().filter(function (r) { return (!playableOnly || r.kind !== 'prequeen' || preQueenOpen()) && (r.kind === 'pocket' ? 'pocket' : 'carom') === edition && r.table === table; }).sort(function (a, b) { return b.at - a.at; });
     if (!rows.length) { var last = legacy(edition, table); if (last) rows.push(last); }
     return rows.slice(0, 3);
   }
+  function rematches(edition, table) { return recent(edition, table, true); }
   function prepare(o, table) {
     var row = clean(o); if (!row || (row.kind === 'prequeen' && !preQueenOpen())) return '';
     var ticket = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10), suffix = table ? '&t=' + Math.max(1, Math.min(5, table | 0)) : '';
@@ -58,5 +59,5 @@
       sessionStorage.removeItem(NEXT); return row;
     } catch (e) { return null; }
   }
-  root.VibesCountMenu = { event: event, preQueenOpen: preQueenOpen, record: record, recent: recent, prepare: prepare, consume: consume };
+  root.VibesCountMenu = { event: event, preQueenOpen: preQueenOpen, record: record, recent: recent, rematches: rematches, prepare: prepare, consume: consume };
 })(window);
