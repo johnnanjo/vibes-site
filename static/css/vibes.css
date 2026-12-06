@@ -469,3 +469,16 @@ main{display:block;padding-bottom:110px}
 .rt-e .nm{text-align:left}.rt-e td{text-align:left}.rt-e td.v{text-align:center}.rt-e .nm b{font-size:15px}
 .rt-n{margin:8px 2px 0;font-size:12.5px;font-weight:700;line-height:1.7;color:var(--sub,#5A616C)}
 .rt-x + .card{margin-top:10px}
+/* 2026-12-06 運営者「スマホの画面で見ると、大きさがあってない」: the results table pushed the whole page wider than the phone. It now stays inside the screen (scrolls sideways inside its own frame if needed) and is set smaller on phones. */
+.rt-x{max-width:100%;min-width:0}
+main,.sec,.cols>*{min-width:0}
+@media (max-width:640px){
+  .rt{font-size:12px}
+  .rt th,.rt td{padding:7px 5px;white-space:normal}
+  .rt thead th{font-size:11px}
+  .rt .rk{min-width:0;letter-spacing:0;font-size:13px;white-space:nowrap}
+  .rt .nm{min-width:0;white-space:nowrap}
+  .rt .nm b{font-size:14.5px}
+  .rt .nm small{font-size:10.5px}
+  .rt .v{font-size:12.5px}
+}
