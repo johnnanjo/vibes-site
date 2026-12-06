@@ -239,8 +239,8 @@ function tDetail(t) {
   const rkCls = (r) => (r === '優勝' ? ' r1' : r === '準優勝' ? ' r2' : '');
   const rtHtml = rt ? `<div class="rt-x"><table class="rt">${(() => {
     const g = rt.groups || [], cols = rt.cols || [];
-    const h1 = g.length ? `<tr><th rowspan="2" colspan="2">入賞選手</th>${g.map((x) => `<th colspan="${x.span}"${x.span === 1 ? ' rowspan="2"' : ''}>${esc(x.label)}</th>`).join('')}</tr><tr>${cols.filter((c) => c).map((c) => `<th>${esc(c)}</th>`).join('')}</tr>`
-      : `<tr><th colspan="2">入賞選手</th>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>`;
+    const h1 = g.length ? `<tr><th rowspan="2" colspan="2">${esc(rt.head || '入賞選手')}</th>${g.map((x) => `<th colspan="${x.span}"${x.span === 1 ? ' rowspan="2"' : ''}>${esc(x.label)}</th>`).join('')}</tr><tr>${cols.filter((c) => c).map((c) => `<th>${esc(c)}</th>`).join('')}</tr>`
+      : `<tr><th colspan="2">${esc(rt.head || '入賞選手')}</th>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>`;
     const nCol = g.length ? g.reduce((a, x) => a + x.span, 0) : cols.length;
     return `<thead>${h1}</thead><tbody>${rt.rows.map((r) => `<tr><th class="rk${rkCls(r.rank)}">${esc(r.rank)}</th><td class="nm"><b>${esc(r.name)}</b>${r.shop ? `<small>${esc(r.shop)}</small>` : ''}</td>${Array.from({ length: nCol }, (_, i) => `<td class="v">${esc((r.v || [])[i] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody>`;
   })()}</table></div>${(rt.awards || []).length ? `<table class="rt rt-a"><tbody>${rt.awards.map((a) => `<tr><th class="rk">${esc(a.label)}</th><td class="nm"><b>${esc(a.name)}</b>${a.shop ? `<small>${esc(a.shop)}</small>` : ''}</td><td class="v"><b>${esc(a.value || '')}</b></td></tr>`).join('')}</tbody></table>` : ''}${(rt.notes || []).length ? `<p class="rt-n">${rt.notes.map(esc).join('<br>')}</p>` : ''}` : '';
