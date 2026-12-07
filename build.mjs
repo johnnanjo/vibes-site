@@ -190,6 +190,7 @@ function tDetail(t) {
   const rows = [];
   const add = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
   const s = t.s, e = t.e;
+  const calendarEnd = t.starts_at.length === 10 ? addDays(t.end, 1) : (t.ends_at || t.starts_at);
   let when = t.date_label || `${ymdJa(t.d)} ${hm(s)}`;
   if (t.ends_at && t.end !== t.d) when = `${ymdJa(t.d)}〜${mdJa(t.end)}`;
   add('日程', esc(when));
@@ -263,7 +264,7 @@ ${broadcast?.href === t.url ? watchBroadcast() : ''}
 ${t.dead ? `<div class="msg ng">この大会は「${st}」となっています。最新情報は主催者にご確認ください。</div>` : ''}
 <dl class="card dl">${rows.join('')}</dl>
 ${flyer ? `<a href="${flyer}" target="_blank" rel="noopener" class="card" style="display:block;overflow:hidden"><img src="${flyer}" alt="${esc(t.title)}の大会要項" loading="lazy" style="display:block;width:100%"></a>` : ''}
-<div class="btns"><a class="btn btn-dark" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${t.starts_at.replace(/[-:]/g, '').slice(0, 15)}/${(t.ends_at || t.starts_at).replace(/[-:]/g, '').slice(0, 15)}&ctz=Asia/Tokyo&location=${encodeURIComponent(t.venue)}" target="_blank" rel="noopener">${svg('cal', 18)}予定に追加</a><a class="btn btn-line" href="https://line.me/R/share?text=${encodeURIComponent(t.title + ' ' + SITE + t.url)}" target="_blank" rel="noopener">LINEで送る</a></div>
+<div class="btns"><a class="btn btn-dark" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${t.starts_at.replace(/[-:]/g, '').slice(0, 15)}/${calendarEnd.replace(/[-:]/g, '').slice(0, 15)}&ctz=Asia/Tokyo&location=${encodeURIComponent(t.venue)}" target="_blank" rel="noopener">${svg('cal', 18)}予定に追加</a><a class="btn btn-line" href="https://line.me/R/share?text=${encodeURIComponent(t.title + ' ' + SITE + t.url)}" target="_blank" rel="noopener">LINEで送る</a></div>
 ${res}
 ${enHtml}
 </div>
