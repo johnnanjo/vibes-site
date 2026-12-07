@@ -1,0 +1,169 @@
+[
+ {
+  "handle": "official-jpbf-20261203-9w0mt",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpbf-20261205-4a4yn",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpbf-20261205-u71wy",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jhba-20261205-0d8qb",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jhba-20261205-tj3p6",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-japa-20261206-van3e",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-japa-20261206-21mue",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-pba-20261205-dba2p",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-pba-20261215-vacri",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-pba-20261215-ovx71",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpbf-20261219-6c7z2",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpbf-20261219-2tgc8",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-nba-20270124-qbklk",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-nba-20270124-4nyba",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpbf-20261220-cwtt0",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpba-20261206-0k6zn",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpba-20261206-j0nup",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-jpba-20261206-aday7",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-japa-20261206-965yz",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-japa-20261213-eol57",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-pba-20261121-40y82",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-japa-20261129-ae0xr",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-nba-20261220-neiv9",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-japa-20261213-kedeu",
+  "status": "DRAFT",
+  "updatedAt": "2026-11-01T00:00:00Z"
+ },
+ {
+  "handle": "official-pba-20261121-i73j9",
+  "title": "2026-27 PBA-LPBA TOUR 第6戦 ヒューオンス（Huons）PBA-LPBA チャンピオンシップ",
+  "venue_name": "高陽 KINTEX PBAスタジアム（韓国）",
+  "winner": "キム・ヨンウォン／チョン・スビン",
+  "results": "PBA（男子）優勝：キム・ヨンウォン（김영원）※決勝 11/29\nLPBA（女子）優勝：チョン・スビン（정수빈）／準優勝：キム・ガヨン（김가영）※決勝 11/28・セットスコア 4-2",
+  "notes": "韓国の報道（ビリヤーズ、ヘラルド経済）で確認した内容です。",
+  "source_url": "https://www.thebilliards.kr/news/articleView.html?idxno=32619",
+  "source_name": "빌리어즈（The Billiards）",
+  "results_url": "https://www.thebilliards.kr/news/articleView.html?idxno=32619",
+  "updatedAt": "2026-12-07T04:50:00Z"
+ },
+ {
+  "handle": "official-japa-20261129-i2jiz",
+  "winner": "佐藤 隆宏",
+  "results": "🥇 佐藤 隆宏\n※On the hill! の掲載より",
+  "notes": "優勝者は On the hill! の記事で確認しました。会場は未確認のため、要項をご確認ください。",
+  "venue_name": "岩手県（会場は要項をご確認ください）",
+  "source_url": "https://www.onthehill.jp/archives/110816",
+  "source_name": "On the hill!",
+  "results_url": "https://www.onthehill.jp/archives/110816",
+  "updatedAt": "2026-12-07T04:50:00Z"
+ },
+ {
+  "handle": "official-japa-20261213-c7or8",
+  "venue_name": "名古屋（会場は要項をご確認ください）",
+  "notes": "JAPA「2026年度東海地区スケジュール予定」掲載の大会です。日程・会場は変更の可能性があります。要項をご確認ください。",
+  "source_url": "https://japa.ne.jp/wp-content/uploads/2025/12/ed83ee7df07128db9aaf77c08cf53854.pdf",
+  "source_name": "JAPA 2026年度東海地区スケジュール予定",
+  "updatedAt": "2026-12-07T04:50:00Z"
+ },
+ {
+  "handle": "official-nba-20261220-sx25x",
+  "organizer": "other",
+  "venue_name": "会場は要項をご確認ください",
+  "notes": "On the hill! 掲載の要項（12月20日・日 開催）より。会場・参加条件は要項をご確認ください。",
+  "source_url": "https://www.onthehill.jp/archives/110619",
+  "source_name": "On the hill!",
+  "updatedAt": "2026-12-07T04:50:00Z"
+ },
+ {
+  "handle": "official-sapporo-open-20261206",
+  "winner": "織田 賢人",
+  "results": "🥇 織田 賢人（2年ぶり2勝目）\n🥈 吉岡 正登\n🥉 鳴海 大蔵・松川 慎之介　※3位タイ\n5位タイ：曽我部 光貴、竹中 寛、榊原 甲太郎、小宮 裕樹\n※On the hill! の掲載より",
+  "results_url": "https://www.onthehill.jp/archives/107367",
+  "updatedAt": "2026-12-07T04:50:00Z"
+ }
+]
