@@ -1,12 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { isSocialFile } from '../lib/social-inbox.mjs';
 
 const INBOX_DIR = 'data/inbox/events';
 const TARGET_FILES = ['data/tournaments.json', 'data/tournaments-base.json'];
 
 if (!fs.existsSync(INBOX_DIR)) process.exit(0);
 
-const inboxFiles = fs.readdirSync(INBOX_DIR).filter((f) => f.endsWith('.json'));
+const inboxFiles = fs.readdirSync(INBOX_DIR).filter((f) => f.endsWith('.json') && !isSocialFile(f));
 if (inboxFiles.length === 0) process.exit(0);
 
 const categoryToGames = {
