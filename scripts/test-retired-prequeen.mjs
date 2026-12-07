@@ -30,7 +30,7 @@ if (fs.existsSync(new URL(startPage, root))) {
       const context = vm.createContext({ window: {} });
       vm.runInContext(read('static/js/queen-cup.js'), context);
       vm.runInContext(presetCode, context);
-      assert.deepEqual(Array.from(context.PRE, p => p.id), ['w3c-queen', 'official', 'house', 'pocket', 'free']);
+      assert.deepEqual(Array.from(context.PRE, p => p.id), ['w3c-queen', 'official', 'pba', 'house', 'pocket', 'free']);
     }
   });
 }
