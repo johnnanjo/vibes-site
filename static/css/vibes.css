@@ -496,3 +496,11 @@ main,.sec,.cols>*{min-width:0}
 .today{background:linear-gradient(135deg,var(--deep),#12313A)}
 .card.dark{background:linear-gradient(180deg,#14282E,var(--night))}
 .tabbar{background:#0F2A2E}
+/* 2026-12-08 「カテゴリーから探す」の色：暗い面（濃いティファニー→夜色）に、種目ごとのネオンの札・上の線・球の形。ポケット＝ティファニーブルー／キャロム＝ライム／ヘイボール＝ネオンピンク／キッズ＝チョーク。ネオンは面だけ（文字は夜色） */
+.disc a{position:relative;overflow:hidden;background:linear-gradient(160deg,#16343A 0%,var(--night) 78%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);--ac:var(--chalk)}
+.disc a.bg-pocket{--ac:var(--tiff-l)}.disc a.bg-carom{--ac:var(--lime)}.disc a.bg-heyball{--ac:var(--pink)}.disc a.bg-kids{--ac:var(--chalk)}
+.disc a.bg-pocket,.disc a.bg-carom,.disc a.bg-heyball,.disc a.bg-kids{background:linear-gradient(160deg,#16343A 0%,var(--night) 78%)}
+.disc a::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ac)}
+.disc a::after{content:"";position:absolute;right:-26px;bottom:-26px;width:86px;height:86px;border-radius:50%;background:var(--ac);opacity:.2}
+.disc .en{position:relative;align-self:flex-start;background:var(--ac);color:var(--night);padding:5px 8px 4px;border-radius:6px;font-size:18px}
+.disc .ja{position:relative}
