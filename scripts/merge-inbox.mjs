@@ -5,6 +5,15 @@ import { isSocialFile } from '../lib/social-inbox.mjs';
 const INBOX_DIR = 'data/inbox/events';
 const TARGET_FILES = ['data/tournaments.json', 'data/tournaments-base.json'];
 
+// 2026-12-08 停止：このスクリプトは、AI がまとめた一覧（ev-*.json）を確認なしで
+// data/tournaments-base.json に書き込み、すでにある大会の結果まで上書きしていた
+// （12/7〜12/8 に 東日本埼玉・HEYBALL JAPAN OPEN の結果、重複した大会 3件 など）。
+// 運営者の決定（2026-12-07「ダブルチェック機能をAIで行う」）により、ev-*.json は
+// ビルド（lib/events-import.mjs の gate）が、AI のチェックで ok になったものだけ取り込む。
+// ここでは何も書きかえず、ev-*.json も消さない。
+console.log('merge-inbox: stopped (events are imported by the build after the AI double-check)');
+process.exit(0);
+
 if (!fs.existsSync(INBOX_DIR)) process.exit(0);
 
 const inboxFiles = fs.readdirSync(INBOX_DIR).filter((f) => f.endsWith('.json') && !isSocialFile(f));
