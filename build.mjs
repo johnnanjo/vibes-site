@@ -355,16 +355,16 @@ function blogIndex(b) {
   const list = artsOf(b);
   const intro = { news: '公式戦のスケジュール・エントリー情報と、VIBESのお知らせ。', results: '公式戦とハウストーナメントの試合結果。', 'house-tournament': '各店のハウストーナメント情報。', live: '会場から届いた試合速報。' }[b];
   let extra = '';
-  if (b === 'results') extra = `<section class="sec"><div class="sec-h"><h2>大会ごとの結果</h2></div><div class="card dark list">${withResults.slice(0, 30).map(rRow).join('')}</div></section>`;
+  if (b === 'results') extra = `<section class="sec"><div class="sec-h"><h2>最新の結果</h2></div><div class="card dark list">${withResults.slice(0, 30).map(rRow).join('')}</div></section>`;
   if (b === 'house-tournament') extra = `<section class="sec"><div class="sec-h"><h2>これからのハウストーナメント</h2><a href="/pages/tournaments?k=house">すべて</a></div><div class="card list">${upcoming.filter((t) => t.cat === 'house' && t.d >= today).slice(0, 20).map((t) => tRow(t, { showDate: true })).join('')}</div></section>`;
   const liveTop = b === 'live' ? `<section class="sec"><div class="cols eq">
 <div class="card pad" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:18px">送り方</h2><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">${['公式LINEで「速報」と送る', 'スコア表・トーナメント表の写真を送る', 'VIBESが確認して、ここと大会ページに掲載'].map((x, i) => `<li style="display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center"><span class="disp" style="font-size:26px">0${i + 1}</span><b style="font-size:14px">${x}</b></li>`).join('')}</ol><a class="btn btn-lime" href="https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent('速報')}" target="_blank" rel="noopener">LINEで速報を送る</a></div>
 <div class="card dark pad" style="display:flex;flex-direction:column;gap:8px"><b class="disp" style="font-size:20px;color:var(--lime);letter-spacing:.04em">LIVE</b><p style="font-size:13px;line-height:1.7">台のスコアをそのまま中継する機能は、準備ができ次第リリースします。</p><span class="badge b-soft" style="align-self:flex-start">VIBES DIGITAL LAB 開発中</span></div>
 </div></section>` : '';
   const body = `<div class="band"><div class="wrap band-in"><p class="crumb"><a href="/">トップ</a></p><div class="ph"><h1>${blogs[b]}</h1><p>${intro}</p></div></div></div>
-<main class="wrap">${liveTop}
-<section class="sec">${list.length ? `<div class="card list">${list.map(nRow).join('')}</div>` : `<div class="empty"><b>まだ記事はありません。</b><p>最初の1枚を送ってくれた方の速報から、ここに並びます。</p></div>`}</section>
-${extra}</main>`;
+<main class="wrap">${liveTop}${b === 'results' ? extra : ''}
+<section class="sec">${b === 'results' ? '<div class="sec-h"><h2>結果の記事・まとめ</h2></div>' : ''}${list.length ? `<div class="card list">${list.map(nRow).join('')}</div>` : `<div class="empty"><b>まだ記事はありません。</b><p>最初の1枚を送ってくれた方の速報から、ここに並びます。</p></div>`}</section>
+${b === 'results' ? '' : extra}</main>`;
   put(`/blogs/${b}`, page({ title: blogs[b], desc: intro, path: `/blogs/${b}`, cur: cur[b], body }));
 }
 
