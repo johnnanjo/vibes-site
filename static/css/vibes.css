@@ -2,7 +2,7 @@
    Colors come from the logo: night / lime / chalk. Billiard sub-colors are used only as small dots and discipline grounds. */
 :root{
   --night:#171A22;--night2:#262A35;--night3:#20242E;--line-d:#2C303B;--sub-d:#A3A8B5;
-  --lime:#C0FC09;--tiff:#0ABAB5;--tiff-l:#2CE6DF;--chalk:#F3F4EF;--card:#FFFFFF;--line:#DADCD4;--line2:#ECEDE7;--sub:#5B5F6B;
+  --lime:#C0FC09;--pink:#FF2E88;--tiff:#0ABAB5;--tiff-l:#2CE6DF;--chalk:#F3F4EF;--card:#FFFFFF;--line:#DADCD4;--line2:#ECEDE7;--sub:#5B5F6B;
   --felt-pocket:#5A616C;--felt-carom:#1E5AA8;--felt-heyball:#0E6B47;--line-green:#06C755;
   --b1:#F2C200;--b2:#1D4ED8;--b3:#D7262E;--b4:#8A8F99;--b5:#E85A9B;--b6:#14804A;--b7:#F06A12;--b8:#000000;
   --disp:Anton,"Noto Sans JP",Impact,sans-serif;--jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
@@ -149,7 +149,7 @@ main{display:block;padding-bottom:110px}
 /* today / weather / week */
 .today{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-radius:16px;background:var(--night);color:var(--chalk);text-decoration:none}
 .today .lb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:900}
-.today .lb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.today .lb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px rgba(255,46,136,.25)}
 .today b{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1;color:var(--tiff-l)}
 .today b small{font-family:var(--jp);font-size:12px;font-weight:900;color:var(--chalk);margin-left:2px}
 .today .go{margin-left:auto;font-size:12px;font-weight:900;color:var(--sub-d)}
@@ -415,7 +415,7 @@ main{display:block;padding-bottom:110px}
 .nr-only{margin:16px 0 0;padding:14px 16px;border-radius:18px;background:#1E5AA8;color:#fff;display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:700;line-height:1.6}.nr-only b{font-size:16px;font-weight:900}.nr-only a{align-self:flex-start;margin-top:6px;background:#fff;color:#171A22;font-weight:900;text-decoration:none;padding:9px 14px;border-radius:999px}
 /* home: NEW — the newest content, under the tournament search button (list in data/config.json homeNew) */
 .hnew{margin-top:14px;display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(44,230,223,.38);border-radius:16px;padding:12px 14px}
-.hnew-b{flex:none;background:#C0FC09;color:#171A22;font-weight:900;font-size:13px;letter-spacing:.1em;border-radius:999px;padding:3px 12px;margin-top:3px}
+.hnew-b{flex:none;background:var(--pink);color:#171A22;font-weight:900;font-size:13px;letter-spacing:.1em;border-radius:999px;padding:3px 12px;margin-top:3px}
 .hnew ul{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:grid;gap:2px}
 .hnew a{display:block;color:#F3F4EF;text-decoration:none;padding:5px 0;line-height:1.45}
 .hnew a b{font-weight:800;font-size:15px}
@@ -434,7 +434,7 @@ main{display:block;padding-bottom:110px}
 .tvb::after{content:"";position:absolute;right:92px;top:-20px;bottom:-20px;width:16px;background:#3D8BEA;transform:skewX(-22deg)}
 .tvb>*{position:relative;z-index:1}
 .tvb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:700 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--sub-d);padding-right:70px}
-.tvb-on{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:var(--night);font-weight:900;padding:2px 9px;border-radius:4px}
+.tvb-on{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:var(--night);font-weight:900;padding:2px 9px;border-radius:4px}
 .tvb-on i{width:7px;height:7px;border-radius:50%;background:var(--night);animation:tvbb 1.2s steps(2,end) infinite}
 @keyframes tvbb{50%{opacity:.15}}
 .tvb-sig{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.tvb-sig b{width:3px;background:var(--chalk)}.tvb-sig b:nth-child(1){height:3px}.tvb-sig b:nth-child(2){height:6px}.tvb-sig b:nth-child(3){height:9px}.tvb-sig b:nth-child(4){height:12px}
@@ -483,7 +483,9 @@ main,.sec,.cols>*{min-width:0}
   .rt .v{font-size:12.5px}
 }
 
-/* 2026-12-08 2色の役割：ライム（--lime）＝押すボタン・いまの場所・NEW・優勝の「面」。ティファニーブルー（--tiff 面と線／--tiff-l 夜色の上の文字）＝案内の小見出し・線・枠・フォーカス */
+/* 2026-12-08 2色の役割：ライム（--lime）＝押すボタン・いまの場所・NEW・優勝の「面」。ティファニーブルー（--tiff 面と線／--tiff-l 夜色の上の文字）＝案内の小見出し・線・枠・フォーカス。ネオンピンク（--pink）＝速報・ライブ・NEW・「今日」の合図（小さな面と点だけ。白地の上の文字には使わない） */
+.tabbar a[href$="/blogs/live"]{position:relative}
+.tabbar a[href$="/blogs/live"]:not(.cur)::after{content:"";position:absolute;top:8px;left:calc(50% + 9px);width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--night)}
 .hd{box-shadow:inset 0 -2px 0 var(--tiff)}
 .hero a.next{border-left:0}
 .tabbar{box-shadow:0 0 0 1px rgba(44,230,223,.35),0 10px 30px rgba(0,0,0,.35)}
