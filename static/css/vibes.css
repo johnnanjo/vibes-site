@@ -489,3 +489,10 @@ main,.sec,.cols>*{min-width:0}
 .hd{box-shadow:inset 0 -2px 0 var(--tiff)}
 .hero a.next{border-left:0}
 .tabbar{box-shadow:0 0 0 1px rgba(44,230,223,.35),0 10px 30px rgba(0,0,0,.35)}
+/* 2026-12-08 濃いティファニー（--deep）＝暗い面の地色。夜色とティファニーブルーをつなぐ。ヒーローは夜色のまま */
+:root{--deep:#0B3B3A;--deep2:#0F4A48}
+.orow{background:linear-gradient(135deg,var(--deep2),var(--deep));box-shadow:inset 0 0 0 1px rgba(44,230,223,.28)}
+.hnew{background:rgba(11,59,58,.55)}
+.today{background:linear-gradient(135deg,var(--deep),#12313A)}
+.card.dark{background:linear-gradient(180deg,#14282E,var(--night))}
+.tabbar{background:#0F2A2E}
