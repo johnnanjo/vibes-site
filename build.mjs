@@ -167,7 +167,7 @@ function tournaments() {
   const body = `
 <div class="band"><div class="wrap band-in"><div class="ph"><h1>大会をさがす</h1><p>公式戦とハウストーナメントを、日付・エリア・種目・クラスで絞り込めます。</p></div>
 <form class="filters" id="tf" onsubmit="return false">
-<select name="date" aria-label="日付"><option value="">日付：すべて</option><option value="today">今日</option><option value="tomorrow">明日</option><option value="weekend">今週末</option><option value="week">7日以内</option><option value="month">30日以内</option></select>
+<select name="date" aria-label="日付"><option value="">日付：すべて</option><option value="today">今日</option><option value="tomorrow">明日</option><option value="weekend">今週末</option><option value="week">7日以内</option><option value="month">30日以内</option>${[...new Set(list.map((t) => t.d.slice(0, 7)))].sort().map((m) => `<option value="${m}">${+m.slice(0, 4)}年${+m.slice(5)}月</option>`).join('')}</select>
 <select name="p" aria-label="エリア"><option value="">エリア：全国</option><option value="kanto">関東（1都6県）</option>${PREFS.filter((p) => used.has(p)).map((p) => `<option>${p}</option>`).join('')}</select>
 <select name="g" aria-label="種目"><option value="">種目：すべて</option><option value="pocket">ポケット</option><option value="carom">キャロム</option><option value="heyball">ヘイボール</option></select>
 <select name="c" aria-label="クラス"><option value="">クラス：すべて</option>${['SA', 'A', 'B', 'C', 'beginner', 'ladies', 'pro', 'open'].map((c) => `<option value="${c}">${CLS[c]}</option>`).join('')}</select>

@@ -20,6 +20,7 @@
     if (v === 'month') return [t, jst(30)];
     if (v === 'weekend') { var w = new Date(t + 'T00:00:00Z').getUTCDay(), sat = w === 0 ? -1 : 6 - w; return [jst(Math.max(0, sat)), jst(sat + 1)]; }
     if (/^\d{4}-\d\d-\d\d$/.test(v)) return [v, v];
+    if (/^\d{4}-\d\d$/.test(v)) return [v + '-01', v + '-31'];
     return null;
   }
   function apply() {
