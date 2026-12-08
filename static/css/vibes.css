@@ -504,3 +504,12 @@ main,.sec,.cols>*{min-width:0}
 .disc a::after{content:"";position:absolute;right:-26px;bottom:-26px;width:86px;height:86px;border-radius:50%;background:var(--ac);opacity:.2}
 .disc .en{position:relative;align-self:flex-start;background:var(--ac);color:var(--night);padding:5px 8px 4px;border-radius:6px;font-size:18px}
 .disc .ja{position:relative}
+/* 2026-12-08 種目の色を新しい3色に：ポケット＝ティファニーブルー／キャロム＝ライム／ヘイボール＝ネオンピンク。点（.fdot）と種目ページの帯（.band-disc）。--felt-* は白い文字をのせる面用に残す（LAB の札など） */
+.fdot{width:9px;height:9px;box-shadow:0 0 0 1px rgba(23,26,34,.55),0 0 0 2.5px rgba(243,244,239,.3)}
+.f-pocket{background:var(--tiff-l)}.f-carom{background:var(--lime)}.f-heyball{background:var(--pink)}
+.band-disc{position:relative;overflow:hidden;background:linear-gradient(160deg,#16343A 0%,var(--night) 70%);--ac:var(--chalk)}
+.band-disc.bd-pocket{--ac:var(--tiff-l)}.band-disc.bd-carom{--ac:var(--lime)}.band-disc.bd-heyball{--ac:var(--pink)}
+.band-disc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ac)}
+.band-disc::after{content:"";position:absolute;right:-70px;top:-50px;width:240px;height:240px;border-radius:50%;background:var(--ac);opacity:.14;pointer-events:none}
+.band-disc .band-in{position:relative;z-index:1}
+.band-disc .bd-en{color:var(--ac)}

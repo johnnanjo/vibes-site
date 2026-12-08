@@ -429,8 +429,8 @@ function discPage(key, handle) {
   const res = withResults.filter((t) => t.disc === key).slice(0, 12);
   const kw = key === 'carom' ? /キャロム|スリークッション|3C|3C|関東アマ|NBA|バンド|ADAM/ : key === 'heyball' ? /ヘイボール|HEYBALL|HeyBall/i : /ナインボール|9ボール|10ボール|JPBA|JAPA|ポケット|プール/;
   const news = articles.filter((a) => a.blog !== 'house-tournament' && kw.test(a.title)).slice(0, 8);
-  const body = `<div class="band" style="background:var(--felt-${key})"><div class="wrap band-in"><p class="crumb"><a href="/" style="color:#fff">トップ</a></p>
-<span class="disp" style="font-size:clamp(56px,10vw,120px);color:var(--lime)">${d.en}</span><div class="ph" style="padding-top:0"><h1>${esc(pg?.title || d.ja)}</h1><p style="color:#fff;opacity:.85">${esc(stripTxt(pg?.body))}</p></div>
+  const body = `<div class="band band-disc bd-${key}"><div class="wrap band-in"><p class="crumb"><a href="/" style="color:#fff">トップ</a></p>
+<span class="disp bd-en" style="font-size:clamp(56px,10vw,120px)">${d.en}</span><div class="ph" style="padding-top:0"><h1>${esc(pg?.title || d.ja)}</h1><p style="color:#fff;opacity:.85">${esc(stripTxt(pg?.body))}</p></div>
 <a class="btn btn-lime" href="/pages/tournaments?g=${key}">${d.ja}の大会をさがす</a></div></div>
 <main class="wrap">${key === 'carom' ? LAB_BANNER + NOTE_BANNER : ''}<section class="sec"><div class="sec-h"><h2>これからの大会</h2><a href="/pages/tournaments?g=${key}">すべて（${up.length}件）</a></div>${up.length ? `<div class="card list">${up.slice(0, 15).map((t) => tRow(t, { showDate: true })).join('')}</div>` : '<div class="empty"><b>開催予定の大会はまだありません。</b></div>'}</section>
 <section class="sec"><div class="cols"><div style="display:flex;flex-direction:column;gap:12px"><div class="sec-h"><h2>試合結果</h2><a href="/blogs/results">すべて</a></div>${res.length ? `<div class="card dark list">${res.map(rRow).join('')}</div>` : '<div class="empty"><b>まだ結果はありません。</b></div>'}</div>
