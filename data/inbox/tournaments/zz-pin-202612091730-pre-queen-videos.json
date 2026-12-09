@@ -1,7 +1,7 @@
 [
  {
   "handle": "w3c-20261205-pre-queen-cup-5",
-  "updatedAt": "2026-12-09T09:10:00Z",
+  "updatedAt": "2026-12-09T09:25:00Z",
   "videos": [
    {
     "label": "決勝",
@@ -46,16 +46,22 @@
     "url": "https://www.youtube.com/watch?v=xh1HqI05xR8"
    },
    {
-    "label": "リーグ戦（No.4リーグ）",
+    "label": "リーグ戦（リーグ④）",
     "title": "井上 和子（ニュー文化）vs 西多 智加（ルパン）",
     "len": "23:03",
     "url": "https://www.youtube.com/watch?v=V3_-Q1286uM"
    },
    {
-    "label": "リーグ戦（No.3リーグ）",
+    "label": "リーグ戦（リーグ③）",
     "title": "井上 牧子（Kobby's）vs 畠山 千恵（フナキ）",
     "len": "31:51",
     "url": "https://www.youtube.com/watch?v=65stIkcyC2o"
+   },
+   {
+    "label": "リーグ戦（リーグ①）",
+    "title": "萩原 みゆき（REVE）vs 李 佳（ADAMジャパン）",
+    "len": "6:40",
+    "url": "https://www.youtube.com/watch?v=IaW0Lm7rLhA"
    },
    {
     "label": "リーグ戦（リーグ①）",

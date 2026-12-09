@@ -50,9 +50,9 @@
  "videos": [
   {
    "cat": "LIVE",
-   "len": "10本",
+   "len": "11本",
    "title": "【再生リスト】Pre Queen Cup 2026｜リーグ戦から決勝まで試合の順に見る",
-   "note": "第5回 女王杯（12/5・Billiards E-place）配信テーブルの試合10本",
+   "note": "第5回 女王杯（12/5・Billiards E-place）配信テーブルの試合11本",
    "url": "https://www.youtube.com/playlist?list=PLC_ZizqpDrWM"
   },
   {
@@ -107,16 +107,23 @@
   {
    "cat": "LIVE",
    "len": "23:03",
-   "title": "【リーグ戦（No.4リーグ）】Pre Queen Cup 2026｜井上 和子（ニュー文化）vs 西多 智加（ルパン）",
+   "title": "【リーグ戦（リーグ④）】Pre Queen Cup 2026｜井上 和子（ニュー文化）vs 西多 智加（ルパン）",
    "note": "第5回 女王杯（12/5・Billiards E-place）配信テーブルの試合",
    "url": "https://www.youtube.com/watch?v=V3_-Q1286uM"
   },
   {
    "cat": "LIVE",
    "len": "31:51",
-   "title": "【リーグ戦（No.3リーグ）】Pre Queen Cup 2026｜井上 牧子（Kobby's）vs 畠山 千恵（フナキ）",
+   "title": "【リーグ戦（リーグ③）】Pre Queen Cup 2026｜井上 牧子（Kobby's）vs 畠山 千恵（フナキ）",
    "note": "第5回 女王杯（12/5・Billiards E-place）配信テーブルの試合",
    "url": "https://www.youtube.com/watch?v=65stIkcyC2o"
+  },
+  {
+   "cat": "LIVE",
+   "len": "6:40",
+   "title": "【リーグ戦（リーグ①）】Pre Queen Cup 2026｜萩原 みゆき（REVE）vs 李 佳（ADAMジャパン）",
+   "note": "第5回 女王杯（12/5・Billiards E-place）配信テーブルの試合",
+   "url": "https://www.youtube.com/watch?v=IaW0Lm7rLhA"
   },
   {
    "cat": "LIVE",
