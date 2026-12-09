@@ -46,6 +46,10 @@
 <div><p class="hint" style="font-weight:700;color:var(--night)">区分</p><div class="op">
 <label><input type="radio" name="kind" value="プロ"><span>プロ</span></label>
 <label><input type="radio" name="kind" value="アマチュア"><span>アマチュア</span></label></div></div>
+<div><p class="hint" style="font-weight:700;color:var(--night)">性別 <small style="font-weight:400">（任意。特集ページのデザインを選ぶためだけに使い、サイトには載せません）</small></p><div class="op">
+<label><input type="radio" name="sex" value="男性"><span>男性</span></label>
+<label><input type="radio" name="sex" value="女性"><span>女性</span></label>
+<label><input type="radio" name="sex" value="答えない"><span>答えない</span></label></div></div>
 </fieldset>
 
 <fieldset><legend><i>2</i>肩書き・所属</legend>
@@ -104,7 +108,7 @@
   function val(n) { var e = f.elements[n]; if (!e) return ''; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) if (e[i].checked) return e[i].value; return ''; } return (e.value || '').trim(); }
   /* 途中まで書いた内容は、この端末の中だけに残す（送信はしない） */
   try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(s).forEach(function (k) { var e = f.elements[k]; if (!e) return; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) e[i].checked = e[i].value === s[k]; } else if (e.type !== 'checkbox') e.value = s[k]; }); } catch (e) {}
-  f.addEventListener('input', function () { try { var o = {}; ['name', 'kana', 'en', 'disc', 'kind', 'org', 'shop', 'sponsor', 'pro_year', 'cls', 'cue', 'shaft', 'tip', 'titles', 'world', 'best', 'insta', 'x', 'yt', 'msg'].forEach(function (k) { var v = val(k); if (v) o[k] = v; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} });
+  f.addEventListener('input', function () { try { var o = {}; ['name', 'kana', 'en', 'disc', 'kind', 'sex', 'org', 'shop', 'sponsor', 'pro_year', 'cls', 'cue', 'shaft', 'tip', 'titles', 'world', 'best', 'insta', 'x', 'yt', 'msg'].forEach(function (k) { var v = val(k); if (v) o[k] = v; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} });
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var miss = [];
@@ -114,7 +118,7 @@
     if (!f.elements.ok.checked) miss.push('公開への同意');
     if (miss.length) { M.textContent = '次の項目を入れてください：' + miss.join('、'); M.hidden = false; M.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     M.hidden = true;
-    var rows = [['お名前', 'name'], ['ふりがな', 'kana'], ['英字', 'en'], ['種目', 'disc'], ['区分', 'kind'], ['所属の団体', 'org'], ['ホームのお店', 'shop'], ['契約・スポンサー', 'sponsor'], ['プロ入り', 'pro_year'], ['クラス・持ち点・段位', 'cls'], ['キュー', 'cue'], ['シャフト', 'shaft'], ['タップ', 'tip'], ['国内の主な成績', 'titles'], ['海外・国際大会', 'world'], ['ベストゲーム・自己記録', 'best'], ['Instagram', 'insta'], ['X', 'x'], ['YouTube', 'yt'], ['ひとこと', 'msg']];
+    var rows = [['お名前', 'name'], ['ふりがな', 'kana'], ['英字', 'en'], ['種目', 'disc'], ['区分', 'kind'], ['性別（非公開）', 'sex'], ['所属の団体', 'org'], ['ホームのお店', 'shop'], ['契約・スポンサー', 'sponsor'], ['プロ入り', 'pro_year'], ['クラス・持ち点・段位', 'cls'], ['キュー', 'cue'], ['シャフト', 'shaft'], ['タップ', 'tip'], ['国内の主な成績', 'titles'], ['海外・国際大会', 'world'], ['ベストゲーム・自己記録', 'best'], ['Instagram', 'insta'], ['X', 'x'], ['YouTube', 'yt'], ['ひとこと', 'msg']];
     var msg = '【選手ページ】選手情報の登録\n';
     rows.forEach(function (r) { var v = val(r[1]); if (v) msg += r[0] + '：' + (v.indexOf('\n') >= 0 ? '\n' + v : v) + '\n'; });
     msg += '（本人の情報・公開に同意）';

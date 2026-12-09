@@ -1,5 +1,6 @@
 // VIBES BILLIARDS static site builder. `node build.mjs` → dist/
 import { labSvg } from './lib/lab-svg.mjs';
+import { featureStreet, STREET_SAMPLE } from './lib/feature-street.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { esc, write, copyDir, md, mdJa, ymdJa, wdEn, wdOf, wdJa, addDays, daysBetween, hm, svg, ball, trunc, SITE, LINE_ADD, LINE_ID, EMAIL } from './lib/util.mjs';
@@ -408,6 +409,9 @@ ${placed.length ? `<section class="sec"><div class="sec-h"><h2>入賞した選�
     const body = row('よみ', [f.kana, f.en].filter(Boolean).map(esc).join('／')) + row('区分', esc(f.kind || '')) + row('所属', [f.org, f.shop].filter(Boolean).map(esc).join('／')) + row('契約', esc(f.sponsor || '')) + row('プロ入り', esc(f.pro_year || '')) + row('クラス', esc(f.cls || '')) + row('キュー', esc(f.cue || '')) + row('シャフト', esc(f.shaft || '')) + row('タップ', esc(f.tip || '')) + row('主な成績', lines(f.titles)) + row('国際大会', lines(f.world)) + row('自己記録', esc(f.best || '')) + row('SNS', sns) + row('ひとこと', esc(f.msg || ''));
     return body ? `<section class="sec"><div class="sec-h"><h2>プロフィール</h2></div><div class="card pad" style="padding-top:6px;padding-bottom:6px">${body}</div><p class="muted" style="font-size:12px">ご本人から届いた情報を、確認のうえ掲載しています。</p></section>` : '';
   };
+  /* 特集ページ「ストリート」（男性の選手用のデザイン。2026-12-09）：プロフィールに "feature":"street" を入れた選手だけ /pages/feature/<名前> に出す */
+  put('/pages/feature-sample-street', { raw: featureStreet('山田 太郎', STREET_SAMPLE, { sample: true, noindex: true, discEn: 'CAROM / 3-CUSHION' }) });
+  for (const p of list) { const f = profKey.get(String(p.name).replace(/[\s　]/g, '')) || profKey.get(p.key); if (f && f.feature === 'street') { const u = `/pages/feature/${encodeURIComponent(p.key)}`; put(u, { raw: featureStreet(p.name, f, { url: u, player: p.url, wins: p.wins.length, recs: p.recs.length, discEn: DISC[p.disc].en }) }); FEATURE[p.key] = u; } }
   const INSTA = { '西本優子': 'yuko.nishimoto.10' }; /* players' Instagram accounts (given by the operator): shown on their player page */ /* players with a feature page: a link is added to their player page */
   for (const p of list) {
     const carom = p.disc === 'carom';
@@ -767,7 +771,7 @@ const urls = [];
 for (const [url, v] of out) {
   const html = v.raw ?? v.html;
   write(DIST, url, html); n++;
-  if (url !== '/404.html' && !/^\/pages\/count(-3c|-remote|-pocket|-cam|-live|-tour|-overlay|-studio)?$/.test(url) && url !== '/pages/digilab-intro' && url !== '/pages/3c-note' && url !== '/pages/3c-self-data' && !/^\/event-(score-|board)/.test(url) && url !== '/pages/digital-lab-admin') urls.push(url); /* count-3c: in private testing, not listed */
+  if (url !== '/404.html' && !/^\/pages\/count(-3c|-remote|-pocket|-cam|-live|-tour|-overlay|-studio)?$/.test(url) && url !== '/pages/digilab-intro' && url !== '/pages/3c-note' && url !== '/pages/3c-self-data' && !/^\/event-(score-|board)/.test(url) && url !== '/pages/digital-lab-admin' && url !== '/pages/feature-sample-street') urls.push(url); /* count-3c: in private testing, not listed */
   for (const [code, , prefix] of LANGS.slice(1)) { write(DIST, prefix + (url === '/' ? '/' : url), localize(html, code, prefix)); n++; }
 }
 const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${encodeURI(decodeURI(u))}</loc></url>`).join('\n')}\n</urlset>`;
