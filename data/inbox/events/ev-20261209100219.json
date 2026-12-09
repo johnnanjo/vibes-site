@@ -1,0 +1,57 @@
+[
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "第35回 全日本オープン14-1選手権大会",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "快活CLUB NEXT 横浜関内店",
+    "result_summary": "優勝：土方隼斗、準優勝：羅立文、3位タイ：大井直幸・嶋野聖大",
+    "source_url": "https://japa.ne.jp/35th_alljapan_141_result/"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "completed",
+    "title": "第76回 全日本スリークッション選手権大会",
+    "date": "2026-12-04",
+    "date_display": "12月4日（金）〜6日（日）",
+    "venue": "ニッケコルトンプラザ",
+    "result_summary": "優勝：梅田竜二、準優勝：船木耕司、3位タイ：宮下崇生・新井昭司",
+    "source_url": "https://jpbf.net/news/20261206_result/"
+  },
+  {
+    "organization": "NBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第14回 東日本14-1選手権大会",
+    "date": "2026-12-20",
+    "date_display": "12月20日（日）",
+    "venue": "ビリヤード・ロサ",
+    "result_summary": "",
+    "source_url": "https://www.nba.or.jp/kanto/news/"
+  },
+  {
+    "organization": "PBA",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "2026-27 PBAツアー第7戦 High1 Resort PBA-LPBA チャンピオンシップ",
+    "date": "2026-12-15",
+    "date_display": "12月15日（火）〜22日（火）",
+    "venue": "KINTEX PBAスタジアム",
+    "result_summary": "",
+    "source_url": "https://pbatour.org/pro_pba/tour_schedule/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "2027年度 東日本グランプリ第1戦",
+    "date": "2027-01-24",
+    "date_display": "1月24日（日）",
+    "venue": "池袋ロサ",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/wp/info/2027_east_gp1/"
+  }
+]
