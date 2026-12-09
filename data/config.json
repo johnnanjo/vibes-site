@@ -5,6 +5,11 @@
  "homeWinners": false,
  "homeNew": [
   {
+   "label": "Pre Queen Cup 試合の動画（7本）",
+   "note": "決勝・準決勝など配信テーブルの試合を公開",
+   "href": "/pages/tv"
+  },
+  {
    "label": "試合速報の送り方（動画）",
    "note": "写真をLINEで送るだけ・1分40秒",
    "href": "/blogs/news/live-report-howto-video-20261207"
@@ -23,11 +28,6 @@
    "label": "1966年 小方浩也 vs クールマンス",
    "note": "VIBES BILLIARDS TV に貴重な映像を公開",
    "href": "/pages/tv"
-  },
-  {
-   "label": "14-1 超入門ガイド",
-   "note": "ストレートプールのルール・得点と減点",
-   "href": "/pages/straight-pool-guide"
   }
  ],
  "youtubeChannel": "https://www.youtube.com/@vibes-billiards"
