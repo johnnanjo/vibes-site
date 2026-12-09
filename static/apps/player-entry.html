@@ -46,10 +46,9 @@
 <div><p class="hint" style="font-weight:700;color:var(--night)">区分</p><div class="op">
 <label><input type="radio" name="kind" value="プロ"><span>プロ</span></label>
 <label><input type="radio" name="kind" value="アマチュア"><span>アマチュア</span></label></div></div>
-<div><p class="hint" style="font-weight:700;color:var(--night)">性別 <small style="font-weight:400">（任意。特集ページのデザインを選ぶためだけに使い、サイトには載せません）</small></p><div class="op">
+<div><p class="hint" style="font-weight:700;color:var(--night)">性別<b class="req">必須</b> <small style="font-weight:400">（特集ページのデザインを選ぶためだけに使い、サイトには載せません）</small></p><div class="op">
 <label><input type="radio" name="sex" value="男性"><span>男性</span></label>
-<label><input type="radio" name="sex" value="女性"><span>女性</span></label>
-<label><input type="radio" name="sex" value="答えない"><span>答えない</span></label></div></div>
+<label><input type="radio" name="sex" value="女性"><span>女性</span></label></div></div>
 </fieldset>
 
 <fieldset><legend><i>2</i>肩書き・所属</legend>
@@ -114,6 +113,7 @@
     var miss = [];
     if (!val('name')) miss.push('お名前');
     if (!val('disc')) miss.push('種目');
+    if (!val('sex') || val('sex') === '答えない') miss.push('性別');
     if (!f.elements.self.checked) miss.push('「本人のものです」の確認');
     if (!f.elements.ok.checked) miss.push('公開への同意');
     if (miss.length) { M.textContent = '次の項目を入れてください：' + miss.join('、'); M.hidden = false; M.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
