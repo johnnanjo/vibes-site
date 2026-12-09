@@ -1,0 +1,3 @@
+{
+ "_readme": "選手ページに出すプロフィール（本人から公式LINEで届き、運営者が確認したものだけ入れる）。キー＝選手名（大会の結果に載る表記）。項目：kana, en, kind（プロ／アマチュア）, org, shop, sponsor, pro_year, cls, cue, shaft, tip, titles[], world[], best, insta, x, yt, msg。入れた項目だけ表示される。"
+}

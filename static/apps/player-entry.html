@@ -1,0 +1,134 @@
+<style>
+#pe{display:flex;flex-direction:column;gap:14px;max-width:760px}
+#pe fieldset{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+#pe legend{font-weight:900;font-size:16px;padding:0 6px;display:flex;gap:8px;align-items:center}
+#pe legend i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--night);color:var(--chalk);font-size:13px;font-weight:900}
+#pe .hint{font-size:13px;color:var(--sub);margin:0;line-height:1.7}
+#pe label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+#pe label.f small{font-weight:400;color:var(--sub);font-size:12px}
+#pe input[type=text],#pe input[type=number],#pe textarea{width:100%;box-sizing:border-box;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--chalk);padding:10px 12px;font:400 16px var(--jp);color:var(--night)}
+#pe textarea{min-height:110px;line-height:1.7;resize:vertical}
+#pe .req{font-size:11px;font-weight:900;background:var(--pink);color:var(--night);border-radius:999px;padding:2px 8px;margin-left:6px}
+#pe .op{display:flex;flex-wrap:wrap;gap:8px}
+#pe .op label{flex:1 1 120px;position:relative;cursor:pointer}
+#pe .op input{position:absolute;opacity:0;inset:0;cursor:pointer}
+#pe .op span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:var(--chalk);font-weight:700;font-size:15px}
+#pe .op input:checked+span{background:var(--night);border-color:var(--night);color:var(--chalk)}
+#pe .op input:focus-visible+span{outline:3px solid var(--tiff-l);outline-offset:2px}
+#pe .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){#pe .two{grid-template-columns:minmax(0,1fr)}}
+#pe .ck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;line-height:1.7;font-weight:700}
+#pe .ck input{width:22px;height:22px;margin-top:2px}
+#pe .go{min-height:58px;border:0;border-radius:16px;background:var(--lime);color:var(--night);font:900 18px var(--jp);cursor:pointer}
+#pe .miss{font-size:14px;font-weight:700;background:var(--night);color:var(--chalk);border-radius:12px;padding:10px 14px}
+#peR{display:flex;flex-direction:column;gap:12px;max-width:760px;margin-top:22px}
+#peR .v{border-radius:22px;background:linear-gradient(160deg,#16343A 0%,var(--night) 78%);color:var(--chalk);padding:20px;display:flex;flex-direction:column;gap:10px}
+#peR .v b{font-size:20px;line-height:1.5}
+#peR pre{margin:0;white-space:pre-wrap;word-break:break-word;font:400 14px/1.8 var(--jp);background:rgba(243,244,239,.08);border-radius:12px;padding:12px}
+#peR .act{display:flex;flex-wrap:wrap;gap:8px}
+#peR .note{font-size:13px;color:var(--sub);line-height:1.8;margin:0}
+</style>
+<div class="band"><div class="wrap band-in narrow"><p class="crumb"><a href="/">トップ</a> ／ <a href="/pages/players">選手</a></p><div class="ph"><h1>選手情報の登録</h1><p>ご本人の情報を、選手ページに追加できます。入力した内容は公式LINEで送信し、VIBESが確認してから掲載します。</p></div></div></div>
+<main class="wrap narrow">
+<section class="sec">
+<form id="pe" novalidate>
+<fieldset><legend><i>1</i>基本の情報</legend>
+<label class="f"><span>お名前（大会の結果に載る表記）<b class="req">必須</b></span><input type="text" name="name" autocomplete="name" placeholder="例：山田 太郎"></label>
+<div class="two">
+<label class="f"><span>ふりがな</span><input type="text" name="kana" placeholder="例：やまだ たろう"></label>
+<label class="f"><span>英字の表記 <small>（任意）</small></span><input type="text" name="en" placeholder="例：TARO YAMADA"></label>
+</div>
+<div><p class="hint" style="font-weight:700;color:var(--night)">種目<b class="req">必須</b></p><div class="op">
+<label><input type="radio" name="disc" value="ポケット"><span>ポケット</span></label>
+<label><input type="radio" name="disc" value="キャロム"><span>キャロム</span></label>
+<label><input type="radio" name="disc" value="ポケット・キャロム"><span>両方</span></label>
+<label><input type="radio" name="disc" value="ヘイボール"><span>ヘイボール</span></label></div></div>
+<div><p class="hint" style="font-weight:700;color:var(--night)">区分</p><div class="op">
+<label><input type="radio" name="kind" value="プロ"><span>プロ</span></label>
+<label><input type="radio" name="kind" value="アマチュア"><span>アマチュア</span></label></div></div>
+</fieldset>
+
+<fieldset><legend><i>2</i>肩書き・所属</legend>
+<p class="hint">特集ページの「肩書き」にあたる情報です。分かる所だけでかまいません。</p>
+<div class="two">
+<label class="f"><span>所属の団体</span><input type="text" name="org" placeholder="例：JPBF／JPBA／関東アマ連"></label>
+<label class="f"><span>ホームのお店</span><input type="text" name="shop" placeholder="例：ビリヤード WIND"></label>
+</div>
+<div class="two">
+<label class="f"><span>契約・スポンサー <small>（任意）</small></span><input type="text" name="sponsor" placeholder="例：◯◯契約プロ"></label>
+<label class="f"><span>プロ入りの年 <small>（プロの方）</small></span><input type="text" name="pro_year" inputmode="numeric" placeholder="例：2006年"></label>
+</div>
+<label class="f"><span>クラス・持ち点・段位 <small>（任意）</small></span><input type="text" name="cls" placeholder="例：A級／持ち点25点／四段"></label>
+</fieldset>
+
+<fieldset><legend><i>3</i>使用用具</legend>
+<label class="f"><span>キュー</span><input type="text" name="cue" placeholder="例：メーカー名・モデル名"></label>
+<div class="two">
+<label class="f"><span>シャフト</span><input type="text" name="shaft" placeholder="例：モデル名・長さ"></label>
+<label class="f"><span>タップ</span><input type="text" name="tip" placeholder="例：メーカー名・硬さ"></label>
+</div>
+</fieldset>
+
+<fieldset><legend><i>4</i>戦績・記録</legend>
+<p class="hint">「年・大会名・成績」を1行に1つずつ書いてください。掲載の前に、公式の発表などで確認します。確認できなかったものは載せません。</p>
+<label class="f"><span>国内の主なタイトル・成績</span><textarea name="titles" placeholder="例：&#10;2025年 第◯回 ◯◯選手権 優勝&#10;2024年 ◯◯オープン 準優勝"></textarea></label>
+<label class="f"><span>海外・国際大会の成績 <small>（任意）</small></span><textarea name="world" placeholder="例：2024年 世界選手権（開催地）ベスト8"></textarea></label>
+<label class="f"><span>ベストゲーム・自己記録 <small>（任意）</small></span><textarea name="best" style="min-height:80px" placeholder="例：2025年 ◯◯選手権 25点を8イニング／ハイラン12"></textarea></label>
+</fieldset>
+
+<fieldset><legend><i>5</i>SNS・ひとこと</legend>
+<div class="two">
+<label class="f"><span>Instagram</span><input type="text" name="insta" autocapitalize="none" placeholder="例：@account"></label>
+<label class="f"><span>X（旧Twitter）</span><input type="text" name="x" autocapitalize="none" placeholder="例：@account"></label>
+</div>
+<label class="f"><span>YouTube <small>（任意）</small></span><input type="text" name="yt" autocapitalize="none" placeholder="チャンネルの名前かアドレス"></label>
+<label class="f"><span>ひとこと <small>（任意・100字くらいまで）</small></span><textarea name="msg" style="min-height:80px" maxlength="200"></textarea></label>
+</fieldset>
+
+<fieldset><legend><i>6</i>確認</legend>
+<label class="ck"><input type="checkbox" name="self"><span>この情報は、本人のものです（本人から頼まれた方は、その旨を「ひとこと」に書いてください）。</span></label>
+<label class="ck"><input type="checkbox" name="ok"><span>入力した内容が vibesbilliards.com の選手ページに公開されることに同意します。</span></label>
+<p class="hint">写真は掲載しません。住所・電話番号・生年月日などは書かないでください。掲載後の修正・削除は、公式LINEでいつでも受け付けます。</p>
+</fieldset>
+<p class="miss" id="peM" hidden></p>
+<button class="go" type="submit">送る内容を作る</button>
+</form>
+<div id="peR" hidden></div>
+</section>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('pe'), R = document.getElementById('peR'), M = document.getElementById('peM');
+  if (!f) return;
+  var KEY = 'vibes-player-entry';
+  function val(n) { var e = f.elements[n]; if (!e) return ''; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) if (e[i].checked) return e[i].value; return ''; } return (e.value || '').trim(); }
+  /* 途中まで書いた内容は、この端末の中だけに残す（送信はしない） */
+  try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(s).forEach(function (k) { var e = f.elements[k]; if (!e) return; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) e[i].checked = e[i].value === s[k]; } else if (e.type !== 'checkbox') e.value = s[k]; }); } catch (e) {}
+  f.addEventListener('input', function () { try { var o = {}; ['name', 'kana', 'en', 'disc', 'kind', 'org', 'shop', 'sponsor', 'pro_year', 'cls', 'cue', 'shaft', 'tip', 'titles', 'world', 'best', 'insta', 'x', 'yt', 'msg'].forEach(function (k) { var v = val(k); if (v) o[k] = v; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var miss = [];
+    if (!val('name')) miss.push('お名前');
+    if (!val('disc')) miss.push('種目');
+    if (!f.elements.self.checked) miss.push('「本人のものです」の確認');
+    if (!f.elements.ok.checked) miss.push('公開への同意');
+    if (miss.length) { M.textContent = '次の項目を入れてください：' + miss.join('、'); M.hidden = false; M.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    M.hidden = true;
+    var rows = [['お名前', 'name'], ['ふりがな', 'kana'], ['英字', 'en'], ['種目', 'disc'], ['区分', 'kind'], ['所属の団体', 'org'], ['ホームのお店', 'shop'], ['契約・スポンサー', 'sponsor'], ['プロ入り', 'pro_year'], ['クラス・持ち点・段位', 'cls'], ['キュー', 'cue'], ['シャフト', 'shaft'], ['タップ', 'tip'], ['国内の主な成績', 'titles'], ['海外・国際大会', 'world'], ['ベストゲーム・自己記録', 'best'], ['Instagram', 'insta'], ['X', 'x'], ['YouTube', 'yt'], ['ひとこと', 'msg']];
+    var msg = '【選手ページ】選手情報の登録\n';
+    rows.forEach(function (r) { var v = val(r[1]); if (v) msg += r[0] + '：' + (v.indexOf('\n') >= 0 ? '\n' + v : v) + '\n'; });
+    msg += '（本人の情報・公開に同意）';
+    R.innerHTML = '';
+    var v = document.createElement('div'); v.className = 'v';
+    var b = document.createElement('b'); b.textContent = 'この内容を、公式LINEで送ってください'; v.appendChild(b);
+    var pre = document.createElement('pre'); pre.textContent = msg; v.appendChild(pre);
+    var act = document.createElement('div'); act.className = 'act';
+    var a = document.createElement('a'); a.className = 'btn btn-sm'; a.style.cssText = 'background:#06C755;color:#fff'; a.target = '_blank'; a.rel = 'noopener'; a.href = 'https://line.me/R/oaMessage/%40361mehjz/?' + encodeURIComponent(msg); a.textContent = '公式LINEで送る'; act.appendChild(a);
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'btn btn-sm'; c.style.cssText = 'background:var(--chalk);color:var(--night);border:0;cursor:pointer'; c.textContent = '文をコピーする';
+    c.addEventListener('click', function () { var done = function () { c.textContent = 'コピーしました'; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }); else { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } });
+    act.appendChild(c); v.appendChild(act); R.appendChild(v);
+    var n = document.createElement('p'); n.className = 'note'; n.textContent = 'ボタンを押すと、公式LINEのトーク画面に文が入った状態でひらきます。そのまま送信してください。ひらかないときは「文をコピーする」で写して、公式LINE（@361mehjz）に貼り付けてください。VIBESが確認してから、選手ページに掲載します。'; R.appendChild(n);
+    R.hidden = false; R.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
