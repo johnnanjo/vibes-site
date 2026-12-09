@@ -1,7 +1,7 @@
 [
  {
   "handle": "w3c-20261205-pre-queen-cup-5",
-  "updatedAt": "2026-12-09T08:50:00Z",
+  "updatedAt": "2026-12-09T09:10:00Z",
   "videos": [
    {
     "label": "決勝",
@@ -14,6 +14,12 @@
     "title": "任 瑞乃（GLANZ）vs 波形 順子（REVE）",
     "len": "34:36",
     "url": "https://www.youtube.com/watch?v=JbXZFIekY10"
+   },
+   {
+    "label": "ベスト8",
+    "title": "井上 和子（ニュー文化）vs 任 瑞乃（GLANZ）",
+    "len": "17:52",
+    "url": "https://www.youtube.com/watch?v=rAiKt_3KiGA"
    },
    {
     "label": "ベスト16",
@@ -38,6 +44,18 @@
     "title": "河地 恵理（BIG-1）vs 畠山 千恵（フナキ）",
     "len": "31:17",
     "url": "https://www.youtube.com/watch?v=xh1HqI05xR8"
+   },
+   {
+    "label": "リーグ戦（No.4リーグ）",
+    "title": "井上 和子（ニュー文化）vs 西多 智加（ルパン）",
+    "len": "23:03",
+    "url": "https://www.youtube.com/watch?v=V3_-Q1286uM"
+   },
+   {
+    "label": "リーグ戦（No.3リーグ）",
+    "title": "井上 牧子（Kobby's）vs 畠山 千恵（フナキ）",
+    "len": "31:51",
+    "url": "https://www.youtube.com/watch?v=65stIkcyC2o"
    },
    {
     "label": "リーグ戦（リーグ①）",
