@@ -1,3 +1,38 @@
 {
- "_readme": "選手ページに出すプロフィール（本人から公式LINEで届き、運営者が確認したものだけ入れる）。キー＝選手名（大会の結果に載る表記）。項目：kana, en, kind（プロ／アマチュア）, org, shop, sponsor, pro_year, cls, cue, shaft, tip, titles[], world[], best, insta, x, yt, msg。入れた項目だけ表示される。"
+ "_readme": "選手ページに出すプロフィール（本人から公式LINEで届き、運営者が確認したものだけ入れる）。キー＝選手名（大会の結果に載る表記）。項目：kana, en, kind（プロ／アマチュア）, org, shop, sponsor, pro_year, cls, cue, shaft, tip, titles[], world[], best, insta, x, yt, msg。入れた項目だけ表示される。",
+ "安藤達也": {
+  "kana": "あんどう たつや",
+  "en": "TATSUYA ANDO",
+  "kind": "アマチュア",
+  "shop": "ビリヤードWIND",
+  "cls": "27点・4段",
+  "cue": "SASAKI CUE",
+  "shaft": "VIBESオリジナルカーボン",
+  "tip": "斬グリップハード",
+  "titles": [
+   "2026年 第76回 春季 全関東アマチュアスリークッション三段戦 優勝"
+  ],
+  "nums": [
+   {
+    "n": "1X",
+    "label": "TITLE",
+    "sub": "三段戦 優勝"
+   },
+   {
+    "n": "27",
+    "label": "POINTS",
+    "sub": "持ち点"
+   },
+   {
+    "n": "4",
+    "label": "DAN",
+    "sub": "段位"
+   }
+  ],
+  "feature": "street",
+  "tagline": [
+   "AMATEUR PLAYER",
+   "3-CUSHION."
+  ]
+ }
 }
