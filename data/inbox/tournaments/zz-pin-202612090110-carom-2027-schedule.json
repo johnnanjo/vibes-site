@@ -2,7 +2,7 @@
  {
   "handle": "event-ka3u-20270124-ka3u-soukai-shinshun",
   "source_id": "event-ka3u-20270124-ka3u-soukai-shinshun",
-  "title": "KA3U 総会・新春親睦戦",
+  "title": "KA3U 総会・新春源平戦",
   "starts_at": "2027-01-24T10:00:00+09:00",
   "ends_at": "2027-01-24T18:00:00+09:00",
   "date_label": "1/24（日）",
@@ -14,71 +14,71 @@
   "entry_status": "unknown",
   "venue_name": "みやこビリヤード",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
-  "summary": "1/24（日） KA3U 総会・新春親睦戦",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
+  "summary": "1/24（日） KA3U 総会・新春源平戦",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "大阪府"
  },
  {
-  "handle": "official-jpbf-20270206-all-japan-ladies-3c-34-kansai",
-  "source_id": "official-jpbf-20270206-all-japan-ladies-3c-34-kansai",
+  "handle": "official-nba-20270205-all-japan-ladies-3c-34-kansai",
+  "source_id": "official-nba-20270205-all-japan-ladies-3c-34-kansai",
   "title": "第34回 全日本女子3C選手権 関西代表決定戦",
-  "starts_at": "2027-02-06T10:00:00+09:00",
-  "ends_at": "2027-02-06T18:00:00+09:00",
-  "date_label": "2/6（土）",
+  "starts_at": "2027-02-05T10:00:00+09:00",
+  "ends_at": "2027-02-05T18:00:00+09:00",
+  "date_label": "2/5（金）",
   "category": "official",
-  "organizer": "JPBF",
+  "organizer": "NBA",
   "games": "[\"3cushion\"]",
   "classes": "[\"ladies\"]",
   "rank": "regional",
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
-  "summary": "2/6（土） 第34回 全日本女子3C選手権 関西代表決定戦",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
+  "summary": "2/5（金） 第34回 全日本女子3C選手権 関西代表決定戦",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
-  "handle": "official-jpbf-20270207-all-japan-3c-84-kansai-q1",
-  "source_id": "official-jpbf-20270207-all-japan-3c-84-kansai-q1",
+  "handle": "official-nba-20270207-all-japan-3c-84-kansai-q1",
+  "source_id": "official-nba-20270207-all-japan-3c-84-kansai-q1",
   "title": "第84回 全日本3C 関西1次予選",
   "starts_at": "2027-02-07T10:00:00+09:00",
   "ends_at": "2027-02-07T18:00:00+09:00",
   "date_label": "2/7（日）",
   "category": "official",
-  "organizer": "JPBF",
+  "organizer": "NBA",
   "games": "[\"3cushion\"]",
   "classes": "[\"open\"]",
   "rank": "regional",
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "2/7（日） 第84回 全日本3C 関西1次予選",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
-  "handle": "official-jpbf-20270214-all-japan-3c-84-kansai-final",
-  "source_id": "official-jpbf-20270214-all-japan-3c-84-kansai-final",
+  "handle": "official-nba-20270214-all-japan-3c-84-kansai-final",
+  "source_id": "official-nba-20270214-all-japan-3c-84-kansai-final",
   "title": "第84回 全日本3C 関西代表決定戦",
   "starts_at": "2027-02-14T10:00:00+09:00",
   "ends_at": "2027-02-14T18:00:00+09:00",
   "date_label": "2/14（日）",
   "category": "official",
-  "organizer": "JPBF",
+  "organizer": "NBA",
   "games": "[\"3cushion\"]",
   "classes": "[\"open\"]",
   "rank": "regional",
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "2/14（日） 第84回 全日本3C 関西代表決定戦",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270314-anyany-fes-75",
@@ -95,10 +95,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。 大会名は年間スケジュールの表記のままです。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "3/14（日） 【関西】第75回 エニエニボールフェスティバル",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270321-all-kansai-ama-4ball-43",
@@ -115,10 +115,10 @@
   "entry_status": "unknown",
   "venue_name": "ビリヤード辻",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "3/21（日） 【関西】第43回 全関西アマ四ッ玉 兼 全日本選抜戦",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "大阪府"
  },
  {
@@ -136,10 +136,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "4/4（日） 【関西】第34回 U=18 全関西アマ3C選手権",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270411-u23-all-kansai-ama-3c-8",
@@ -156,10 +156,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "4/11（日） 【関西】第8回 U=23 全関西アマ3C選手権",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270418-u28-all-kansai-ama-3c-48",
@@ -176,10 +176,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "4/18（日） 【関西】第48回 U=28 全関西アマ3C選手権",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270425-all-kansai-band-23",
@@ -196,10 +196,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "4/25（日） 【関西】第23回 全関西バンド選手権（兼 全日本代表決定戦）",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270429-junior-3c-3",
@@ -216,10 +216,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kanto",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "4/29（木） 第3回 ジュニア3C選手権",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "東京都"
  },
  {
@@ -237,10 +237,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kanto",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "4/30（金）〜5/1（土） 第34回 全日本女子3C選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "東京都"
  },
  {
@@ -258,10 +258,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kanto",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "5/3（月）〜5/6（木） 第84回 全日本3C選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "東京都"
  },
  {
@@ -279,10 +279,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "5/16（日） 【関西】第79回 全関西アマ3C選手権 予選",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270523-all-kansai-ama-3c-79-f",
@@ -299,10 +299,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "5/23（日） 【関西】第79回 全関西アマ3C選手権 決勝",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270529-all-japan-ama-4ball-69",
@@ -319,10 +319,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kanto",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "5/29（土）〜5/30（日） 第69回 全日本アマ四ッ玉選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "東京都"
  },
  {
@@ -340,10 +340,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "6/6（日） 【関西】第6回 U=20 全関西アマ3C サマートーナメント",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270613-u30-all-kansai-ama-3c-summer-6",
@@ -360,10 +360,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "6/13（日） 【関西】第6回 U=30 全関西アマ3C サマートーナメント",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270620-all-kansai-3c-65-q",
@@ -380,10 +380,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "6/20（日） 【関西】第65回 全関西3C選手権 予選",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270627-all-kansai-3c-65-f",
@@ -400,10 +400,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "6/27（日） 【関西】第65回 全関西3C選手権 決勝",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270703-all-japan-band-33",
@@ -420,16 +420,16 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "7/3（土）〜7/4（日） 第33回 全日本バンド選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "大阪府"
  },
  {
-  "handle": "official-nba-20270711-all-kansai-cadre-62",
-  "source_id": "official-nba-20270711-all-kansai-cadre-62",
-  "title": "【関西】第62回 全関西カードル選手権（兼 全日本代表決定戦）",
+  "handle": "official-nba-20270711-all-kansai-cadre-52",
+  "source_id": "official-nba-20270711-all-kansai-cadre-52",
+  "title": "【関西】第52回 全関西カードル選手権（兼 全日本代表決定戦）",
   "starts_at": "2027-07-11T10:00:00+09:00",
   "ends_at": "2027-07-11T18:00:00+09:00",
   "date_label": "7/11（日）",
@@ -441,10 +441,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
-  "summary": "7/11（日） 【関西】第62回 全関西カードル選手権（兼 全日本代表決定戦）",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
+  "summary": "7/11（日） 【関西】第52回 全関西カードル選手権（兼 全日本代表決定戦）",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270718-toshi-taikou-3c-25",
@@ -461,10 +461,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "chubu",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "7/18（日）〜7/19（月） 第25回 全国アマチュアスリークッション都市対抗戦",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "三重県"
  },
  {
@@ -482,10 +482,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "8/1（日） 第76回 全日本アマ3C選手権 関西1次予選",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270808-all-japan-ama-3c-76-kansai-final",
@@ -502,10 +502,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "8/8（日） 第76回 全日本アマ3C選手権 関西最終予選",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270815-all-kansai-ama-cadre-58",
@@ -522,10 +522,10 @@
   "entry_status": "unknown",
   "venue_name": "ビリヤード辻",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "8/15（日） 【関西】第58回 全関西アマカードル選手権 兼 全日本選抜戦",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "大阪府"
  },
  {
@@ -543,10 +543,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "8/29（日） 【関西】第12回 U=18 全関西アマ3C選手権 秋季大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270905-u23-all-kansai-ama-3c-autumn-8",
@@ -563,10 +563,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "9/5（日） 【関西】第8回 U=23 全関西アマ3C選手権 秋季大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270911-all-japan-cadre-47-2-58",
@@ -583,10 +583,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "chubu",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "9/11（土）〜9/12（日） 第58回 全日本カードル47/2選手権",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "愛知県"
  },
  {
@@ -604,10 +604,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "9/12（日） 【関西】第12回 U=28 全関西アマ3C選手権 秋季大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270919-all-kansai-ama-3c-autumn-18-q",
@@ -624,10 +624,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "9/19（日） 【関西】第18回 全関西アマ3C選手権 秋季大会 予選",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20270926-all-kansai-ama-3c-autumn-18-f",
@@ -644,10 +644,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "9/26（日） 【関西】第18回 全関西アマ3C選手権 秋季大会 決勝",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20271009-all-japan-ama-cadre-42-2-58",
@@ -664,16 +664,16 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "chugoku",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "10/9（土）〜10/10（日） 第58回 全日本アマカードル42/2選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "広島県"
  },
  {
   "handle": "official-jpbf-20271011-all-japan-senior-3c",
   "source_id": "official-jpbf-20271011-all-japan-senior-3c",
-  "title": "全日本シニア3C選手権大会",
+  "title": "第24回 全日本シニア3C選手権大会",
   "starts_at": "2027-10-11T10:00:00+09:00",
   "ends_at": "2027-10-11T18:00:00+09:00",
   "date_label": "10/11（月）",
@@ -685,10 +685,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kanto",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。 回次は確認中です（年間スケジュールでは「第24回」、2026年の大会も第24回のため）。",
-  "summary": "10/11（月） 全日本シニア3C選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
+  "summary": "10/11（月） 第24回 全日本シニア3C選手権大会",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "東京都"
  },
  {
@@ -706,10 +706,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "10/17（日） 第15回 全日本アマバンド選手権 関西代表決定戦",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20271030-all-japan-ama-3c-76",
@@ -726,10 +726,10 @@
   "entry_status": "unknown",
   "venue_name": "九州（会場未発表）",
   "region": "kyushu",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "10/30（土）〜10/31（日） 第76回 全日本アマ3C選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-jpbf-20271120-japan-cup-36",
@@ -746,16 +746,16 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kanto",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "11/20（土）〜11/21（日） 第36回 3-CUSHION JAPAN CUP",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "東京都"
  },
  {
   "handle": "official-nba-20271128-tankyori-open-6",
   "source_id": "official-nba-20271128-tankyori-open-6",
-  "title": "【関西】第6回 短距離オープン スリークッションフェスティバル",
+  "title": "【関西】第6回 全関西3C短距離オープン・フェスティバル",
   "starts_at": "2027-11-28T10:00:00+09:00",
   "ends_at": "2027-11-28T18:00:00+09:00",
   "date_label": "11/28（日）",
@@ -767,10 +767,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。 大会名は確認中です（2026年の第5回と同じ時期のため、同じ大会名で掲載しています）。",
-  "summary": "11/28（日） 【関西】第6回 短距離オープン スリークッションフェスティバル",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z"
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
+  "summary": "11/28（日） 【関西】第6回 全関西3C短距離オープン・フェスティバル",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z"
  },
  {
   "handle": "official-nba-20271204-all-japan-ama-band-15",
@@ -787,10 +787,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kinki",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "12/4（土）〜12/5（日） 第15回 全日本アマバンド選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "大阪府"
  },
  {
@@ -808,10 +808,10 @@
   "entry_status": "unknown",
   "venue_name": "会場未発表",
   "region": "kanto",
-  "notes": "2027年の年間スケジュール（全日本・JPBF・NBA関西支部・KA3U）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。",
+  "notes": "「2027 carom schedule」（JPBF西日本事務局）に掲載の日程です。要項は未発表のため、会場・開始時間などは主催者の発表をご確認ください。主催側の都合により、変更・取消しになる場合があります。",
   "summary": "12/18（土）〜12/19（日） ADAM Cup 第38回 全日本プロ3C選手権大会",
-  "source_name": "2027年 年間スケジュール（全日本／JPBF／NBA関西支部／KA3U）",
-  "updatedAt": "2026-12-08T16:10:00Z",
+  "source_name": "2027 carom schedule（JPBF西日本事務局）",
+  "updatedAt": "2026-12-09T03:00:00Z",
   "prefecture": "東京都"
  }
 ]
