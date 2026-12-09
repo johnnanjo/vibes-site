@@ -1,0 +1,25 @@
+[
+ {
+  "handle": "official-jpbf-20270110-tokyo-open-3c-33-east-qualifier",
+  "updatedAt": "2026-12-09T08:10:00Z",
+  "entry_status": "unknown",
+  "entry_deadline": "2027-01-04T17:00:00+09:00",
+  "capacity": "120",
+  "apply_method": "東日本予選のエントリーはWEBフォームのみの受付です（メール・FAXでの受付はありません）。\n・JPBF東日本会員の先行エントリー：2026年12月18日（金）12:00〜\n・一般エントリー（店舗のご担当者が入力）：2026年12月22日（火）20:00〜\n・締切：2027年1月4日（月）17:00まで\n※定員120名に達し次第、キャンセル待ちとなります。",
+  "notes": "開催要項が発表されました（JPBF東日本事務局）。東日本予選：2027年1月10日（日）／決勝：1月16日（土）・17日（日）BILLIARDS KOBAYASHI -BRIGHT-。予選の会場・開始時間・エントリーフォームのアドレスは、主催者の要項をご確認ください。",
+  "summary": "1/10（日）第33回 東京オープン3Cトーナメント 東日本予選［JPBF］エントリーはWEBフォームのみ・1/4（月）17:00締切・定員120名",
+  "source_name": "JPBF東日本事務局（開催要項の連絡・2026年12月9日）",
+  "source_url": null
+ },
+ {
+  "handle": "official-jpbf-20270116-tokyo-open-3c-33-final",
+  "updatedAt": "2026-12-09T08:10:00Z",
+  "venue_name": "BILLIARDS KOBAYASHI -BRIGHT-",
+  "prefecture": "東京都",
+  "city": "新宿区",
+  "notes": "開催要項が発表されました（JPBF東日本事務局）。決勝：2027年1月16日（土）・17日（日）BILLIARDS KOBAYASHI -BRIGHT-。東日本予選は1月10日（日）で、エントリーはWEBフォームのみの受付です（JPBF東日本会員の先行：12/18（金）12:00〜／一般（店舗のご担当者が入力）：12/22（火）20:00〜／締切：1/4（月）17:00・定員120名に達し次第キャンセル待ち）。開始時間などは主催者の要項をご確認ください。",
+  "summary": "1/16〜17（土日）第33回 東京オープン3Cトーナメント 決勝［JPBF］BILLIARDS KOBAYASHI -BRIGHT-",
+  "source_name": "JPBF東日本事務局（開催要項の連絡・2026年12月9日）",
+  "source_url": null
+ }
+]
