@@ -1,7 +1,7 @@
 [
  {
   "handle": "w3c-20261205-pre-queen-cup-5",
-  "updatedAt": "2026-12-09T08:30:00Z",
+  "updatedAt": "2026-12-09T08:50:00Z",
   "videos": [
    {
     "label": "決勝",
@@ -45,6 +45,7 @@
     "len": "19:40",
     "url": "https://www.youtube.com/watch?v=TW6I0LXalR8"
    }
-  ]
+  ],
+  "videos_playlist": "https://www.youtube.com/playlist?list=PLC_ZizqpDrWM"
  }
 ]
