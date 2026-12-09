@@ -28,7 +28,7 @@
 #peR .act{display:flex;flex-wrap:wrap;gap:8px}
 #peR .note{font-size:13px;color:var(--sub);line-height:1.8;margin:0}
 </style>
-<div class="band"><div class="wrap band-in narrow"><p class="crumb"><a href="/">トップ</a> ／ <a href="/pages/players">選手</a></p><div class="ph"><h1>選手情報の登録</h1><p>ご本人の情報を、選手ページに追加できます。入力した内容は公式LINEで送信し、VIBESが確認してから掲載します。</p></div></div></div>
+<div class="band"><div class="wrap band-in narrow"><p class="crumb"><a href="/">トップ</a> ／ <a href="/pages/players">選手</a></p><div class="ph"><h1>選手情報の登録</h1><p>ご本人の情報を、選手ページに追加できます。「登録する」を押すと、数分で選手ページに掲載されます。</p></div></div></div>
 <main class="wrap narrow">
 <section class="sec">
 <form id="pe" novalidate>
@@ -73,7 +73,7 @@
 </fieldset>
 
 <fieldset><legend><i>4</i>戦績・記録</legend>
-<p class="hint">「年・大会名・成績」を1行に1つずつ書いてください。掲載の前に、公式の発表などで確認します。確認できなかったものは載せません。</p>
+<p class="hint">「年・大会名・成績」を1行に1つずつ書いてください。入力したとおりに掲載されます。正確に書いてください。</p>
 <label class="f"><span>国内の主なタイトル・成績</span><textarea name="titles" placeholder="例：&#10;2025年 第◯回 ◯◯選手権 優勝&#10;2024年 ◯◯オープン 準優勝"></textarea></label>
 <label class="f"><span>海外・国際大会の成績 <small>（任意）</small></span><textarea name="world" placeholder="例：2024年 世界選手権（開催地）ベスト8"></textarea></label>
 <label class="f"><span>ベストゲーム・自己記録 <small>（任意）</small></span><textarea name="best" style="min-height:80px" placeholder="例：2025年 ◯◯選手権 25点を8イニング／ハイラン12"></textarea></label>
@@ -94,7 +94,8 @@
 <p class="hint">写真は掲載しません。住所・電話番号・生年月日などは書かないでください。掲載後の修正・削除は、公式LINEでいつでも受け付けます。</p>
 </fieldset>
 <p class="miss" id="peM" hidden></p>
-<button class="go" type="submit">送る内容を作る</button>
+<input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button class="go" type="submit">登録する</button>
 </form>
 <div id="peR" hidden></div>
 </section>
@@ -103,7 +104,7 @@
 (function () {
   var f = document.getElementById('pe'), R = document.getElementById('peR'), M = document.getElementById('peM');
   if (!f) return;
-  var KEY = 'vibes-player-entry';
+  var KEY = 'vibes-player-entry', HOOK = 'https://hook.eu1.make.com/rr8hm4xzn8h0kh8wywcg4j47myary3mk'; /* Make「VIBES 選手情報の登録」（9070126）。フォームの受付口＝ページに出る前提のアドレス */
   function val(n) { var e = f.elements[n]; if (!e) return ''; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) if (e[i].checked) return e[i].value; return ''; } return (e.value || '').trim(); }
   /* 途中まで書いた内容は、この端末の中だけに残す（送信はしない） */
   try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(s).forEach(function (k) { var e = f.elements[k]; if (!e) return; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) e[i].checked = e[i].value === s[k]; } else if (e.type !== 'checkbox') e.value = s[k]; }); } catch (e) {}
@@ -122,17 +123,31 @@
     var msg = '【選手ページ】選手情報の登録\n';
     rows.forEach(function (r) { var v = val(r[1]); if (v) msg += r[0] + '：' + (v.indexOf('\n') >= 0 ? '\n' + v : v) + '\n'; });
     msg += '（本人の情報・公開に同意）';
+    var data = { consent: true }; ['name', 'kana', 'en', 'disc', 'kind', 'org', 'shop', 'sponsor', 'pro_year', 'cls', 'cue', 'shaft', 'tip', 'titles', 'world', 'best', 'insta', 'x', 'yt', 'msg'].forEach(function (k) { var x = val(k); if (x) data[k] = x; });
+    if (val('sex') === '男性') data.feature = 'street'; /* 性別そのものは送らない（デザインの種類だけ） */
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '送信中…';
+    var send = HOOK ? fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ payload: JSON.stringify(data), hp: val('hp') || undefined }) }).then(function (r) { if (!r.ok) throw 0; return true; }).catch(function () { return false; }) : Promise.resolve(false);
+    send.then(function (ok) {
+    btn.disabled = false; btn.textContent = '登録する';
     R.innerHTML = '';
+    if (ok) {
+      var d = document.createElement('div'); d.className = 'v';
+      var h = document.createElement('b'); h.textContent = '登録しました。ありがとうございます。'; d.appendChild(h);
+      var t = document.createElement('p'); t.className = 'note'; t.style.color = 'inherit'; t.textContent = '数分でサイトに掲載されます。選手ページ：vibesbilliards.com/pages/player/' + val('name').replace(/[\s　]/g, '') + '（大会の結果がすでに載っている方は、その選手ページに追加されます）。内容を直したいときは、もう一度このフォームから送ってください。削除は公式LINE（@361mehjz）で受け付けます。'; d.appendChild(t);
+      R.appendChild(d); R.hidden = false; R.scrollIntoView({ behavior: 'smooth', block: 'start' }); try { localStorage.removeItem(KEY); } catch (e) {}
+      return;
+    }
     var v = document.createElement('div'); v.className = 'v';
-    var b = document.createElement('b'); b.textContent = 'この内容を、公式LINEで送ってください'; v.appendChild(b);
+    var b = document.createElement('b'); b.textContent = '送信できませんでした。この内容を、公式LINEで送ってください'; v.appendChild(b);
     var pre = document.createElement('pre'); pre.textContent = msg; v.appendChild(pre);
     var act = document.createElement('div'); act.className = 'act';
     var a = document.createElement('a'); a.className = 'btn btn-sm'; a.style.cssText = 'background:#06C755;color:#fff'; a.target = '_blank'; a.rel = 'noopener'; a.href = 'https://line.me/R/oaMessage/%40361mehjz/?' + encodeURIComponent(msg); a.textContent = '公式LINEで送る'; act.appendChild(a);
     var c = document.createElement('button'); c.type = 'button'; c.className = 'btn btn-sm'; c.style.cssText = 'background:var(--chalk);color:var(--night);border:0;cursor:pointer'; c.textContent = '文をコピーする';
     c.addEventListener('click', function () { var done = function () { c.textContent = 'コピーしました'; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }); else { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } });
     act.appendChild(c); v.appendChild(act); R.appendChild(v);
-    var n = document.createElement('p'); n.className = 'note'; n.textContent = 'ボタンを押すと、公式LINEのトーク画面に文が入った状態でひらきます。そのまま送信してください。ひらかないときは「文をコピーする」で写して、公式LINE（@361mehjz）に貼り付けてください。VIBESが確認してから、選手ページに掲載します。'; R.appendChild(n);
+    var n = document.createElement('p'); n.className = 'note'; n.textContent = 'ボタンを押すと、公式LINEのトーク画面に文が入った状態でひらきます。そのまま送信してください。ひらかないときは「文をコピーする」で写して、公式LINE（@361mehjz）に貼り付けてください。届きしだい、選手ページに掲載します。'; R.appendChild(n);
     R.hidden = false; R.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
 })();
 </script>

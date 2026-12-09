@@ -1,6 +1,7 @@
 // VIBES BILLIARDS static site builder. `node build.mjs` → dist/
 import { labSvg } from './lib/lab-svg.mjs';
 import { featureStreet, STREET_SAMPLE } from './lib/feature-street.mjs';
+import { playerInbox } from './lib/player-inbox.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { esc, write, copyDir, md, mdJa, ymdJa, wdEn, wdOf, wdJa, addDays, daysBetween, hm, svg, ball, trunc, SITE, LINE_ADD, LINE_ID, EMAIL } from './lib/util.mjs';
@@ -390,28 +391,45 @@ function fixHtml(h) {
 
 /* ================= PLAYERS ================= */
 function playersPages() {
+  /* プロフィール＝①登録フォームから自動で届いたもの（data/inbox/players。lib/player-inbox.mjs）②運営者が確認して入れたもの（data/player-profiles.json。同じ名前はこちらの項目が優先） */
+  let PROF = {}; try { PROF = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/player-profiles.json'), 'utf8')); } catch (e) {}
+  const inbox = playerInbox(ROOT);
+  const profKey = new Map(inbox.map);
+  for (const k of Object.keys(PROF)) { if (k[0] === '_') continue; const kk = k.replace(/[\s　]/g, ''); profKey.set(kk, { ...(profKey.get(kk) || { name: k }), ...PROF[k] }); }
+  console.log(`player entries: ${inbox.n} from the form · ${inbox.bad} skipped · ${profKey.size} profiles`);
+  /* 大会の結果がまだ無い登録選手：プロフィールだけの選手ページを作る */
+  const known = new Set([...players.values()].flatMap((p) => [String(p.name).replace(/[\s　]/g, ''), p.key]));
+  const regOnly = [...profKey.entries()].filter(([k]) => !known.has(k)).map(([k, f]) => ({ name: f.name || k, key: k, url: `/pages/player/${k}`, disc: DISC[f.disc] ? f.disc : 'pocket', hasDisc: !!DISC[f.disc], f }));
   const list = [...players.values()].sort((a, b) => (a.last.d < b.last.d ? 1 : a.last.d > b.last.d ? -1 : b.wins.length - a.wins.length));
   const champs = list.filter((p) => p.wins.length), placed = list.filter((p) => !p.wins.length);
   const body = `<div class="band"><div class="wrap band-in"><p class="crumb"><a href="/">トップ</a></p><div class="ph"><h1>選手</h1><p>VIBESに載った大会の優勝者と入賞者を、選手ごとにまとめています。結果を掲載するたびに自動で増えていきます。</p></div></div></div>
 <main class="wrap"><section class="sec"><div class="sec-h"><h2>優勝した選手</h2></div><div class="count">${champs.length}人</div><div class="hscroll" style="flex-wrap:wrap">${champs.map(pCard).join('')}</div></section>
 ${placed.length ? `<section class="sec"><div class="sec-h"><h2>入賞した選手</h2></div><div class="count">${placed.length}人（公式戦などの準優勝・3位）</div><div class="hscroll" style="flex-wrap:wrap">${placed.map(pCard).join('')}</div></section>` : ''}
+${regOnly.length ? `<section class="sec"><div class="sec-h"><h2>登録した選手</h2></div><div class="count">${regOnly.length}人（ご本人の登録）</div><div class="chips">${regOnly.map((p) => `<a class="chip" href="${p.url}">${esc(p.name)}</a>`).join('')}</div></section>` : ''}
 <section class="sec"><div class="empty"><b>ご本人の方へ</b><p>所属・ホームのお店・使用キュー・主な戦績・SNS などを、選手ページに追加できます。</p><a class="btn btn-lime btn-sm" href="/pages/player-entry">選手情報を登録する</a></div></section></main>`;
   put('/pages/players', page({ title: '選手', desc: 'ビリヤード大会の優勝者・入賞者を選手ごとに。成績が自動でたまる選手ページ。', path: '/pages/players', cur: 'p', body }));
   const FEATURE = { '西本優子': '/pages/yuko-nishimoto', '宮下綾香': '/pages/ayaka-miyashita' };
   /* 選手のプロフィール（本人の申請を運営者が確認して data/player-profiles.json に入れたもの）。項目は特集ページと同じ並び：肩書き・所属 → 使用用具 → 戦績 → SNS */
-  let PROF = {}; try { PROF = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/player-profiles.json'), 'utf8')); } catch (e) {}
-  const profKey = new Map(Object.keys(PROF).filter((k) => k[0] !== '_').map((k) => [k.replace(/[\s　]/g, ''), PROF[k]]));
   const profCard = (p) => {
     const f = profKey.get(String(p.name).replace(/[\s　]/g, '')) || profKey.get(p.key); if (!f) return '';
     const row = (l, v) => (v ? `<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-size:12px;font-weight:700;color:var(--sub)">${l}</span><span style="font-size:14px;line-height:1.7">${v}</span></div>` : '');
     const lines = (a) => [].concat(a || []).filter(Boolean).map((x) => esc(x)).join('<br>');
     const sns = [f.insta && `<a href="https://www.instagram.com/${esc(String(f.insta).replace(/^@/, ''))}/" target="_blank" rel="noopener">Instagram @${esc(String(f.insta).replace(/^@/, ''))}</a>`, f.x && `<a href="https://x.com/${esc(String(f.x).replace(/^@/, ''))}" target="_blank" rel="noopener">X @${esc(String(f.x).replace(/^@/, ''))}</a>`, f.yt && (/^https:\/\//.test(f.yt) ? `<a href="${esc(f.yt)}" target="_blank" rel="noopener">YouTube</a>` : `YouTube ${esc(f.yt)}`)].filter(Boolean).join('　');
     const body = row('よみ', [f.kana, f.en].filter(Boolean).map(esc).join('／')) + row('区分', esc(f.kind || '')) + row('所属', [f.org, f.shop].filter(Boolean).map(esc).join('／')) + row('契約', esc(f.sponsor || '')) + row('プロ入り', esc(f.pro_year || '')) + row('クラス', esc(f.cls || '')) + row('キュー', esc(f.cue || '')) + row('シャフト', esc(f.shaft || '')) + row('タップ', esc(f.tip || '')) + row('主な成績', lines(f.titles)) + row('国際大会', lines(f.world)) + row('自己記録', esc(f.best || '')) + row('SNS', sns) + row('ひとこと', esc(f.msg || ''));
-    return body ? `<section class="sec"><div class="sec-h"><h2>プロフィール</h2></div><div class="card pad" style="padding-top:6px;padding-bottom:6px">${body}</div><p class="muted" style="font-size:12px">ご本人から届いた情報を、確認のうえ掲載しています。</p></section>` : '';
+    return body ? `<section class="sec"><div class="sec-h"><h2>プロフィール</h2></div><div class="card pad" style="padding-top:6px;padding-bottom:6px">${body}</div><p class="muted" style="font-size:12px">ご本人の登録をもとに掲載しています。</p></section>` : '';
   };
   /* 特集ページ「ストリート」（男性の選手用のデザイン。2026-12-09）：プロフィールに "feature":"street" を入れた選手だけ /pages/feature/<名前> に出す */
   put('/pages/feature-sample-street', { raw: featureStreet('山田 太郎', STREET_SAMPLE, { sample: true, noindex: true, discEn: 'CAROM / 3-CUSHION' }) });
   for (const p of list) { const f = profKey.get(String(p.name).replace(/[\s　]/g, '')) || profKey.get(p.key); if (f && f.feature === 'street') { const u = `/pages/feature/${encodeURIComponent(p.key)}`; put(u, { raw: featureStreet(p.name, f, { url: u, player: p.url, wins: p.wins.length, recs: p.recs.length, discEn: DISC[p.disc].en }) }); FEATURE[p.key] = u; } }
+  for (const p of regOnly) {
+    const f = p.f; if (f.feature === 'street') { const u = `/pages/feature/${encodeURIComponent(p.key)}`; put(u, { raw: featureStreet(p.name, f, { url: u, player: p.url, discEn: p.hasDisc ? DISC[p.disc].en : 'BILLIARDS' }) }); FEATURE[p.key] = u; }
+    const body = `<div class="band"><div class="wrap band-in narrow"><p class="crumb"><a href="/">トップ</a> ／ <a href="/pages/players">選手</a></p>
+<div style="display:flex;align-items:center;gap:16px">${ball(p.name, p.disc === 'carom', true)}<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:700;color:var(--sub-d)">PLAYER</span><h1 style="font-size:28px;font-weight:900">${esc(p.name)}</h1>${p.hasDisc ? `<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub-d)">${fdot(p.disc)}${esc(f.discJa || DISC[p.disc].ja)}</span>` : ''}</div></div></div></div>
+<main class="wrap narrow">${profCard(p)}
+${FEATURE[p.key] ? `<section class="sec"><a class="card dark pad" href="${FEATURE[p.key]}" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none"><span><b style="display:block;font-size:15px">特集ページ</b><span style="display:block;font-size:12px;color:var(--sub-d);margin-top:4px">プロフィールと使用用具をまとめました。</span></span><span class="btn btn-sm" style="background:var(--chalk);color:var(--night)">見る</span></a></section>` : ''}
+<section class="sec"><p class="muted" style="font-size:12px">このページは、ご本人の登録をもとに作成しました。VIBESに大会の結果が載ると、成績がここに追加されます。</p></section></main>`;
+    put(p.url, page({ title: `${p.name}（ビリヤード選手）`, desc: `${p.name}選手のプロフィール。`, path: p.url, cur: 'p', body }));
+  }
   const INSTA = { '西本優子': 'yuko.nishimoto.10' }; /* players' Instagram accounts (given by the operator): shown on their player page */ /* players with a feature page: a link is added to their player page */
   for (const p of list) {
     const carom = p.disc === 'carom';
