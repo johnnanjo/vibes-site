@@ -1,0 +1,79 @@
+[
+  {
+    "organization": "PBA",
+    "category": "carom",
+    "status": "completed",
+    "title": "PBA-LPBA 2024-25 第7戦 ハイワンリゾート選手権",
+    "date": "2026-12-02",
+    "date_display": "12月2日（水）〜10日（火）",
+    "venue": "ハイワンリゾート",
+    "result_summary": "優勝：ダビド・マルティネス、準優勝：カン・ドングン、3位タイ：イ・スンジン・オ・テジュン",
+    "source_url": "https://www.billiards-days.com/2024-12-10-pba-lpba-high1/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "第34回シニアオープン",
+    "date": "2026-12-08",
+    "date_display": "12月8日（日）",
+    "venue": "ビリヤード・ロサ",
+    "result_summary": "優勝：北谷好宏、準優勝：西嶋大策、3位タイ：高野智央・羅立文",
+    "source_url": "https://jpba.ne.jp/all-pro-tour-schedule-2024/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "第23回東日本埼玉選手権（Sクラス・Aクラス）",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "Link西川口",
+    "result_summary": "優勝：中野雅之、準優勝：小宮鐘之介、3位タイ：醍醐雅人・松山紀章",
+    "source_url": "https://japa.ne.jp/23rd_east_saitama_results/"
+  },
+  {
+    "organization": "JHBA",
+    "category": "heyball",
+    "status": "completed",
+    "title": "【第五回】HEYBALL JAPAN OPEN 2026",
+    "date": "2026-12-05",
+    "date_display": "12月5日（土）〜6日（日）",
+    "venue": "Power Joy Billiards",
+    "result_summary": "優勝：土方隼斗、準優勝：村松勇志、3位タイ：大井直幸・羅立文",
+    "source_url": "https://jhba-official.jp/news/heyball-japan-open-5th/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "JPBA GRAND PRIX WEST 第6戦",
+    "date": "2026-12-15",
+    "date_display": "12月15日（日）",
+    "venue": "タツミ",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/all-pro-tour-schedule-2024/"
+  },
+  {
+    "organization": "KA3CF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "2026年度 研修会 年間順位決定戦",
+    "date": "2026-12-20",
+    "date_display": "12月20日（日）",
+    "venue": "Billiard Kobayashi",
+    "result_summary": "",
+    "source_url": "https://ka3cf.jp/nenkan-jun-kettei-2026-info/"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "completed",
+    "title": "ADAM JAPAN杯 第37回全日本プロスリークッション選手権大会 最終予選",
+    "date": "2026-12-03",
+    "date_display": "12月3日（木）",
+    "venue": "MARS / GLANZ",
+    "result_summary": "通過：船木翔太、清田篤史、米山聡、小野寺健容、竹島欧、新井達雄",
+    "source_url": "https://jpbf.net/news/2024-3c-all-japan-final-qualifier/"
+  }
+]
