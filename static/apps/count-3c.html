@@ -188,16 +188,16 @@ body.easy .score{font-size:min(54vh,24vw)}body.easy .score.d3{font-size:min(40vh
 /* 2026-12-11 運営者「タイムの上に現在時刻を表示させて」→同日「時計のデザインはこれで」（LED の置き時計の写真）＝光る7セグメントの数字＋午前午後＋日付・曜日。数字はページ内で描く図形（書体・画像は使わない）。写真の商品の見た目（月の面の円盤）は写していない */
 .time .now{display:block;margin:0 auto 1vh;padding:1.1vh .7vw .9vh;border-radius:1.4vh;background:radial-gradient(120% 140% at 50% 0,#2a3140 0,#12151c 70%);box-shadow:inset 0 0 0 .15vh rgba(255,255,255,.08),inset 0 -1vh 2vh rgba(0,0,0,.35);width:max-content;max-width:100%}
 .now .r1{display:flex;align-items:flex-end;justify-content:center;gap:.35vw}
-.now .ap{align-self:center;font-weight:900;font-size:min(2vh,.95vw);letter-spacing:.08em;color:#EAF6FF;text-shadow:0 0 .8vh rgba(190,230,255,.8);margin-right:.2vw}
-.now svg{height:min(7.6vh,3.3vw);width:auto;display:block;overflow:visible;margin:0 .12vw;filter:drop-shadow(0 0 .5vh rgba(190,230,255,.75))}
-.now svg .s{fill:rgba(255,255,255,.07)}.now svg .s.on{fill:#F4FBFF}
+.now .ap{align-self:center;font-weight:900;font-size:min(2vh,.95vw);letter-spacing:.08em;color:#FF2E88;text-shadow:0 0 .8vh rgba(255,46,136,.8);margin-right:.2vw}
+.now svg{height:min(7.6vh,3.3vw);width:auto;display:block;overflow:visible;margin:0 .12vw;filter:drop-shadow(0 0 .5vh rgba(255,46,136,.75))}
+.now svg .s{fill:rgba(255,46,136,.09)}.now svg .s.on{fill:#FF2E88}
 .now .col{display:flex;flex-direction:column;justify-content:center;gap:min(1.8vh,.8vw);height:min(7.6vh,3.3vw);padding:0 .1vw}
-.now .col i{width:min(1.1vh,.5vw);height:min(1.1vh,.5vw);border-radius:50%;background:#F4FBFF;box-shadow:0 0 .7vh rgba(190,230,255,.9)}
+.now .col i{width:min(1.1vh,.5vw);height:min(1.1vh,.5vw);border-radius:50%;background:#FF2E88;box-shadow:0 0 .7vh rgba(255,46,136,.9)}
 .now .r2{display:flex;justify-content:center;align-items:center;gap:.8vw;margin-top:1.1vh}
-.now .r2 svg{height:min(3.5vh,1.55vw);margin:0 .08vw;filter:drop-shadow(0 0 .35vh rgba(190,230,255,.6))}
+.now .r2 svg{height:min(3.5vh,1.55vw);margin:0 .08vw;filter:drop-shadow(0 0 .35vh rgba(255,46,136,.6))}
 .now .r2 .dt{display:flex;align-items:center;gap:.2vw}
-.now .r2 .sl{width:.22vw;min-width:3px;height:min(3.7vh,1.6vw);background:#F4FBFF;transform:skewX(-16deg);margin:0 .15vw;box-shadow:0 0 .5vh rgba(190,230,255,.8)}
-.now .r2 .wd{font-weight:900;font-size:min(2.6vh,1.2vw);color:#EAF6FF;text-shadow:0 0 .7vh rgba(190,230,255,.8);letter-spacing:.06em}
+.now .r2 .sl{width:.22vw;min-width:3px;height:min(3.7vh,1.6vw);background:#FF2E88;transform:skewX(-16deg);margin:0 .15vw;box-shadow:0 0 .5vh rgba(255,46,136,.8)}
+.now .r2 .wd{font-weight:900;font-size:min(2.6vh,1.2vw);color:#FF2E88;text-shadow:0 0 .7vh rgba(255,46,136,.8);letter-spacing:.06em}
 body.cam .n2 .time .now{padding:.5vh .5vw;margin-bottom:.4vh}body.cam .n2 .now svg,body.cam .n2 .now .col{height:min(3vh,1.5vw)}body.cam .n2 .now .r2{display:none}
 .time #runS{min-height:2.6vh;margin-top:.8vh;color:var(--chalk);letter-spacing:.14em;font-size:2.2vh}
 .n3 .score{font-size:min(34vh,13.4vw)}.n3 .score.d3{font-size:min(24vh,9vw)}
