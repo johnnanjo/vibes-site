@@ -54,7 +54,9 @@ function home() {
   const newRes = tours.filter((t) => t.cat !== 'house' && !t.dead && t.d <= today && t.d >= addDays(today, -10) && (t.winner || t.results || hasImgs(t)))
     .sort((x, y) => (String(y.updatedAt || y.d) > String(x.updatedAt || x.d) ? 1 : -1)).slice(0, 2)
     .map((t) => ({ label: String(t.title).replace(/^【[^】]*】\s*/, ''), note: t.winner ? `試合結果｜優勝 ${String(t.winner).split(/[／・]/)[0].trim()}` : (hasImgs(t) && t.result_images[0].label ? `試合結果｜${String(t.result_images[0].label).split('｜')[0]}` : '試合結果を掲載'), href: '/pages/tournament/' + t.handle }));
-  const homeNew = [...newRes, ...(config.homeNew || [])].slice(0, 4);
+  /* 2026-12-11 operator: 「NEWの一番上に出して」＝homeNew の項目に top:true を付けると、自動の試合結果より上に出る */
+  const hn = config.homeNew || [];
+  const homeNew = [...hn.filter((n) => n.top), ...newRes, ...hn.filter((n) => !n.top)].slice(0, 4);
   const month = today.slice(0, 7);
   const prevMonth = addDays(month + '-01', -1).slice(0, 7);
   const inMonth = (m) => [...players.values()].filter((p) => p.wins.length && p.wins[0].d.startsWith(m)).sort((a, b) => (a.wins[0].d < b.wins[0].d ? 1 : -1));

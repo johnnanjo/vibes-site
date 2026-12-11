@@ -5,6 +5,12 @@
  "homeWinners": false,
  "homeNew": [
   {
+   "label": "KA3Uチャレンジカップ2026 組み分け発表",
+   "note": "12/13（日）みやこビリヤード｜予選リーグ9組・試合方式",
+   "href": "/pages/tournament/official-ka3u-20261213-adam-challenge-cup",
+   "top": true
+  },
+  {
    "label": "第10回 KANSAI 14-1 組合せ発表",
    "note": "12/13（日）受付時間・会場・試合方式",
    "href": "/pages/tournament/official-japa-20261213-kansai-14-1"
