@@ -1,0 +1,90 @@
+[
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "2026 全日本女子プロツアー第4戦",
+    "date": "2026-12-12",
+    "date_display": "12月12日（土）〜13日（日）",
+    "venue": "ビリヤードクラブ勝田",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/archives/18795"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "completed",
+    "title": "W3C 第5回 アマチュア女王杯",
+    "date": "2026-12-05",
+    "date_display": "12月5日（土）",
+    "venue": "Billiards E-place",
+    "result_summary": "優勝：任瑞乃",
+    "source_url": "https://www.onthehill.jp/archives/67104"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "アダムジャパン杯 第37回 全日本プロ3C選手権大会",
+    "date": "2026-12-19",
+    "date_display": "12月19日（土）〜20日（日）",
+    "venue": "東京都内会場",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/archives/2418"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第10回 KANSAI 14-1",
+    "date": "2026-12-13",
+    "date_display": "12月13日（日）",
+    "venue": "マグスミノエ",
+    "result_summary": "",
+    "source_url": "https://japa.ne.jp/10th-kansai-14-1-entry-list/"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "第23回 東日本埼玉選手権",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "セスパ東大宮店",
+    "result_summary": "優勝：中野雅之",
+    "source_url": "https://japa.ne.jp/23rd-east-japan-saitama-championship-results/"
+  },
+  {
+    "organization": "KA3CF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "2026年度 年間順位決定戦",
+    "date": "2026-12-20",
+    "date_display": "12月20日（日）",
+    "venue": "東京都内会場",
+    "result_summary": "",
+    "source_url": "https://ka3cf.jp/archives/1423"
+  },
+  {
+    "organization": "NBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "9-BALL CLASSIC レディース＆メンズ",
+    "date": "2026-12-20",
+    "date_display": "12月20日（日）",
+    "venue": "東京都内会場",
+    "result_summary": "",
+    "source_url": "http://www.nba.or.jp/"
+  },
+  {
+    "organization": "PBA",
+    "category": "carom",
+    "status": "completed",
+    "title": "LPBA 2026-27 第6戦 Huons LPBA Championship",
+    "date": "2026-11-21",
+    "date_display": "11月21日（土）〜28日（土）",
+    "venue": "KINTEX PBAスタジアム",
+    "result_summary": "優勝：チョン・スビン",
+    "source_url": "https://www.pbatour.org/"
+  }
+]
