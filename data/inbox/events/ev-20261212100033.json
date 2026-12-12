@@ -1,0 +1,90 @@
+[
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "2026 全日本女子プロツアー第4戦茨城",
+    "date": "2026-12-12",
+    "date_display": "12月12日（土）〜13日（日）",
+    "venue": "ビリヤードクラブ勝田",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/archives/18795"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "2026 SAPPORO オープン",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "ビリヤードキャノン",
+    "result_summary": "優勝：織田賢人、準優勝：北谷英貴、3位タイ：大井直幸・竹中寛",
+    "source_url": "https://www.onthehill.jp/archives/64210"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "completed",
+    "title": "第23回 東日本埼玉選手権",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "セスパ上尾",
+    "result_summary": "優勝：中野雅之、準優勝：青木聖、3位タイ：建川雄司・松澤祥吾",
+    "source_url": "https://japa.ne.jp/23rd_east_japan_saitama_results/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第25回 JPBAシニアオープン",
+    "date": "2026-12-13",
+    "date_display": "12月13日（日）",
+    "venue": "ビリヤード・ロサ",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/archives/18812"
+  },
+  {
+    "organization": "JAPA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "第10回 KANSAI 14-1",
+    "date": "2026-12-13",
+    "date_display": "12月13日（日）",
+    "venue": "玉出ビリヤードACE",
+    "result_summary": "",
+    "source_url": "https://japa.ne.jp/10th_kansai_14-1_info/"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "completed",
+    "title": "W3C 第5回 アマチュア女王杯",
+    "date": "2026-12-06",
+    "date_display": "12月6日（日）",
+    "venue": "ビリヤード 小林",
+    "result_summary": "優勝：任瑞乃、準優勝：深尾典子、3位：工藤あすか",
+    "source_url": "https://jpbf.net/news/20261206_w3c_results/"
+  },
+  {
+    "organization": "PBA",
+    "category": "carom",
+    "status": "completed",
+    "title": "2026-27 PBA/LPBA TOUR 第7戦 ハイワンリゾート選手権",
+    "date": "2026-12-05",
+    "date_display": "12月5日（土）〜9日（水）",
+    "venue": "KINTEX PBAスタジアム",
+    "result_summary": "優勝：ダビド・マルティネス、女子優勝：キム・ガヨン",
+    "source_url": "https://pbatour.org/results/tour7"
+  },
+  {
+    "organization": "JPBF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "第33回 3C東京オープン",
+    "date": "2027-01-16",
+    "date_display": "1月16日（土）〜17日（日）",
+    "venue": "ビリヤード 小林",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/news/2027_tokyo_open_info/"
+  }
+]
