@@ -341,7 +341,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
       <div class="f"><label for="ften">残り10秒の音声（読み上げ）</label><select id="ften"><option value="1">あり</option><option value="0">なし</option></select></div>
       <div class="f"><label for="fcl">読み上げの言葉</label><select id="fcl"><option value="en">英語</option><option value="ja">日本語</option><option value="es">スペイン語</option><option value="fr">フランス語</option><option value="it">イタリア語</option><option value="ko">韓国語</option></select></div>
       <div class="f"><label for="fcv">声</label><select id="fcv"><option value="f">女性</option><option value="m">男性</option></select></div>
-      <div class="f"><label for="fs">音（残り10秒・時間切れ）</label><select id="fs"><option value="1">あり</option><option value="0">なし</option></select></div>
+      <div class="f"><label for="fs">音（残り10秒・時間切れ・連続得点のファンファーレ）</label><select id="fs"><option value="1">あり</option><option value="0">なし</option></select></div>
     </div>
     <datalist id="roster"></datalist>
     <p style="margin-top:1.6vh">名前と持ち点は、このパソコンに保存されます。次からは名前を選ぶと、持ち点が自動で入ります。</p>
@@ -439,6 +439,38 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
     if (!S.cfg.snd) return;
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); var o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.value = .18; o.start(); o.stop(actx.currentTime + ms / 1000); } catch (e) {}
   }
+  /* 2026-12-13 運営者「連続得点が5の倍数に達したら、ファンファーレを流して。5.10.15.20.25.30。全て曲を変えて。フリー素材。可能なら、みんなが知っている曲で」
+     ＝著作権の切れた有名な曲の出だしを、ページの中で音を合成して鳴らす（音のファイル・だれかの演奏の録音は使っていない）。
+     5＝ウィリアム・テル序曲（ロッシーニ）／10＝天国と地獄（オッフェンバック）／15＝アイネ・クライネ・ナハトムジーク（モーツァルト）／20＝聖者の行進（アメリカの古い曲）／25＝見よ、勇者は帰る（ヘンデル。表彰式の曲）／30＝歓喜の歌（ベートーヴェン）。
+     「音」の設定がなしのときは鳴らさない。その回でその点に初めて届いたときだけ鳴る（−で戻して＋し直しても、もう一度は鳴らない）。 */
+  function MIR_NOFAN() { try { return typeof MIR !== 'undefined' && !!MIR; } catch (e) { return false; } }
+  var FAN = {
+    5: [228, 'G4 .25 G4 .25 G4 .5 G4 .25 G4 .25 G4 .5 G4 .25 G4 .25 C5 .5 D5 .5 E5 .5 C5 .5 E5 .5 G5 1 F5 .5 E5 .5 D5 .5 C5 .5 E5 .5 C5 1.5'],
+    10: [208, 'C5 1 D5 .5 F5 .5 E5 .5 D5 .5 G5 1 G5 1 G5 .5 A5 .5 E5 .5 F5 .5 D5 1 D5 1 D5 .5 F5 .5 E5 .5 D5 .5 C5 .5 C6 .5 B5 .5 A5 .5 G5 .5 F5 .5 E5 .5 D5 .5 C5 1.5'],
+    15: [176, 'G4 1 - .5 D4 .5 G4 1 - .5 D4 .5 G4 .5 D4 .5 G4 .5 B4 .5 D5 1 - 1 C5 1 - .5 A4 .5 C5 1 - .5 A4 .5 C5 .5 A4 .5 F#4 .5 A4 .5 D4 1.5'],
+    20: [224, 'C5 1 E5 1 F5 1 G5 3 C5 1 E5 1 F5 1 G5 2 E5 2 C5 2 E5 2 D5 3'],
+    25: [164, 'G5 2 E5 1.5 F5 .5 G5 2 C5 2 D5 .5 E5 .5 F5 .5 G5 .5 F5 1 E5 1 D5 3'],
+    30: [176, 'E5 1 E5 1 F5 1 G5 1 G5 1 F5 1 E5 1 D5 1 C5 1 C5 1 D5 1 E5 1 E5 1.5 D5 .5 D5 2.5']
+  }, fanG = null;
+  function fanHz(n) { var m = /^([A-G])(#?)(\d)$/.exec(n); if (!m) return 0; var k = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0) + (+m[3] + 1) * 12; return 440 * Math.pow(2, (k - 69) / 12); }
+  function fanfare(run) {
+    var F = FAN[run]; if (!F || !S.cfg.snd) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+      var now = actx.currentTime + .05, beat = 60 / F[0], t = now, tk = F[1].split(' ');
+      if (fanG) { try { fanG.gain.cancelScheduledValues(now); fanG.gain.setTargetAtTime(0, now, .03); } catch (e) {} }
+      var out = actx.createGain(), lp = actx.createBiquadFilter(); out.gain.value = .2; lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = .7; lp.connect(out); out.connect(actx.destination); fanG = out;
+      for (var i = 0; i < tk.length; i += 2) {
+        var hz = fanHz(tk[i]), len = parseFloat(tk[i + 1]) * beat;
+        if (hz) [[hz, 'sawtooth', .5], [hz, 'square', .22], [hz / 2, 'triangle', .35]].forEach(function (v) {
+          var o = actx.createOscillator(), g = actx.createGain(), hold = Math.max(.05, len * .86);
+          o.type = v[1]; o.frequency.value = v[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v[2], t + .014); g.gain.setValueAtTime(v[2] * .82, t + hold * .6); g.gain.linearRampToValueAtTime(0, t + hold);
+          o.connect(g); g.connect(lp); o.start(t); o.stop(t + hold + .03);
+        });
+        t += len;
+      }
+    } catch (e) {}
+  }
   var built = 0;
   function build() {
     var N = NP(), m = $('main'), mid = $('mid'), sh = $('sheet');
@@ -476,7 +508,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
   var SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abfgcd' }, SEGP = { a: '5,0 25,0 21,5 9,5', b: '30,3 30,25 25,22 25,8', c: '30,29 30,51 25,46 25,32', d: '5,54 25,54 21,49 9,49', e: '0,29 0,51 5,46 5,32', f: '0,3 0,25 5,22 5,8', g: '4,27 8,24.5 22,24.5 26,27 22,29.5 8,29.5' };
   function segD(ch) { var on = SEG[ch] || '', h = '<svg viewBox="-1 -1 32 56" aria-hidden="true">'; 'abcdefg'.split('').forEach(function (k) { h += '<polygon class="s' + (ch !== ' ' && on.indexOf(k) >= 0 ? ' on' : '') + '" points="' + SEGP[k] + '"/>'; }); return h + '</svg>'; }
   function segN(str) { return String(str).split('').map(segD).join(''); }
-  function drawNow() { var ne = $('now'); if (!ne) return; var d = new Date(), k = d.getHours() * 60 + d.getMinutes() + '/' + d.getDate(); if (ne.dataset.t === k) return; ne.dataset.t = k; var H = d.getHours(), h12 = H % 12 || 12, mm = ('0' + d.getMinutes()).slice(-2), hs = (h12 < 10 ? ' ' : '') + h12;
+  function drawNow() { var ne = $('now'); if (!ne) return; var d0 = new Date(), d = new Date(d0.getTime() + (540 + d0.getTimezoneOffset()) * 60000) /* 2026-12-13 運営者「時計を現在時刻（東京）に合わせて」＝端末の時間帯の設定にかかわらず日本時間（UTC+9）で出す */, k = d.getHours() * 60 + d.getMinutes() + '/' + d.getDate(); if (ne.dataset.t === k) return; ne.dataset.t = k; var H = d.getHours(), h12 = H % 12 || 12, mm = ('0' + d.getMinutes()).slice(-2), hs = (h12 < 10 ? ' ' : '') + h12;
     ne.setAttribute('aria-label', '現在時刻 ' + (H < 12 ? '午前' : '午後') + h12 + '時' + mm + '分');
     ne.innerHTML = '<span class="r1"><span class="ap">' + (H < 12 ? 'AM' : 'PM') + '</span>' + segN(hs) + '<span class="col"><i></i><i></i></span>' + segN(mm) + '</span><span class="r2"><span class="dt">' + segN(d.getMonth() + 1) + '<span class="sl"></span>' + segN(d.getDate()) + '</span><span class="wd">' + '日月火水木金土'.charAt(d.getDay()) + '曜日</span></span>'; }
   function drawTime() { drawNow(); var t = gtText(), e = $('gt'); if (e.textContent !== t) { e.textContent = t; e.classList.toggle('long', t.length > 5); } }
@@ -527,7 +559,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
   var tKick = function () { if (tOn) tStart(); };
   /* a point is called once per inning: after a correction (-1, back) the same numbers are not called again */
   var sdK = '', sdM = 0, fresh1 = function (run0, run1) { var k = S.turn + ':' + S.inn[S.turn].length; if (k !== sdK) { sdK = k; sdM = run0; } if (run1 > sdM) { sdM = run1; return true; } return false; };
-  function add(n) { if (S.over) return; begin(); var r0 = S.run, v = Math.max(0, Math.min(room(), S.run + n)); if (v === S.run) { if (n > 0) toast('持ち点に届きました。Enter で確定します'); return; } S.run = v; S.typed = false; if (n > 0 && S.cfg.t && !S.cfg.easy) tStart(); else tKick(); render(); if (n > 0 && fresh1(r0, S.run)) callOut(); }
+  function add(n) { if (S.over) return; begin(); var r0 = S.run, v = Math.max(0, Math.min(room(), S.run + n)); if (v === S.run) { if (n > 0) toast('持ち点に届きました。Enter で確定します'); return; } S.run = v; S.typed = false; if (n > 0 && S.cfg.t && !S.cfg.easy) tStart(); else tKick(); render(); if (n > 0 && fresh1(r0, S.run)) { callOut(); if (!MIR_NOFAN() && S.run % 5 === 0) fanfare(S.run); } }
   /* referee-style call in English: "two points", then "three more" / "two more" / "one more" near the target */
   function callText(run, left, l) { l = l || 'en'; var m = left >= 1 && left <= 3 ? left : 0;
     if (l === 'ja') return run + '点' + (m ? '、あと' + m + '点' : '');
@@ -610,7 +642,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
   function cfSchema() { var c = S.cfg, yn = [[1, 'あり'], [0, 'なし']]; return [
     { k: 'lim', l: 'イニング制限（0＝なし）', t: 'n', min: 0, max: 999, v: c.lim }, { k: 't', l: '残り秒数（0＝使わない）', t: 'n', min: 0, max: 180, v: c.t },
     { k: 'hfi', l: '引き分け判定のイニング（0＝なし。このイニングまでに、だれも持ち点の50％に届かなければ引き分け）', t: 'n', min: 0, max: 999, v: c.hfi | 0 }, { k: 'lastc', l: 'ラストイニングの音声（制限の1つ前と最後）', t: 's', o: yn, v: c.lastc === 0 ? 0 : 1 }, { k: 'to', l: 'タイムアウトの回数（0＝なし）', t: 'n', min: 0, max: 9, v: c.to }, { k: 'pm', l: '練習時間（分）', t: 'n', min: 1, max: 60, v: c.pm },
-    { k: 'easy', l: 'イージーモード（点数・イニング・名前・ハイランだけ表示）', t: 's', o: yn, v: c.easy ? 1 : 0 }, { k: 'voice', l: '音声コール（点数を読み上げ）', t: 's', o: yn, v: c.voice === 0 ? 0 : 1 }, { k: 'vdev', l: '音声コールを出す場所', t: 's', o: [['both', 'モニターとタブレット'], ['pc', 'モニターだけ'], ['tab', 'タブレットだけ']], v: c.vdev || 'both' }, { k: 'ten', l: '残り10秒の音声（読み上げ）', t: 's', o: yn, v: c.ten === 0 ? 0 : 1 }, { k: 'clang', l: '読み上げの言葉', t: 's', o: [['en', '英語'], ['ja', '日本語'], ['es', 'スペイン語'], ['fr', 'フランス語'], ['it', 'イタリア語'], ['ko', '韓国語']], v: c.clang || 'en' }, { k: 'cvo', l: '声', t: 's', o: [['f', '女性'], ['m', '男性']], v: c.cvo === 'm' ? 'm' : 'f' }, { k: 'eq', l: '裏撞き（全員が撞いてから終了）', t: 's', o: yn, v: c.eq }, { k: 'snd', l: '音（残り10秒・時間切れ）', t: 's', o: yn, v: c.snd }]; }
+    { k: 'easy', l: 'イージーモード（点数・イニング・名前・ハイランだけ表示）', t: 's', o: yn, v: c.easy ? 1 : 0 }, { k: 'voice', l: '音声コール（点数を読み上げ）', t: 's', o: yn, v: c.voice === 0 ? 0 : 1 }, { k: 'vdev', l: '音声コールを出す場所', t: 's', o: [['both', 'モニターとタブレット'], ['pc', 'モニターだけ'], ['tab', 'タブレットだけ']], v: c.vdev || 'both' }, { k: 'ten', l: '残り10秒の音声（読み上げ）', t: 's', o: yn, v: c.ten === 0 ? 0 : 1 }, { k: 'clang', l: '読み上げの言葉', t: 's', o: [['en', '英語'], ['ja', '日本語'], ['es', 'スペイン語'], ['fr', 'フランス語'], ['it', 'イタリア語'], ['ko', '韓国語']], v: c.clang || 'en' }, { k: 'cvo', l: '声', t: 's', o: [['f', '女性'], ['m', '男性']], v: c.cvo === 'm' ? 'm' : 'f' }, { k: 'eq', l: '裏撞き（全員が撞いてから終了）', t: 's', o: yn, v: c.eq }, { k: 'snd', l: '音（残り10秒・時間切れ・連続得点のファンファーレ）', t: 's', o: yn, v: c.snd }]; }
   function cfApply(v) {
     var oldTo = S.cfg.to;
     cfSchema().forEach(function (f) { if (!(f.k in v)) return; var x = v[f.k];
