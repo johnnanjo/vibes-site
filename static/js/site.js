@@ -31,5 +31,30 @@
   /* desktop-only LINE button in header */
   if (matchMedia('(min-width:900px)').matches) [].forEach.call(d.querySelectorAll('[data-desk]'), function (a) { a.style.display = ''; });
 
+
+  const ticker = d.querySelector('.vb-ticker');
+  if (ticker) {
+    const track = ticker.querySelector('.vb-ticker-track');
+    const group = track.firstElementChild;
+    const toggle = ticker.querySelector('button');
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+    track.append(copy);
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function refreshTicker() {
+      toggle.hidden = motion.matches;
+      ticker.classList.toggle('running', !motion.matches);
+      track.style.setProperty('--speed', Math.max(10, group.offsetWidth / 38) + 's');
+    }
+    toggle.addEventListener('click', () => {
+      const paused = ticker.classList.toggle('paused');
+      toggle.textContent = paused ? '▶' : 'Ⅱ';
+      toggle.setAttribute('aria-label', paused ? '速報を再生' : '速報を一時停止');
+    });
+    refreshTicker();
+    motion.addEventListener('change', refreshTicker);
+    new ResizeObserver(refreshTicker).observe(group);
+  }
   /* service worker-free PWA: nothing else needed */
 })();
