@@ -524,14 +524,22 @@ main,.sec,.cols>*{min-width:0}
 .vb-ticker-track a:after{content:"";width:5px;height:5px;background:var(--tiff-l);border-radius:50%;margin:0 20px}
 .vb-ticker-track a:is(:hover,:focus-visible){text-decoration:underline}
 .vb-ticker button{width:44px;height:44px;background:none;color:var(--tiff-l);border:0;cursor:pointer;font-weight:900}
-@keyframes vb-news-slide{to{transform:translateX(-50%)}}
+/* 先頭だけ右端から入れ、以降は同じ速度で2組の見出しを連続させる。 */
+@keyframes vb-news-entry{from{transform:translateX(var(--lead))}to{transform:translateX(0)}}
+@keyframes vb-news-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .vb-ticker-track>div[aria-hidden]{display:none}
-@media(prefers-reduced-motion:no-preference){
-  .vb-ticker.running .vb-ticker-window{overflow:clip}
-  .vb-ticker.running .vb-ticker-track{animation:vb-news-slide var(--speed) linear infinite;min-width:200%}
-  .vb-ticker.running .vb-ticker-track>div{display:flex;min-width:50%;flex:none}
-  .vb-ticker.paused .vb-ticker-track{animation-play-state:paused}
-  .vb-ticker.running:has(a:focus-visible) .vb-ticker-window{overflow-x:auto}
-  .vb-ticker.running:has(a:focus-visible) .vb-ticker-track{animation:none;min-width:100%}
-  .vb-ticker.running:has(a:focus-visible) [aria-hidden]{display:none}
+.vb-ticker.running .vb-ticker-window{overflow:hidden;overflow:clip}
+.vb-ticker.running .vb-ticker-track{
+  min-width:200%;
+  --ticker-animation:vb-news-entry var(--entry) linear, vb-news-slide var(--speed) linear var(--entry) infinite;
+  animation:var(--ticker-animation)
 }
+.vb-ticker.running .vb-ticker-track>div{display:flex;min-width:50%;flex:none}
+/* 動きを減らす設定では、利用者が再生を押した場合だけ動かす。 */
+@media(prefers-reduced-motion:reduce){
+  .vb-ticker.running .vb-ticker-track{animation:var(--ticker-animation)!important}
+}
+.vb-ticker.running.paused .vb-ticker-track{animation-play-state:paused!important}
+.vb-ticker.running:has(a:focus-visible) .vb-ticker-window{overflow-x:auto}
+.vb-ticker.running:has(a:focus-visible) .vb-ticker-track{animation:none!important;min-width:100%}
+.vb-ticker.running:has(a:focus-visible) [aria-hidden]{display:none}

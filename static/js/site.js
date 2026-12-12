@@ -42,19 +42,43 @@
     copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
     track.append(copy);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    function refreshTicker() {
-      toggle.hidden = motion.matches;
-      ticker.classList.toggle('running', !motion.matches);
-      track.style.setProperty('--speed', Math.max(10, group.offsetWidth / 38) + 's');
+    const viewport = track.parentElement;
+    const pxPerSecond = 48;
+    function measureTicker() {
+      const lead = Math.max(0, viewport.clientWidth - 14);
+      track.style.setProperty('--lead', lead + 'px');
+      track.style.setProperty('--entry', lead / pxPerSecond + 's');
+      track.style.setProperty('--speed', Math.max(1, group.offsetWidth / pxPerSecond) + 's');
     }
+    function setTickerState(active, paused) {
+      ticker.classList.toggle('running', active);
+      ticker.classList.toggle('paused', paused);
+      const playing = active && !paused;
+      toggle.textContent = playing ? 'Ⅱ' : '▶';
+      toggle.setAttribute('aria-label', playing ? '速報を一時停止' : '速報を再生');
+    }
+    function startTicker() {
+      setTickerState(!motion.matches, false);
+      measureTicker();
+    }
+    toggle.hidden = false;
     toggle.addEventListener('click', () => {
-      const paused = ticker.classList.toggle('paused');
-      toggle.textContent = paused ? '▶' : 'Ⅱ';
-      toggle.setAttribute('aria-label', paused ? '速報を再生' : '速報を一時停止');
+      if (!ticker.classList.contains('running')) {
+        viewport.scrollLeft = 0;
+        setTickerState(true, false);
+        measureTicker();
+      } else {
+        setTickerState(true, !ticker.classList.contains('paused'));
+      }
     });
-    refreshTicker();
-    motion.addEventListener('change', refreshTicker);
-    new ResizeObserver(refreshTicker).observe(group);
+    startTicker();
+    if (motion.addEventListener) motion.addEventListener('change', startTicker);
+    else motion.addListener(startTicker);
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(measureTicker);
+      observer.observe(group);
+      observer.observe(viewport);
+    } else window.addEventListener('resize', measureTicker);
   }
   /* service worker-free PWA: nothing else needed */
 })();
