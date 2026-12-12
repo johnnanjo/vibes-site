@@ -41,7 +41,6 @@
     copy.setAttribute('aria-hidden', 'true');
     copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
     track.append(copy);
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const viewport = track.parentElement;
     const pxPerSecond = 48;
     function measureTicker() {
@@ -50,30 +49,14 @@
       track.style.setProperty('--entry', lead / pxPerSecond + 's');
       track.style.setProperty('--speed', Math.max(1, group.offsetWidth / pxPerSecond) + 's');
     }
-    function setTickerState(active, paused) {
-      ticker.classList.toggle('running', active);
-      ticker.classList.toggle('paused', paused);
-      const playing = active && !paused;
-      toggle.textContent = playing ? 'Ⅱ' : '▶';
-      toggle.setAttribute('aria-label', playing ? '速報を一時停止' : '速報を再生');
-    }
-    function startTicker() {
-      setTickerState(!motion.matches, false);
-      measureTicker();
-    }
     toggle.hidden = false;
+    ticker.classList.add('running');
+    measureTicker();
     toggle.addEventListener('click', () => {
-      if (!ticker.classList.contains('running')) {
-        viewport.scrollLeft = 0;
-        setTickerState(true, false);
-        measureTicker();
-      } else {
-        setTickerState(true, !ticker.classList.contains('paused'));
-      }
+      const paused = ticker.classList.toggle('paused');
+      toggle.textContent = paused ? '▶' : 'Ⅱ';
+      toggle.setAttribute('aria-label', paused ? '速報を再生' : '速報を一時停止');
     });
-    startTicker();
-    if (motion.addEventListener) motion.addEventListener('change', startTicker);
-    else motion.addListener(startTicker);
     if (window.ResizeObserver) {
       const observer = new ResizeObserver(measureTicker);
       observer.observe(group);

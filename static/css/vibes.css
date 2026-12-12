@@ -535,7 +535,7 @@ main,.sec,.cols>*{min-width:0}
   animation:var(--ticker-animation)
 }
 .vb-ticker.running .vb-ticker-track>div{display:flex;min-width:50%;flex:none}
-/* 動きを減らす設定では、利用者が再生を押した場合だけ動かす。 */
+/* 速報だけは端末設定にかかわらず自動再生。右端のボタンで一時停止できる。 */
 @media(prefers-reduced-motion:reduce){
   .vb-ticker.running .vb-ticker-track{animation:var(--ticker-animation)!important}
 }
