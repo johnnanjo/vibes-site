@@ -513,3 +513,25 @@ main,.sec,.cols>*{min-width:0}
 .band-disc::after{content:"";position:absolute;right:-70px;top:-50px;width:240px;height:240px;border-radius:50%;background:var(--ac);opacity:.14;pointer-events:none}
 .band-disc .band-in{position:relative;z-index:1}
 .band-disc .bd-en{color:var(--ac)}
+
+/* ホームの速報 */
+.hero .olist{min-width:0}
+.vb-ticker{display:flex;align-items:center;gap:8px;padding-left:10px;background:var(--night3);border-radius:12px;min-height:44px;color:var(--chalk)}
+.vb-ticker-label{background:var(--pink);color:var(--night);border-radius:20px;font-size:12px;font-weight:900;padding:3px 10px;text-decoration:none;white-space:nowrap}
+.vb-ticker-window{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.vb-ticker-track,.vb-ticker-track>div{display:flex;width:max-content;min-width:100%;align-items:center}
+.vb-ticker-track a{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:inherit;white-space:nowrap;text-decoration:none}
+.vb-ticker-track a:after{content:"";width:5px;height:5px;background:var(--tiff-l);border-radius:50%;margin:0 20px}
+.vb-ticker-track a:is(:hover,:focus-visible){text-decoration:underline}
+.vb-ticker button{width:44px;height:44px;background:none;color:var(--tiff-l);border:0;cursor:pointer;font-weight:900}
+@keyframes vb-news-slide{to{transform:translateX(-50%)}}
+.vb-ticker-track>div[aria-hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .vb-ticker.running .vb-ticker-window{overflow:clip}
+  .vb-ticker.running .vb-ticker-track{animation:vb-news-slide var(--speed) linear infinite;min-width:200%}
+  .vb-ticker.running .vb-ticker-track>div{display:flex;min-width:50%;flex:none}
+  .vb-ticker.paused .vb-ticker-track{animation-play-state:paused}
+  .vb-ticker.running:has(a:focus-visible) .vb-ticker-window{overflow-x:auto}
+  .vb-ticker.running:has(a:focus-visible) .vb-ticker-track{animation:none;min-width:100%}
+  .vb-ticker.running:has(a:focus-visible) [aria-hidden]{display:none}
+}

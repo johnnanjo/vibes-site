@@ -140,3 +140,5 @@ AI 共通の進め方は `AGENTS.md`（ChatGPT / Codex もここを読む。決�
 - コンテンツ更新時は NEWS に日付入りで告知（【更新情報】YYYY年M月D日｜…）
 - 2026-12-01 運営者「会場のURLを追記して」：Pre Queen Cup のエントリーリスト・試合方式の記事（`/blogs/news/pre-queen-cup-5-entry-list-2026-11-30`）の会場住所・アクセスの直後に、Billiards E-place 公式サイト `https://e-place.storeinfo.jp/` へのリンクを表示する。
 - `legacy/` は旧テーマの移植元（ヘイボール・JPA・アプリ・Wear・シャフト・キッズ・デジタルカウント）
+
+- 2026-12-13 運営者指定：ホームの「注目」と「大会をさがす」の間に速報テキストを横に流す。

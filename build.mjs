@@ -40,6 +40,25 @@ function watchBroadcast() {
 }
 
 /* ================= HOME ================= */
+function homeTicker(homeNew) {
+  const items = [], seen = new Set();
+  function add(href, label) {
+    if (!href || !label || seen.has(href) || items.length >= 5) return;
+    seen.add(href);
+    items.push(`<a href="${esc(href)}">${esc(label)}</a>`);
+  }
+  for (const a of artsOf('live')) {
+    if (a.date >= addDays(today, -2) && a.date <= today) add(a.url, a.title);
+  }
+  for (const n of homeNew) add(n.href, n.label + (n.note ? '｜' + n.note : ''));
+  if (!items.length) return '';
+  return `<div class="vb-ticker" role="region" aria-label="最新の試合速報と大会情報">
+    <a class="vb-ticker-label" href="/blogs/live">速報</a>
+    <div class="vb-ticker-window"><div class="vb-ticker-track"><div>${items.join('')}</div></div></div>
+    <button type="button" hidden aria-label="速報を一時停止">Ⅱ</button>
+  </div>`;
+}
+
 function home() {
   const [first, highlight] = official;
   const n1 = official.find((t) => t.homeNextOfficial === true && t.d === first?.d) || first;
@@ -73,6 +92,7 @@ function home() {
 ${n1 ? nextOfficial(n1, today, daysBetween(today, n1.d)) : ''}
 ${n2 ? `<a class="mini-next" href="${n2.url}"><span class="cal-chip"><b>${+n2.d.slice(8)}</b><small>${+n2.d.slice(5, 7)}月</small></span><span style="min-width:0"><span style="display:block;font-size:11px;font-weight:700;color:var(--lime)">注目 あと${daysBetween(today, n2.d)}日</span><span style="display:block;font-size:14px;font-weight:900;line-height:1.4">${esc(n2.title)}</span><span style="display:block;font-size:11px;color:var(--sub-d)">${esc(n2.venue)}</span></span>${svg('next', 18, '#A3A8B5', 2.4)}</a>` : ''}</div>
 <div class="olist">
+${homeTicker(homeNew)}
 <a class="btn btn-lime btn-block" href="/pages/tournaments">大会をさがす</a>
 <a href="/pages/tournaments?k=official" style="align-self:flex-start;font-size:13px;font-weight:700;color:var(--chalk)">これからの公式戦を一覧で見る ›</a>
 ${homeNew.length ? `<div class="hnew"><span class="hnew-b">NEW</span><ul>${homeNew.map((n) => `<li><a href="${esc(n.href)}"><b>${esc(n.label)}</b>${n.note ? `<small>${esc(n.note)}</small>` : ''}</a></li>`).join('')}</ul></div>` : ''}
