@@ -81,12 +81,21 @@ function home() {
   const housePending = tours.filter((t) => t.cat === 'house' && !t.results && !t.winner && t.d < today && t.d >= addDays(today, -7) && !t.dead).length;
   /* 2026-12-06 operator: 「トップの NEW に最新の結果をアップするようにして」. The newest official results (or a result sheet posted for a tournament still in play) from the last 10 days go to the top of NEW, two at most; the hand-kept list in config.homeNew follows. */
   const hasImgs = (t) => Array.isArray(t.result_images) && t.result_images.length > 0;
-  const newRes = tours.filter((t) => t.cat !== 'house' && !t.dead && t.d <= today && t.d >= addDays(today, -10) && (t.winner || t.results || hasImgs(t)))
-    .sort((x, y) => (String(y.updatedAt || y.d) > String(x.updatedAt || x.d) ? 1 : -1)).slice(0, 2)
+  const completed = tours.filter((t) => t.cat !== 'house' && !t.dead && t.d <= today && (t.winner || t.results || hasImgs(t)));
+  const recentResults = completed.filter((t) => t.d >= addDays(today, -10))
+    .sort((x, y) => (String(y.updatedAt || y.d) > String(x.updatedAt || x.d) ? 1 : -1))
     .map((t) => ({ label: String(t.title).replace(/^【[^】]*】\s*/, ''), note: t.winner ? `試合結果｜優勝 ${String(t.winner).split(/[／・]/)[0].trim()}` : (hasImgs(t) && t.result_images[0].label ? `試合結果｜${String(t.result_images[0].label).split('｜')[0]}` : '試合結果を掲載'), href: '/pages/tournament/' + t.handle }));
   /* 2026-12-11 operator: 「NEWの一番上に出して」＝homeNew の項目に top:true を付けると、自動の試合結果より上に出る */
   // 組合せ案内と同じ大会の結果が入ったら、NEWには結果だけを出す。
-  const hn = (config.homeNew || []).filter((n) => !newRes.some((r) => r.href === n.href));
+  const newRes = recentResults.slice(0, 2);
+  // 自動枠の2件から外れた大会も、固定の組合せ告知に戻さない。
+  const hn = (config.homeNew || []).flatMap((n) => {
+    if (newRes.some((r) => r.href === n.href)) return [];
+    if (!/組合せ|組み合わせ|組み分け/.test(n.label)) return [n];
+    const result = recentResults.find((r) => r.href === n.href);
+    if (result) return [{ ...result, top: n.top }];
+    return completed.some((t) => '/pages/tournament/' + t.handle === n.href) ? [] : [n];
+  });
   const homeNew = [...hn.filter((n) => n.top), ...newRes, ...hn.filter((n) => !n.top)].slice(0, 4);
   const month = today.slice(0, 7);
   const prevMonth = addDays(month + '-01', -1).slice(0, 7);
