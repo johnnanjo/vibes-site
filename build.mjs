@@ -84,7 +84,8 @@ function home() {
     .sort((x, y) => (String(y.updatedAt || y.d) > String(x.updatedAt || x.d) ? 1 : -1)).slice(0, 2)
     .map((t) => ({ label: String(t.title).replace(/^【[^】]*】\s*/, ''), note: t.winner ? `試合結果｜優勝 ${String(t.winner).split(/[／・]/)[0].trim()}` : (hasImgs(t) && t.result_images[0].label ? `試合結果｜${String(t.result_images[0].label).split('｜')[0]}` : '試合結果を掲載'), href: '/pages/tournament/' + t.handle }));
   /* 2026-12-11 operator: 「NEWの一番上に出して」＝homeNew の項目に top:true を付けると、自動の試合結果より上に出る */
-  const hn = config.homeNew || [];
+  // 組合せ案内と同じ大会の結果が入ったら、NEWには結果だけを出す。
+  const hn = (config.homeNew || []).filter((n) => !newRes.some((r) => r.href === n.href));
   const homeNew = [...hn.filter((n) => n.top), ...newRes, ...hn.filter((n) => !n.top)].slice(0, 4);
   const month = today.slice(0, 7);
   const prevMonth = addDays(month + '-01', -1).slice(0, 7);
