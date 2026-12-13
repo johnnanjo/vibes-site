@@ -55,10 +55,11 @@ function homeTicker(homeNew) {
   for (const a of artsOf('news')) {
     if (a.date >= addDays(today, -2) && a.date <= today && !/^【更新情報】/.test(a.title)) add(a.url, a.title);
   }
+  const resultDay = (t) => t.resultDate || t.d;
   const hasR = (t) => t.winner || t.results || (Array.isArray(t.result_images) && t.result_images.length);
-  tours.filter((t) => !t.dead && t.d <= today && t.d >= addDays(today, -7) && hasR(t))
-    .sort((x, y) => (y.d > x.d ? 1 : y.d < x.d ? -1 : String(y.updatedAt || '') > String(x.updatedAt || '') ? 1 : -1))
-    .forEach((t) => add('/pages/tournament/' + t.handle, `${Number(t.d.slice(5, 7))}/${Number(t.d.slice(8, 10))} ${t.title}｜${t.winner ? '優勝 ' + String(t.winner).replace(/\s+/g, ' ').trim() : '試合結果を掲載'}`));
+  tours.filter((t) => !t.dead && resultDay(t) <= today && resultDay(t) >= addDays(today, -7) && hasR(t))
+    .sort((x, y) => (resultDay(y) > resultDay(x) ? 1 : resultDay(y) < resultDay(x) ? -1 : String(y.updatedAt || '') > String(x.updatedAt || '') ? 1 : -1))
+    .forEach((t) => add('/pages/tournament/' + t.handle, `${Number(resultDay(t).slice(5, 7))}/${Number(resultDay(t).slice(8, 10))} ${t.title}｜${t.winner ? '優勝 ' + String(t.winner).replace(/\s+/g, ' ').trim() : '試合結果を掲載'}`));
   for (const n of homeNew) add(n.href, n.label + (n.note ? '｜' + n.note : ''));
   if (!items.length) return '';
   return `<div class="vb-ticker" role="region" aria-label="最新の試合速報と大会情報">
