@@ -1,0 +1,29 @@
+[
+  {
+    "handle": "event-sespa-20270110-adam-cespa-cup-22",
+    "title": "第22回 ADAM CESPA CUP 2027",
+    "starts_at": "2027-01-10T08:00:00+09:00",
+    "date_label": "1/10（日）",
+    "category": "house",
+    "organizer": "shop",
+    "shop": "gid://shopify/Metaobject/646768525411",
+    "venue_name": "セスパ東大宮（予選・決勝）／セスパ上尾（予選）",
+    "prefecture": "埼玉県",
+    "city": "上尾市",
+    "region": "kanto",
+    "games": "[\"9ball\"]",
+    "classes": "[\"open\"]",
+    "rank": "other",
+    "entry_status": "open",
+    "entry_deadline": "2026-12-31T23:59:00+09:00",
+    "fee_note": "一般 8,000円（女性 7,000円）／18歳以下 5,000円。当日払い・現金のみ",
+    "format": "9ボール・勝者ブレイク。シングルイリミネーション（ベスト32から決勝トーナメント＝セスパ東大宮）",
+    "capacity": "210名（東大宮128名・上尾82名）",
+    "apply_method": "一般エントリーはWEBのみ（12/14 21時〜12/31 23:59）。くわしくは大会の特設ページをご確認ください",
+    "notes": "セスパのオープン9ボール戦。プロも出場します。予選はセスパ東大宮とセスパ上尾の2会場、ベスト32からはセスパ東大宮。集合時間は会場・組により異なります（特設ページ参照）。",
+    "source_url": "https://www.cespa.co.jp/amenity/billiard/adamcespacup-special/",
+    "source_name": "セスパ 大会特設ページ",
+    "status": "ACTIVE",
+    "updatedAt": "2026-12-14T01:33:34Z"
+  }
+]
