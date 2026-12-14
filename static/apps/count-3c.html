@@ -632,6 +632,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
   }
   function setRows() { var n = +$('fnp').value; for (var q = 0; q < 4; q++) Array.prototype.forEach.call(document.querySelectorAll('.pf' + q), function (e) { e.hidden = q >= n; }); }
   function closeSet(apply) {
+    var previousSeconds = S.cfg.t;
     if (apply) {
       var num = function (id, lo, hi, d) { var v = parseInt($(id).value, 10); return isNaN(v) ? d : Math.max(lo, Math.min(hi, v)); };
       var nn = fresh() ? +$('fnp').value : NP(), oldTo = S.cfg.to; if (nn !== NP()) setN(nn);
@@ -642,14 +643,19 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
       for (var p = 0; p < NP(); p++) if (S.sc[p] > S.cfg.g[p]) S.cfg.g[p] = S.sc[p];
       if (S.run > room()) S.run = Math.max(0, room());
     }
-    $('setL').hidden = true; tStop(); render();
+    $('setL').hidden = true; finishSettings(previousSeconds);
   }
   function cfSchema() { var c = S.cfg, yn = [[1, 'あり'], [0, 'なし']]; return [
     { k: 'lim', l: 'イニング制限（0＝なし）', t: 'n', min: 0, max: 999, v: c.lim }, { k: 't', l: '残り秒数（0＝使わない）', t: 'n', min: 0, max: 180, v: c.t },
     { k: 'hfi', l: '引き分け判定のイニング（0＝なし。このイニングまでに、だれも持ち点の50％に届かなければ引き分け）', t: 'n', min: 0, max: 999, v: c.hfi | 0 }, { k: 'lastc', l: 'ラストイニングの音声（制限の1つ前と最後）', t: 's', o: yn, v: c.lastc === 0 ? 0 : 1 }, { k: 'to', l: 'タイムアウトの回数（0＝なし）', t: 'n', min: 0, max: 9, v: c.to }, { k: 'pm', l: '練習時間（分）', t: 'n', min: 1, max: 60, v: c.pm },
     { k: 'easy', l: 'イージーモード（点数・イニング・名前・ハイランだけ表示）', t: 's', o: yn, v: c.easy ? 1 : 0 }, { k: 'voice', l: '音声コール（点数を読み上げ）', t: 's', o: yn, v: c.voice === 0 ? 0 : 1 }, { k: 'vdev', l: '音声コールを出す場所', t: 's', o: [['both', 'モニターとタブレット'], ['pc', 'モニターだけ'], ['tab', 'タブレットだけ']], v: c.vdev || 'both' }, { k: 'ten', l: '残り10秒の音声（読み上げ）', t: 's', o: yn, v: c.ten === 0 ? 0 : 1 }, { k: 'clang', l: '読み上げの言葉', t: 's', o: [['en', '英語'], ['ja', '日本語'], ['es', 'スペイン語'], ['fr', 'フランス語'], ['it', 'イタリア語'], ['ko', '韓国語']], v: c.clang || 'en' }, { k: 'cvo', l: '声', t: 's', o: [['f', '女性'], ['m', '男性']], v: c.cvo === 'm' ? 'm' : 'f' }, { k: 'eq', l: '裏撞き（全員が撞いてから終了）', t: 's', o: yn, v: c.eq }, { k: 'snd', l: '合図音（残り10秒・時間切れなど）', t: 's', o: yn, v: c.snd },
     { k: 'fanfare', l: 'ファンファーレ（連続得点）', t: 's', o: yn, v: fanSetting(c) }]; }
+  function finishSettings(previousSeconds) {
+    if (S.cfg.t !== previousSeconds) { pzClock = 0; tStop(); }
+    render();
+  }
   function cfApply(v) {
+    var previousSeconds = S.cfg.t;
     var oldTo = S.cfg.to;
     S.cfg.fanfare = fanSetting(S.cfg);
     cfSchema().forEach(function (f) { if (!(f.k in v)) return; var x = v[f.k];
@@ -658,7 +664,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
       else if (f.t === 'x') { S.cfg[f.k] = String(x).slice(0, 60); } });
     if (S.cfg.to !== oldTo) S.to = S.to.map(function (z) { return Math.max(0, z + S.cfg.to - oldTo); });
     if (typeof cfAfter === 'function') cfAfter();
-    prefSave(); tStop(); render();
+    prefSave(); finishSettings(previousSeconds);
   }
   /* ===== player entry by numeric keypad ===== */
   var PK = 'vibes-players-v3', PK0 = 'vibes-count-3c-players-v2', players = [], plK = '';
