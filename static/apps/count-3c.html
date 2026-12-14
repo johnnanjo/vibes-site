@@ -341,7 +341,8 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
       <div class="f"><label for="ften">残り10秒の音声（読み上げ）</label><select id="ften"><option value="1">あり</option><option value="0">なし</option></select></div>
       <div class="f"><label for="fcl">読み上げの言葉</label><select id="fcl"><option value="en">英語</option><option value="ja">日本語</option><option value="es">スペイン語</option><option value="fr">フランス語</option><option value="it">イタリア語</option><option value="ko">韓国語</option></select></div>
       <div class="f"><label for="fcv">声</label><select id="fcv"><option value="f">女性</option><option value="m">男性</option></select></div>
-      <div class="f"><label for="fs">音（残り10秒・時間切れ・連続得点のファンファーレ）</label><select id="fs"><option value="1">あり</option><option value="0">なし</option></select></div>
+      <div class="f"><label for="fs">合図音（残り10秒・時間切れなど）</label><select id="fs"><option value="1">あり</option><option value="0">なし</option></select></div>
+      <div class="f"><label for="ffan">ファンファーレ（連続得点）</label><select id="ffan"><option value="1">あり</option><option value="0">なし</option></select></div>
     </div>
     <datalist id="roster"></datalist>
     <p style="margin-top:1.6vh">名前と持ち点は、このパソコンに保存されます。次からは名前を選ぶと、持ち点が自動で入ります。</p>
@@ -442,7 +443,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
   /* 2026-12-13 運営者「連続得点が5の倍数に達したら、ファンファーレを流して。5.10.15.20.25.30。全て曲を変えて。フリー素材。可能なら、みんなが知っている曲で」
      ＝著作権の切れた有名な曲の出だしを、ページの中で音を合成して鳴らす（音のファイル・だれかの演奏の録音は使っていない）。
      5＝ウィリアム・テル序曲（ロッシーニ）／10＝天国と地獄（オッフェンバック）／15＝アイネ・クライネ・ナハトムジーク（モーツァルト）／20＝聖者の行進（アメリカの古い曲）／25＝見よ、勇者は帰る（ヘンデル。表彰式の曲）／30＝歓喜の歌（ベートーヴェン）。
-     「音」の設定がなしのときは鳴らさない。その回でその点に初めて届いたときだけ鳴る（−で戻して＋し直しても、もう一度は鳴らない）。 */
+     「ファンファーレ」の設定がなしのときは鳴らさない。その回でその点に初めて届いたときだけ鳴る（−で戻して＋し直しても、もう一度は鳴らない）。 */
   function MIR_NOFAN() { try { return typeof MIR !== 'undefined' && !!MIR; } catch (e) { return false; } }
   var FAN = {
     5: [228, 'G4 .25 G4 .25 G4 .5 G4 .25 G4 .25 G4 .5 G4 .25 G4 .25 C5 .5 D5 .5 E5 .5 C5 .5 E5 .5 G5 1 F5 .5 E5 .5 D5 .5 C5 .5 E5 .5 C5 1.5'],
@@ -453,8 +454,10 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
     30: [176, 'E5 1 E5 1 F5 1 G5 1 G5 1 F5 1 E5 1 D5 1 C5 1 C5 1 D5 1 E5 1 E5 1.5 D5 .5 D5 2.5']
   }, fanG = null;
   function fanHz(n) { var m = /^([A-G])(#?)(\d)$/.exec(n); if (!m) return 0; var k = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0) + (+m[3] + 1) * 12; return 440 * Math.pow(2, (k - 69) / 12); }
+  // Older saves used the same switch for cues and scoring music.
+  function fanSetting(c) { return typeof c.fanfare === 'number' ? c.fanfare : c.snd; }
   function fanfare(run) {
-    var F = FAN[run]; if (!F || !S.cfg.snd) return;
+    var F = FAN[run]; if (!F || !fanSetting(S.cfg)) return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
       var now = actx.currentTime + .05, beat = 60 / F[0], t = now, tk = F[1].split(' ');
@@ -621,7 +624,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
   function openSet() {
     for (var q = 0; q < 4; q++) { $('fn' + q).value = S.cfg.n[q] || 'PLAYER ' + (q + 1); $('fg' + q).value = S.cfg.g[q] || S.cfg.g[0]; }
     $('fnp').value = NP(); $('fnp').disabled = !fresh(); $('fto').value = S.cfg.to; setRows();
-    $('fp').value = S.cfg.pm; $('fl').value = S.cfg.lim; $('fhf').value = S.cfg.hfi | 0; $('flc').value = S.cfg.lastc === 0 ? 0 : 1; $('ft').value = S.cfg.t; $('fe').value = S.cfg.eq; $('fs').value = S.cfg.snd; $('fz').value = S.cfg.easy ? 1 : 0; $('fv').value = S.cfg.voice === 0 ? 0 : 1; $('fvd').value = S.cfg.vdev || 'both'; $('ften').value = S.cfg.ten === 0 ? 0 : 1; $('fcl').value = S.cfg.clang || 'en'; $('fcv').value = S.cfg.cvo === 'm' ? 'm' : 'f';
+    $('fp').value = S.cfg.pm; $('fl').value = S.cfg.lim; $('fhf').value = S.cfg.hfi | 0; $('flc').value = S.cfg.lastc === 0 ? 0 : 1; $('ft').value = S.cfg.t; $('fe').value = S.cfg.eq; $('fs').value = S.cfg.snd; $('ffan').value = fanSetting(S.cfg); $('fz').value = S.cfg.easy ? 1 : 0; $('fv').value = S.cfg.voice === 0 ? 0 : 1; $('fvd').value = S.cfg.vdev || 'both'; $('ften').value = S.cfg.ten === 0 ? 0 : 1; $('fcl').value = S.cfg.clang || 'en'; $('fcv').value = S.cfg.cvo === 'm' ? 'm' : 'f';
     $('fcam').value = camPref();
     $('setL').hidden = false; $('fn0').focus(); $('fn0').select();
   }
@@ -632,7 +635,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
       var nn = fresh() ? +$('fnp').value : NP(), oldTo = S.cfg.to; if (nn !== NP()) setN(nn);
       for (var q = 0; q < nn; q++) { S.cfg.n[q] = $('fn' + q).value.trim() || 'PLAYER ' + (q + 1); S.cfg.g[q] = num('fg' + q, 1, 999, 25); }
       S.cfg.to = num('fto', 0, 9, 3); if (S.cfg.to !== oldTo) S.to = S.to.map(function (v) { return Math.max(0, v + S.cfg.to - oldTo); }); S.cfg.lim = num('fl', 0, 999, 0); S.cfg.hfi = num('fhf', 0, 999, 0); S.cfg.lastc = +$('flc').value; S.cfg.t = num('ft', 0, 180, 40); S.cfg.pm = num('fp', 1, 60, 5);
-      S.cfg.eq = +$('fe').value; S.cfg.snd = +$('fs').value; S.cfg.easy = +$('fz').value; S.cfg.voice = +$('fv').value; S.cfg.vdev = $('fvd').value; S.cfg.ten = +$('ften').value; S.cfg.clang = $('fcl').value; S.cfg.cvo = $('fcv').value; prefSave(); camPref(+$('fcam').value);
+      S.cfg.eq = +$('fe').value; S.cfg.snd = +$('fs').value; S.cfg.fanfare = +$('ffan').value; S.cfg.easy = +$('fz').value; S.cfg.voice = +$('fv').value; S.cfg.vdev = $('fvd').value; S.cfg.ten = +$('ften').value; S.cfg.clang = $('fcl').value; S.cfg.cvo = $('fcv').value; prefSave(); camPref(+$('fcam').value);
       remember();
       for (var p = 0; p < NP(); p++) if (S.sc[p] > S.cfg.g[p]) S.cfg.g[p] = S.sc[p];
       if (S.run > room()) S.run = Math.max(0, room());
@@ -642,9 +645,11 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
   function cfSchema() { var c = S.cfg, yn = [[1, 'あり'], [0, 'なし']]; return [
     { k: 'lim', l: 'イニング制限（0＝なし）', t: 'n', min: 0, max: 999, v: c.lim }, { k: 't', l: '残り秒数（0＝使わない）', t: 'n', min: 0, max: 180, v: c.t },
     { k: 'hfi', l: '引き分け判定のイニング（0＝なし。このイニングまでに、だれも持ち点の50％に届かなければ引き分け）', t: 'n', min: 0, max: 999, v: c.hfi | 0 }, { k: 'lastc', l: 'ラストイニングの音声（制限の1つ前と最後）', t: 's', o: yn, v: c.lastc === 0 ? 0 : 1 }, { k: 'to', l: 'タイムアウトの回数（0＝なし）', t: 'n', min: 0, max: 9, v: c.to }, { k: 'pm', l: '練習時間（分）', t: 'n', min: 1, max: 60, v: c.pm },
-    { k: 'easy', l: 'イージーモード（点数・イニング・名前・ハイランだけ表示）', t: 's', o: yn, v: c.easy ? 1 : 0 }, { k: 'voice', l: '音声コール（点数を読み上げ）', t: 's', o: yn, v: c.voice === 0 ? 0 : 1 }, { k: 'vdev', l: '音声コールを出す場所', t: 's', o: [['both', 'モニターとタブレット'], ['pc', 'モニターだけ'], ['tab', 'タブレットだけ']], v: c.vdev || 'both' }, { k: 'ten', l: '残り10秒の音声（読み上げ）', t: 's', o: yn, v: c.ten === 0 ? 0 : 1 }, { k: 'clang', l: '読み上げの言葉', t: 's', o: [['en', '英語'], ['ja', '日本語'], ['es', 'スペイン語'], ['fr', 'フランス語'], ['it', 'イタリア語'], ['ko', '韓国語']], v: c.clang || 'en' }, { k: 'cvo', l: '声', t: 's', o: [['f', '女性'], ['m', '男性']], v: c.cvo === 'm' ? 'm' : 'f' }, { k: 'eq', l: '裏撞き（全員が撞いてから終了）', t: 's', o: yn, v: c.eq }, { k: 'snd', l: '音（残り10秒・時間切れ・連続得点のファンファーレ）', t: 's', o: yn, v: c.snd }]; }
+    { k: 'easy', l: 'イージーモード（点数・イニング・名前・ハイランだけ表示）', t: 's', o: yn, v: c.easy ? 1 : 0 }, { k: 'voice', l: '音声コール（点数を読み上げ）', t: 's', o: yn, v: c.voice === 0 ? 0 : 1 }, { k: 'vdev', l: '音声コールを出す場所', t: 's', o: [['both', 'モニターとタブレット'], ['pc', 'モニターだけ'], ['tab', 'タブレットだけ']], v: c.vdev || 'both' }, { k: 'ten', l: '残り10秒の音声（読み上げ）', t: 's', o: yn, v: c.ten === 0 ? 0 : 1 }, { k: 'clang', l: '読み上げの言葉', t: 's', o: [['en', '英語'], ['ja', '日本語'], ['es', 'スペイン語'], ['fr', 'フランス語'], ['it', 'イタリア語'], ['ko', '韓国語']], v: c.clang || 'en' }, { k: 'cvo', l: '声', t: 's', o: [['f', '女性'], ['m', '男性']], v: c.cvo === 'm' ? 'm' : 'f' }, { k: 'eq', l: '裏撞き（全員が撞いてから終了）', t: 's', o: yn, v: c.eq }, { k: 'snd', l: '合図音（残り10秒・時間切れなど）', t: 's', o: yn, v: c.snd },
+    { k: 'fanfare', l: 'ファンファーレ（連続得点）', t: 's', o: yn, v: fanSetting(c) }]; }
   function cfApply(v) {
     var oldTo = S.cfg.to;
+    S.cfg.fanfare = fanSetting(S.cfg);
     cfSchema().forEach(function (f) { if (!(f.k in v)) return; var x = v[f.k];
       if (f.t === 'n') { x = parseInt(x, 10); if (isNaN(x)) return; S.cfg[f.k] = Math.max(f.min, Math.min(f.max, x)); }
       else if (f.t === 's') { f.o.forEach(function (o) { if (String(o[0]) === String(x)) S.cfg[f.k] = o[0]; }); }
@@ -912,8 +917,8 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
     rws.onerror = function () { try { rws.close(); } catch (e) {} };
     rmStatus();
   }
-  var PFK = 'vibes-count-prefs', PFL = ['lim', 't', 'to', 'pm', 'eq', 'snd', 'easy', 'voice', 'ten', 'hfi', 'lastc'];
-  function prefSave() { if (S.cfg.mode) return; var o = {}; try { o = JSON.parse(localStorage.getItem(PFK) || '{}') || {}; } catch (e) { o = {}; } PFL.forEach(function (k) { o[k] = k === 'voice' || k === 'ten' || k === 'lastc' ? (S.cfg[k] === 0 ? 0 : 1) : +S.cfg[k] || 0; }); o.vdev = S.cfg.vdev || 'both'; o.clang = S.cfg.clang || 'en'; o.cvo = S.cfg.cvo === 'm' ? 'm' : 'f'; try { localStorage.setItem(PFK, JSON.stringify(o)); } catch (e) {} }
+  var PFK = 'vibes-count-prefs', PFL = ['lim', 't', 'to', 'pm', 'eq', 'snd', 'fanfare', 'easy', 'voice', 'ten', 'hfi', 'lastc'];
+  function prefSave() { if (S.cfg.mode) return; var o = {}; try { o = JSON.parse(localStorage.getItem(PFK) || '{}') || {}; } catch (e) { o = {}; } PFL.forEach(function (k) { o[k] = k === 'fanfare' ? fanSetting(S.cfg) : k === 'voice' || k === 'ten' || k === 'lastc' ? (S.cfg[k] === 0 ? 0 : 1) : +S.cfg[k] || 0; }); o.vdev = S.cfg.vdev || 'both'; o.clang = S.cfg.clang || 'en'; o.cvo = S.cfg.cvo === 'm' ? 'm' : 'f'; try { localStorage.setItem(PFK, JSON.stringify(o)); } catch (e) {} }
   function menuInit() {
     var q = /[?&]n=(new|again)/.exec(location.search); if (!q) return;
     var ticket = /[?&]rpt=([^&]+)/.exec(location.search), replay = ticket && CM ? CM.consume('carom', ticket[1]) : null;
@@ -921,7 +926,7 @@ body.easy.cam .n2 .inn{grid-column:1/-1}
     var c = replay ? Object.assign(def().cfg, replay.cfg || {}) : S.cfg, pf = null;
     if (replay) { c.n = replay.players.slice(); c.g = c.n.map(function (n, i) { return c.g[i] == null ? c.g[0] : c.g[i]; }); }
     if (!replay) try { pf = JSON.parse(localStorage.getItem(PFK) || 'null'); } catch (e) {}
-    if (pf) (c.mode ? ['t', 'to', 'pm', 'snd'] : PFL).forEach(function (k) { if (typeof pf[k] === 'number') c[k] = pf[k]; }); if (pf && !c.mode && /^(both|pc|tab)$/.test(pf.vdev || '')) c.vdev = pf.vdev; if (pf && !c.mode && VL[pf.clang]) c.clang = pf.clang; if (pf && !c.mode && /^(f|m)$/.test(pf.cvo || '')) c.cvo = pf.cvo;
+    if (pf) (c.mode ? ['t', 'to', 'pm', 'snd', 'fanfare'] : PFL).forEach(function (k) { if (typeof pf[k] === 'number') c[k] = pf[k]; }); if (pf && !c.mode && /^(both|pc|tab)$/.test(pf.vdev || '')) c.vdev = pf.vdev; if (pf && !c.mode && VL[pf.clang]) c.clang = pf.clang; if (pf && !c.mode && /^(f|m)$/.test(pf.cvo || '')) c.cvo = pf.cvo;
     if (q[1] === 'new') c.n = c.n.map(function (x, i) { return 'PLAYER ' + (i + 1); });
     S = def(c); hist = []; S.ready = !c.n.every(isDefName);
     try { var u = new URL(location.href); u.searchParams.delete('n'); u.searchParams.delete('rpt'); history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
