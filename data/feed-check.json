@@ -167,12 +167,26 @@
   "note": "2026-12-07 照合：会場が登録済みの要項と違う。正しい大会は登録済み",
   "at": "2026-12-07T04:40:49.276Z"
  },
+ "445e191e8b91c12a": {
+  "v": "ng",
+  "title": "第37回 東日本福島選手権",
+  "day": "2026-12-13",
+  "note": "3位が違う。一覧＝醍醐雅人・松元勇気。実際＝優勝 林研字・準優勝 建川雄司・3位タイ 伊藤三郎・山岡透（On the hill! https://www.onthehill.jp/archives/110400 ）。会場「ビリヤード・クラウド」は確認できず。正しい結果は zz-pin-202612141028-feedfix で登録",
+  "at": "2026-12-14T01:29:04.036Z"
+ },
  "bddf5d0d27af9a9e": {
   "v": "ng",
   "title": "第37回 東日本福島選手権",
   "day": "2026-12-13",
   "note": "大会名・第37回・12/13開催は On the hill!（https://www.onthehill.jp/archives/110400 ・ /schedule）で確認。追記される会場「ビリヤード キューピット」は確認できず（JAPA公式 japa.ne.jp は読めず、On the hill! の本文に会場の記載なし）。会場を確かめられないため ng",
   "at": "2026-12-13T01:29:21.813Z"
+ },
+ "efda8f0379c2ac05": {
+  "v": "ok",
+  "title": "第10回 KANSAI 14-1",
+  "day": "2026-12-13",
+  "note": "12/13 マグスミノエ。優勝 佐藤禅・2位 小澤利幸・3位タイ 小原嘉丈／川野耕二 が一致（ビリヤードデイズ https://www.billiards-days.com/20261214-1/ 、On the hill! https://www.onthehill.jp/archives/110659 で優勝を確認）",
+  "at": "2026-12-14T01:29:03.876Z"
  },
  "931874281b2dd35b": {
   "v": "ng",
@@ -222,6 +236,13 @@
   "day": "2026-12-20",
   "note": "実在を確かめられず。On the hill! 年間スケジュール(https://www.onthehill.jp/schedule)と Web CUE'S(https://www.billiards-cues.jp/schedule/)に「東日本14-1選手権」は無い。12/20 は 9-Ball Classic・全日本プロ3C・関西府県対抗戦・東海オープン。2026/12/12 確認",
   "at": "2026-12-12T01:29:36.736Z"
+ },
+ "4c29296ea7879d04": {
+  "v": "ng",
+  "title": "ADAM CESPA CUP 2027",
+  "day": "2027-01-10",
+  "note": "大会の告知はある（On the hill! https://www.onthehill.jp/archives/112090 ）が、要項が画像で開催日・会場を本文で確かめられず、セスパの特設ページは読めなかった。JPBA公式の日程 https://jpba.ne.jp/wp/schedule2026/ に掲載なし＝主催 JPBA は確認できず",
+  "at": "2026-12-14T01:29:04.194Z"
  },
  "98fe3692d5c301ae": {
   "v": "ng",
