@@ -251,6 +251,10 @@ body.easy .runb b{font-size:9vh}body.easy .runb small{font-size:2.2vh}body.easy 
   .panel h2{font-size:5vw}.panel p,.f label{font-size:3.4vw}.f input,.f select,.btn{font-size:4vw}.grid2{grid-template-columns:1fr}
   .sheet .row span{min-width:7vw;font-size:4vw}.top button,.top #bHelp{font-size:3.2vw;padding:1.6vw 3vw}.top img{height:9vw}
 }
+.rm-pair{display:flex;justify-content:center;gap:clamp(18px,5vw,90px);text-align:center;font-size:clamp(15px,2.5vh,30px)}
+.rm-pair>div:last-child{color:var(--lime)}
+.rm-pair .qr{margin:1vh auto 0; width:min(26vh,34vw);height:min(26vh,34vw);padding:min(1.5vh,2vw)}
+#rmL .panel{max-height:94vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -325,10 +329,13 @@ body.easy .runb b{font-size:9vh}body.easy .runb small{font-size:2.2vh}body.easy 
 <div class="over-l" id="rmL" hidden>
   <div class="panel wz" role="dialog" aria-label="Remote control">
     <h2>リモコン <small id="rmS"></small></h2>
-    <p class="note" style="font-size:2.6vh;color:var(--chalk)">タブレットかスマホでこのページを開き、下の番号を入れてください。</p>
-    <div class="qrw"><div class="qr" id="rmQ"></div><p>スマホのカメラでQRコードを読むと、番号を入れずにつながります。</p></div>
+    <div class="rm-pair">
+      <div><b>リモコン操作</b><div class="qr" id="rmQ"></div></div>
+      <div><b>設定変更</b><div class="qr" id="rmSettingsQ"></div></div>
+    </div>
+    <p style="font-size:2.1vh;text-align:center;margin:1.4vh 0">スマホで「設定変更」を読み取り、変更後に「モニターに送る」を押してください。<br>読み取れない場合は下のページで番号を入力してください。</p>
     <div class="inp" style="justify-content:center"><span id="rmU" style="font-size:4.4vh"></span></div>
-    <div class="inp" style="justify-content:center"><span class="num" id="rmC" style="font-size:16vh;letter-spacing:.08em"></span></div>
+    <div class="inp" style="justify-content:center"><span class="num" id="rmC" style="font-size:9vh;letter-spacing:.08em"></span></div>
     <div class="acts"><button type="button" class="btn" id="rmOff">リモコンを切る</button><button type="button" class="btn go" id="rmOk">閉じる (Enter)</button></div>
   </div>
 </div>
@@ -981,7 +988,7 @@ body.easy .runb b{font-size:9vh}body.easy .runb small{font-size:2.2vh}body.easy 
       if (fresh()) S.ready = true;
       return render();
     }
-    if (m.type === 'config' && m.v && typeof m.v === 'object') { if (KM) return; if (!$('setL').hidden) closeSet(false); cfApply(m.v); return; }
+    if (m.type === 'config' && m.v && typeof m.v === 'object') { if (KM) return; if (!$('setL').hidden) closeSet(false); cfApply(m.v); $('rmL').hidden = true; return; }
     if (m.type === 'key' && typeof m.k === 'string' && /^([0-9+\-*]|Enter|Backspace)$/.test(m.k)) { if (KM) return; if (!$('setL').hidden) closeSet(false); if (W) { W = null; $('wzL').hidden = true; } if (!$('prL').hidden) prClose(); if (S.ready && !S.over) return; onKey(m.k, noop); return; }
     if (KM) return;
     if (!$('setL').hidden) closeSet(false);
@@ -1010,11 +1017,11 @@ body.easy .runb b{font-size:9vh}body.easy .runb small{font-size:2.2vh}body.easy 
     else if (c === 'clock') { if (tOn) tStop(); else tStart(); rmPush(); }
     else if (c === 'set' && typeof m.v === 'number') { S.run = Math.max(0, Math.min(room(), m.v | 0)); S.typed = false; render(); }
   }
-  function qrSvg(code) { try { var q = qrcode(0, 'M'); q.addData('https://vibesbilliards.com/pages/count-remote/?r=' + code); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ''; } }
+  function qrSvg(code, settings) { try { var q = qrcode(0, 'M'); q.addData('https://vibesbilliards.com/pages/count-remote/?r=' + code + (settings ? '&settings=1' : '')); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ''; } }
   function rmOpen() {
     if (!rm || !rm.code) { var c = ''; for (var i = 0; i < 6; i++) c += Math.floor(Math.random() * 10); rm = { code: c, on: true }; }
     rm.on = true; try { localStorage.setItem(RMK, JSON.stringify(rm)); } catch (e) {}
-    $('rmU').textContent = 'vibesbilliards.com/pages/count-remote'; $('rmC').textContent = rm.code.slice(0, 3) + ' ' + rm.code.slice(3); $('rmQ').innerHTML = qrSvg(rm.code);
+    $('rmU').textContent = 'vibesbilliards.com/pages/count-remote'; $('rmC').textContent = rm.code.slice(0, 3) + ' ' + rm.code.slice(3); $('rmQ').innerHTML = qrSvg(rm.code); $('rmSettingsQ').innerHTML = qrSvg(rm.code, true);
     $('rmL').hidden = false; rmConnect(); rmStatus();
   }
   $('bHome').onclick = goHome; $('aHome').onclick = function (e) { e.preventDefault(); goHome(); };

@@ -361,6 +361,7 @@ textarea{width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--chal
   var CK = 'vibes-count-remote-code', PK = 'vibes-count-remote-players';
   var code = '', ws = null, tries = 0, ping = null, last = null, newAt = 0, gotState = false, joinT = null;
   var players = []; try { players = JSON.parse(localStorage.getItem(PK) || '[]') || []; } catch (e) {}
+  var settingsPending = /[?&]settings=1(?:&|$)/.test(location.search) && /[?&]r=\d{6}(?:&|$)/.test(location.search);
   var SELF = /[?&]j=1/.test(location.search), sfWait = '', sfT = null;
   var OV = { vPl: 1, vCf: 1, vRo: 1, vEd: 1, vPick: 1, vQr: 1, vSelf: 1, vShop: 1, vBulk: 1, vCamQ: 1, vYt: 1 }, ro = { gk: '', t: '', d: 0, list: [] }, roTmp = [], roFrom = 'vMenu', edI = '', edFrom = 'vRo', piP = 0, delAt = 0;
   var cur = 'vJoin', show = function (v) { cur = v; ['vJoin', 'vMain', 'vPl', 'vMenu', 'vPk', 'vCf', 'vRo', 'vEd', 'vPick', 'vRes', 'vSelf', 'vQr', 'vShop', 'vBulk', 'vCamQ', 'vYt'].forEach(function (x) { $(x).hidden = x !== v; }); $('vMain').style.display = v === 'vMain' ? 'flex' : 'none'; $('vPk').style.display = v === 'vPk' ? 'flex' : 'none'; $('bCode').hidden = v === 'vJoin' || SELF; if (typeof mirSync === 'function') mirSync(); };
@@ -437,7 +438,12 @@ textarea{width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--chal
       if (m.type === 'full') { mirFull = m; mirPost(m); return; }
       if (m.type === 't') { mirPost(m); if (typeof m.l === 'number' && m.l >= 0) { tmL = m.l; tmAt = Date.now(); } else { tmL = -1; } tmTick(); return; }
       if (m.type === 'state' && SELF) { last = m; gotState = true; clearTimeout(joinT); sfDraw(); return; }
-      if (m.type === 'state') { gotState = true; clearTimeout(joinT); last = m; var tv = tvOf(m); if (!OV[cur] && cur !== tv) show(tv); mirSync(); if ((cur === 'vPl' || cur === 'vCf' || cur === 'vPick') && tv === 'vMenu') show(tv); draw(); if (!m.wz) wzShown = false; if (m.wz && !wzShown && !OV[cur] && tv !== 'vMenu') { wzShown = true; plOpen(true); } } };
+      if (m.type === 'state') { gotState = true; clearTimeout(joinT); last = m; var tv = tvOf(m);
+        if (settingsPending && m.cf && m.cf.length && !m.over) {
+          settingsPending = false; wzShown = !!m.wz; cfOpen(); return;
+        }
+        if (cur === 'vCf' && cfKind !== m.kind) show(tv);
+        if (!OV[cur] && cur !== tv) show(tv); mirSync(); if ((cur === 'vPl' || cur === 'vPick') && tv === 'vMenu') show(tv); draw(); if (!m.wz) wzShown = false; if (m.wz && !wzShown && !OV[cur] && tv !== 'vMenu') { wzShown = true; plOpen(true); } } };
     ws.onclose = function () { clearInterval(ping); status(false, 'つなぎ直しています…'); if (code) setTimeout(connect, Math.min(10000, 800 * Math.pow(2, tries++))); };
     ws.onerror = function () { try { ws.close(); } catch (e) {} };
   }
@@ -490,7 +496,7 @@ textarea{width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--chal
     joinT = setTimeout(function () { if (!gotState) $('eJoin').textContent = 'この番号のモニターが見つかりません。番号と、モニター側で「リモコン」が入っているかを確かめてください。'; }, 5000);
   });
   $('iCode').addEventListener('input', function () { var v = this.value.replace(/\D/g, '').slice(0, 6); this.value = v.length > 3 ? v.slice(0, 3) + ' ' + v.slice(3) : v; });
-  $('bCode').onclick = function () { code = ''; try { localStorage.removeItem(CK); } catch (x) {} if (ws) { try { ws.onclose = null; ws.close(); } catch (x) {} ws = null; } last = null; status(false, 'つながっていません'); show('vJoin'); };
+  $('bCode').onclick = function () { settingsPending = false; code = ''; try { localStorage.removeItem(CK); } catch (x) {} if (ws) { try { ws.onclose = null; ws.close(); } catch (x) {} ws = null; } last = null; status(false, 'つながっていません'); show('vJoin'); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (b) { b.addEventListener('click', function () { if (b.getAttribute('data-c') === 'add') phoneSay(); send({ type: 'cmd', c: b.getAttribute('data-c') }); if (navigator.vibrate) navigator.vibrate(15); }); });
   $('mBack').onclick = function () { send({ type: 'cmd', c: 'open', v: 'back' }); };
   var PCOL = ['#FFFFFF', '#F2C200', '#E5484D', '#35C486'], PCN = ['白', '黄', '赤', '緑'], plN = 2, plBackTo = 'vMain', wzShown = false;
@@ -563,8 +569,9 @@ textarea{width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--chal
   $('mCam').onclick = function () { var B = $('cqB'); B.textContent = ''; try { var q = qrcode(0, 'M'); q.addData('https://vibesbilliards.com/pages/count-cam/?r=' + code); q.make(); B.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {} $('cqC').textContent = code.slice(0, 3) + ' ' + code.slice(3); show('vCamQ'); };
   $('cqBack').onclick = function () { show(tvOf(last)); };
   $('qrBack').onclick = function () { show('vRo'); roDraw(); };
-  var cfMatch = false;
+  var cfMatch = false, cfKind = '';
   function cfOpen() {
+    cfKind = last && last.kind;
     cfMatch = !!last && last.kind !== 'menu' && !last.rd && !last.over;
     $('cfHint').textContent = cfMatch ? '得点とイニングを保ったまま変更できます。時計を止めたい場合は先に一時停止してください。' : '変えたい所を直して「モニターに送る」を押してください。';
     var R = $('cfRows'), cf = (last && last.cf) || []; R.textContent = '';
@@ -575,8 +582,8 @@ textarea{width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--chal
     show('vCf'); window.scrollTo(0, 0);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.cfb'), function (b) { b.onclick = cfOpen; });
-  $('bCfBack').onclick = function () { show(tvOf(last)); };
-  $('fCf').addEventListener('submit', function (e) { e.preventDefault(); var v = {}; Array.prototype.forEach.call(document.querySelectorAll('#cfRows [data-k]'), function (i) { if (cfMatch && i.value === i.dataset.initial) return; v[i.getAttribute('data-k')] = i.value; }); if (!Object.keys(v).length || send({ type: 'config', v: v })) show(tvOf(last)); });
+  $('bCfBack').onclick = function () { show(tvOf(last)); draw(); };
+  $('fCf').addEventListener('submit', function (e) { e.preventDefault(); var v = {}; Array.prototype.forEach.call(document.querySelectorAll('#cfRows [data-k]'), function (i) { if (cfMatch && i.value === i.dataset.initial) return; v[i.getAttribute('data-k')] = i.value; }); if (!Object.keys(v).length || send({ type: 'config', v: v })) { show(tvOf(last)); draw(); } });
   Array.prototype.forEach.call(document.querySelectorAll('.prePl'), function (b) { b.onclick = function () { plOpen(false); }; });
   Array.prototype.forEach.call(document.querySelectorAll('.endb'), function (b) { b.onclick = function () { var n = Date.now(), sm = b.querySelector('small'); if (n - newAt < 2500) { newAt = 0; sm.textContent = '2回押す'; send({ type: 'cmd', c: 'end' }); } else { newAt = n; sm.textContent = 'もう一度押すと終了'; setTimeout(function () { sm.textContent = '2回押す'; }, 2500); } }; });
   $('bPlBack').onclick = function () { show(tvOf(last)); };
