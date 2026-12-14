@@ -25,10 +25,20 @@ const put = (url, html) => out.set(url, typeof html === 'string' ? { html } : ht
 
 const upcoming = tours.filter((t) => t.upcoming);
 const official = upcoming.filter((t) => t.cat === 'official' && !t.dead && t.d >= today);
-const withResults = tours.filter((t) => (t.winner || t.results) && t.d <= today).sort((a, b) => (a.d < b.d ? 1 : -1));
+// 開催日は変えず、結果の並びと表示には結果日（未指定なら最終日）を使う。
+const hasImgs = t => Array.isArray(t.result_images) && t.result_images.length > 0;
+const hasResult = t => t.winner || t.results || hasImgs(t);
+const resultDay = t => t.resultDate || (t.end && t.end <= today ? t.end : t.d);
+const byResult = (a,b) => resultDay(b).localeCompare(resultDay(a)) ||
+  (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0) || a.url.localeCompare(b.url);
+const completed = tours.filter(t => !t.dead && t.d <= today && resultDay(t) <= today && hasResult(t)).sort(byResult);
+const currentArticles = articles.filter(a => a.date && a.date <= today && Date.parse(a.publishedAt) <= Date.now());
+const reports = currentArticles.filter(a => a.resultCard && a.resultDate && a.resultDate <= today)
+  .map(a => ({ ...a.resultCard, d:a.resultDate, updatedAt:a.publishedAt, url:a.url, cat:'official', badge:'海外' }));
+const withResults = [...completed, ...reports].sort(byResult).map(t => ({ ...t, resultDate:resultDay(t) }));
 const byDay = (list) => { const m = new Map(); for (const t of list) { if (!m.has(t.d)) m.set(t.d, []); m.get(t.d).push(t); } return m; };
 const blogs = { news: 'NEWS / 大会情報', results: '試合結果', 'house-tournament': 'ハウストーナメント', live: '試合速報' };
-const artsOf = (b) => articles.filter((a) => a.blog === b);
+const artsOf = (b) => currentArticles.filter((a) => a.blog === b);
 const cur = { news: 'n', results: 'r', 'house-tournament': 't', live: 'l' };
 
 const tv = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tv.json'), 'utf8'));
@@ -40,6 +50,26 @@ function watchBroadcast() {
 }
 
 /* ================= HOME ================= */
+function latestUpdates() {
+  const rows = [];
+  const linked = new Map(completed.filter(t => t.resultArticle).map(t => [t.resultArticle,t]));
+  const active = new Set(currentArticles.map(a => a.handle));
+  const used = new Set();
+  for (const a of currentArticles) {
+    if (!['live','news'].includes(a.blog) || /^【更新情報】/.test(a.title) || active.has(a.supersededBy)) continue;
+    const t = linked.get(a.handle);
+    const d = t ? resultDay(t) : a.resultDate || a.date;
+    if (d > today || d < addDays(today, t || a.resultDate ? -7 : -2)) continue;
+    if (t) used.add(t.url);
+    rows.push({ d, url:a.url, title:a.title, updatedAt:a.publishedAt });
+  }
+  for (const t of completed) {
+    if (resultDay(t) < addDays(today, -7) || used.has(t.url)) continue;
+    rows.push({ d:resultDay(t), url:t.url, title:t.title + (t.winner ? '｜優勝 ' + t.winner : '｜試合結果を掲載'), updatedAt:t.updatedAt });
+  }
+  return rows.sort(byResult);
+}
+const updates = latestUpdates();
 function homeTicker(homeNew) {
   const items = [], seen = new Set();
   function add(href, label) {
@@ -47,20 +77,8 @@ function homeTicker(homeNew) {
     seen.add(href);
     items.push(`<a href="${esc(href)}">${esc(label)}</a>`);
   }
-  for (const a of artsOf('live')) {
-    if (a.date >= addDays(today, -2) && a.date <= today) add(a.url, a.title);
-  }
-  /* 2026-12-13 operator: 「今後、試合結果は速報に全て流すようにして。オートマチックにスクロールするようにして」
-     ＝この3日の NEWS（海外の結果など）と、この7日に結果が入った大会（公式戦・イベント・ハウスすべて）を、新しい順に全部流す。そのあとに NEW の項目。 */
-  for (const a of artsOf('news')) {
-    if (a.date >= addDays(today, -2) && a.date <= today && !/^【更新情報】/.test(a.title)) add(a.url, a.title);
-  }
-  const resultDay = (t) => t.resultDate || t.d;
-  const hasR = (t) => t.winner || t.results || (Array.isArray(t.result_images) && t.result_images.length);
-  tours.filter((t) => !t.dead && resultDay(t) <= today && resultDay(t) >= addDays(today, -7) && hasR(t))
-    .sort((x, y) => (resultDay(y) > resultDay(x) ? 1 : resultDay(y) < resultDay(x) ? -1 : String(y.updatedAt || '') > String(x.updatedAt || '') ? 1 : -1))
-    .forEach((t) => add('/pages/tournament/' + t.handle, `${Number(resultDay(t).slice(5, 7))}/${Number(resultDay(t).slice(8, 10))} ${t.title}｜${t.winner ? '優勝 ' + String(t.winner).replace(/\s+/g, ' ').trim() : '試合結果を掲載'}`));
-  for (const n of homeNew) add(n.href, n.label + (n.note ? '｜' + n.note : ''));
+  for (const a of updates) add(a.url, Number(a.d.slice(5,7)) + '/' + Number(a.d.slice(8)) + ' ' + a.title);
+  for (const n of homeNew) if (!completed.some(t => t.url === n.href)) add(n.href, n.label + (n.note ? '｜' + n.note : ''));
   if (!items.length) return '';
   return `<div class="vb-ticker" role="region" aria-label="最新の試合速報と大会情報">
     <a class="vb-ticker-label" href="/blogs/live">速報</a>
@@ -76,15 +94,12 @@ function home() {
     || (highlight === n1 ? first : highlight);
   const days = [...byDay(upcoming.filter((t) => t.d >= today && t.d <= addDays(today, 13))).entries()].slice(0, 7);
   const firstWeekend = days.find(([d]) => [0, 6].includes(wdOf(d)))?.[0] || days[0]?.[0];
-  const recentOff = withResults.filter((t) => t.cat === 'official').slice(0, 6);
-  const lastDay = recentOff[0]?.d;
-  const housePending = tours.filter((t) => t.cat === 'house' && !t.results && !t.winner && t.d < today && t.d >= addDays(today, -7) && !t.dead).length;
+  const recentOff = withResults.filter(t => t.cat !== 'house').slice(0, 8);
+  const lastDay = recentOff[0]?.resultDate;
+  const housePending = tours.filter((t) => t.cat === 'house' && !hasResult(t) && t.end < today && t.end >= addDays(today, -7) && !t.dead).length;
   /* 2026-12-06 operator: 「トップの NEW に最新の結果をアップするようにして」. The newest official results (or a result sheet posted for a tournament still in play) from the last 10 days go to the top of NEW, two at most; the hand-kept list in config.homeNew follows. */
-  const hasImgs = (t) => Array.isArray(t.result_images) && t.result_images.length > 0;
-  const completed = tours.filter((t) => t.cat !== 'house' && !t.dead && t.d <= today && (t.winner || t.results || hasImgs(t)));
-  const recentResults = completed.filter((t) => t.d >= addDays(today, -10))
-    .sort((x, y) => (String(y.updatedAt || y.d) > String(x.updatedAt || x.d) ? 1 : -1))
-    .map((t) => ({ label: String(t.title).replace(/^【[^】]*】\s*/, ''), note: t.winner ? `試合結果｜優勝 ${String(t.winner).split(/[／・]/)[0].trim()}` : (hasImgs(t) && t.result_images[0].label ? `試合結果｜${String(t.result_images[0].label).split('｜')[0]}` : '試合結果を掲載'), href: '/pages/tournament/' + t.handle }));
+  const recentResults = completed.filter(t => t.cat !== 'house' && resultDay(t) >= addDays(today, -10))
+    .map((t) => ({ label: String(t.title).replace(/^【[^】]*】\s*/, ''), date:resultDay(t), note: t.winner ? `${md(resultDay(t))} 試合結果｜優勝 ${String(t.winner).trim()}` : (hasImgs(t) && t.result_images[0].label ? `試合結果｜${String(t.result_images[0].label).split('｜')[0]}` : '試合結果を掲載'), href: '/pages/tournament/' + t.handle }));
   /* 2026-12-11 operator: 「NEWの一番上に出して」＝homeNew の項目に top:true を付けると、自動の試合結果より上に出る */
   // 組合せ案内と同じ大会の結果が入ったら、NEWには結果だけを出す。
   const newRes = recentResults.slice(0, 2);
@@ -96,7 +111,9 @@ function home() {
     if (result) return [{ ...result, top: n.top }];
     return completed.some((t) => '/pages/tournament/' + t.handle === n.href) ? [] : [n];
   });
-  const homeNew = [...hn.filter((n) => n.top), ...newRes, ...hn.filter((n) => !n.top)].slice(0, 4);
+  const resultLinks = [...hn.filter(n => n.date && n.top), ...newRes, ...hn.filter(n => n.date && !n.top)]
+    .sort((a,b) => b.date.localeCompare(a.date));
+  const homeNew = [...hn.filter(n => n.top && !n.date), ...resultLinks, ...hn.filter(n => !n.top && !n.date)].slice(0, 4);
   const month = today.slice(0, 7);
   const prevMonth = addDays(month + '-01', -1).slice(0, 7);
   const inMonth = (m) => [...players.values()].filter((p) => p.wins.length && p.wins[0].d.startsWith(m)).sort((a, b) => (a.wins[0].d < b.wins[0].d ? 1 : -1));
@@ -247,7 +264,7 @@ function tDetail(t) {
   add('ハンデ', esc(t.handicap));
   add('形式', esc(t.format));
   add('定員', esc(t.capacity));
-  add('申込', `${esc(t.apply_method || '')}${t.apply_url ? `<small><a href="${esc(t.apply_url)}" target="_blank" rel="noopener">申込ページを開く</a></small>` : ''}`);
+  if (t.upcoming && !t.dead) add('申込', `${esc(t.apply_method || '')}${t.apply_url ? `<small><a href="${esc(t.apply_url)}" target="_blank" rel="noopener">申込ページを開く</a></small>` : ''}`);
   if (t.entry_deadline) add('締切', esc(ymdJa(t.entry_deadline.slice(0, 10)) + (t.entry_deadline.slice(11, 16) !== '00:00' ? ' ' + t.entry_deadline.slice(11, 16) : '')));
   add('問い合わせ', esc(t.contact));
   add('備考', esc(t.notes));
@@ -258,7 +275,7 @@ function tDetail(t) {
   else if (t.source_name) add('出典', esc(t.source_name));
   const same = upcoming.filter((x) => x !== t && x.cat === t.cat && x.disc === t.disc && x.d >= today && !x.dead).slice(0, 5);
   const daysTo = daysBetween(today, t.d);
-  const st = ENTRY[t.entry_status];
+  const st = !t.dead && t.end < today ? '終了' : ENTRY[t.entry_status];
   /* スリークッション（キャロム）の結果は「入賞選手の表」で出す（2026-11-30 運営者の指定。見本＝NBA関東支部の結果表）。
      ①大会データに result_table があればそれを使う ②なければ 結果の1行目（🥇 …／🥈 …）から順位・氏名・所属を組み立てる。
      出場選手が分かっているときは entrants を表で出す。 */
@@ -272,7 +289,7 @@ function tDetail(t) {
       const m = seg.trim().match(/^(🥇|🥈|🥉|(\d{1,2})位|ベスト\s?\d{1,2})\s*(.+)$/);
       if (!m) return null;
       const rank = RANK[m[1]] || (m[2] ? '第' + (KAN[+m[2]] || m[2]) + '位' : m[1].replace(/\s/g, ''));
-      for (const one of m[3].split(/・(?![^（]*）)/)) {
+      for (const one of (/^[ァ-ヶー・\s]+$/.test(m[3]) ? [m[3]] : m[3].split(/・(?![^（]*）)/))) {
         const n = one.trim().match(/^([^（]+?)\s*(?:（([^）]*)）)?\s*$/);
         if (!n) return null;
         const shop = n[2] && !/[：:]|勝利|決定戦/.test(n[2]) ? n[2] : '';
@@ -296,7 +313,7 @@ function tDetail(t) {
   /* 試合の動画（大会データの videos:[{label,title,len,url}]。YouTube へのリンクだけ＝埋め込みはしない） */
   const vids = (Array.isArray(t.videos) ? t.videos : []).filter((v) => v && /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(v.url || ''));
   const vidHtml = vids.length ? `<section class="sec"><div class="sec-h"><h2>試合の動画</h2><a href="/pages/tv">VIBES BILLIARDS TV</a></div><div class="card">${vids.map((v) => `<a class="row" href="${esc(v.url)}" target="_blank" rel="noopener" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)"><span><b style="display:block;font-size:12px;color:var(--sub)">${esc(v.label || '')}${v.len ? `・${esc(v.len)}` : ''}</b><span style="display:block;font-weight:800;line-height:1.5">${esc(v.title || '')}</span></span><span class="btn btn-sm btn-dark">見る</span></a>`).join('')}</div>${/^https:\/\/(www\.)?youtube\.com\/playlist\?list=[\w-]+$/.test(t.videos_playlist || '') ? `<div class="btns" style="margin-top:12px"><a class="btn btn-dark" href="${esc(t.videos_playlist)}" target="_blank" rel="noopener">試合の順に続けて見る（再生リスト）</a></div>` : ''}<p class="muted" style="font-size:12px;margin-top:8px">YouTube（VIBES BILLIARDS TV）でひらきます。</p></section>` : '';
-  const res = (t.results || rt || (Array.isArray(t.result_images) && t.result_images.length)) ? `<section class="sec"><div class="sec-h"><h2>試合結果</h2></div>${rtHtml}${restTxt ? `<div class="card pad prose" style="white-space:pre-line">${esc(restTxt)}</div>` : ''}${(Array.isArray(t.result_images) ? t.result_images : []).filter((g) => g && /^\/img\//.test(g.src || '')).map((g) => `<figure style="margin:14px 0 0">${g.label ? `<figcaption style="font-size:13px;font-weight:900;margin-bottom:6px">${esc(g.label)}</figcaption>` : ''}<a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(g.label || t.title)}" loading="lazy" style="width:100%;height:auto;border-radius:10px;background:#fff"></a></figure>`).join('')}${t.results_url ? `<a href="${esc(t.results_url)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:900">結果の詳細</a>` : ''}</section>` : '';
+  const res = (t.winner || t.results || rt || (Array.isArray(t.result_images) && t.result_images.length)) ? `<section class="sec"><div class="sec-h"><h2>試合結果</h2><time datetime="${resultDay(t)}">${esc(ymdJa(resultDay(t)))}</time></div>${!rt && !restTxt && t.winner ? '<p>優勝　' + esc(t.winner) + '</p>' : ''}${rtHtml}${restTxt ? `<div class="card pad prose" style="white-space:pre-line">${esc(restTxt)}</div>` : ''}${(Array.isArray(t.result_images) ? t.result_images : []).filter((g) => g && /^\/img\//.test(g.src || '')).map((g) => `<figure style="margin:14px 0 0">${g.label ? `<figcaption style="font-size:13px;font-weight:900;margin-bottom:6px">${esc(g.label)}</figcaption>` : ''}<a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(g.label || t.title)}" loading="lazy" style="width:100%;height:auto;border-radius:10px;background:#fff"></a></figure>`).join('')}${t.results_url ? `<a href="${esc(t.results_url)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:900">結果の詳細</a>` : ''}</section>` : '';
   const station = t.shop?.station || '';
   const body = `
 <div class="band"><div class="wrap band-in">
@@ -312,7 +329,7 @@ ${broadcast?.href === t.url ? watchBroadcast() : ''}
 ${t.dead ? `<div class="msg ng">この大会は「${st}」となっています。最新情報は主催者にご確認ください。</div>` : ''}
 <dl class="card dl">${rows.join('')}</dl>
 ${flyer ? `<a href="${flyer}" target="_blank" rel="noopener" class="card" style="display:block;overflow:hidden"><img src="${flyer}" alt="${esc(t.title)}の大会要項" loading="lazy" style="display:block;width:100%"></a>` : ''}
-<div class="btns"><a class="btn btn-dark" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${t.starts_at.replace(/[-:]/g, '').slice(0, 15)}/${calendarEnd.replace(/[-:]/g, '').slice(0, 15)}&ctz=Asia/Tokyo&location=${encodeURIComponent(t.venue)}" target="_blank" rel="noopener">${svg('cal', 18)}予定に追加</a><a class="btn btn-line" href="https://line.me/R/share?text=${encodeURIComponent(t.title + ' ' + SITE + t.url)}" target="_blank" rel="noopener">LINEで送る</a></div>
+<div class="btns">${t.upcoming && !t.dead ? `<a class="btn btn-dark" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${t.starts_at.replace(/[-:]/g, '').slice(0, 15)}/${calendarEnd.replace(/[-:]/g, '').slice(0, 15)}&ctz=Asia/Tokyo&location=${encodeURIComponent(t.venue)}" target="_blank" rel="noopener">${svg('cal', 18)}予定に追加</a>` : ''}<a class="btn btn-line" href="https://line.me/R/share?text=${encodeURIComponent(t.title + ' ' + SITE + t.url)}" target="_blank" rel="noopener">LINEで送る</a></div>
 ${res}
 ${vidHtml}
 ${enHtml}
@@ -329,7 +346,7 @@ ${same.length ? `<div class="sec-h"><h2 style="font-size:16px">近い日程の${
 /* ================= SHOPS (venues) ================= */
 function venue(s) {
   const up = (s.tours || []).filter((t) => t.upcoming).slice(0, 10);
-  const past = (s.tours || []).filter((t) => !t.upcoming && (t.winner || t.results)).slice(-5).reverse();
+  const past = withResults.filter(t => t.shop === s).slice(0, 5);
   const rows = [];
   const add = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
   add('住所', esc(s.address || (s.prefecture || '') + (s.city || '')));
@@ -401,18 +418,19 @@ function near() {
 
 /* ================= BLOGS ================= */
 function blogIndex(b) {
-  const list = artsOf(b);
+  const list = artsOf(b).filter(a => b !== 'live' || !updates.some(x => x.url === a.url));
   const intro = { news: '公式戦のスケジュール・エントリー情報と、VIBESのお知らせ。', results: '公式戦とハウストーナメントの試合結果。', 'house-tournament': '各店のハウストーナメント情報。', live: '会場から届いた試合速報。' }[b];
   let extra = '';
   if (b === 'results') extra = `<section class="sec"><div class="sec-h"><h2>最新の結果</h2></div><div class="card dark list">${withResults.slice(0, 30).map(rRow).join('')}</div></section>`;
   if (b === 'house-tournament') extra = `<section class="sec"><div class="sec-h"><h2>これからのハウストーナメント</h2><a href="/pages/tournaments?k=house">すべて</a></div><div class="card list">${upcoming.filter((t) => t.cat === 'house' && t.d >= today).slice(0, 20).map((t) => tRow(t, { showDate: true })).join('')}</div></section>`;
+  const bulletin = b === 'live' && updates.length ? `<section class="sec"><div class="sec-h"><h2>最新の速報・試合結果</h2></div><div class="card list">${updates.map(a => nRow({ ...a, date:a.d })).join('')}</div></section>` : '';
   const liveTop = b === 'live' ? `<section class="sec"><div class="cols eq">
 <div class="card pad" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:18px">送り方</h2><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">${['公式LINEで「速報」と送る', 'スコア表・トーナメント表の写真を送る', 'VIBESが確認して、ここと大会ページに掲載'].map((x, i) => `<li style="display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center"><span class="disp" style="font-size:26px">0${i + 1}</span><b style="font-size:14px">${x}</b></li>`).join('')}</ol><a class="btn btn-lime" href="https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent('速報')}" target="_blank" rel="noopener">LINEで速報を送る</a></div>
 <div class="card dark pad" style="display:flex;flex-direction:column;gap:8px"><b class="disp" style="font-size:20px;color:var(--lime);letter-spacing:.04em">LIVE</b><p style="font-size:13px;line-height:1.7">台のスコアをそのまま中継する機能は、準備ができ次第リリースします。</p><span class="badge b-soft" style="align-self:flex-start">VIBES DIGITAL LAB 開発中</span></div>
 </div></section>` : '';
   const body = `<div class="band"><div class="wrap band-in"><p class="crumb"><a href="/">トップ</a></p><div class="ph"><h1>${blogs[b]}</h1><p>${intro}</p></div></div></div>
-<main class="wrap">${liveTop}${b === 'results' ? extra : ''}
-<section class="sec">${b === 'results' ? '<div class="sec-h"><h2>結果の記事・まとめ</h2></div>' : ''}${list.length ? `<div class="card list">${list.map(nRow).join('')}</div>` : `<div class="empty"><b>まだ記事はありません。</b><p>最初の1枚を送ってくれた方の速報から、ここに並びます。</p></div>`}</section>
+<main class="wrap">${bulletin}${liveTop}${b === 'results' ? extra : ''}
+<section class="sec">${b === 'results' ? '<div class="sec-h"><h2>結果の記事・まとめ</h2></div>' : b === 'live' ? '<div class="sec-h"><h2>過去の会場速報</h2></div>' : ''}${list.length ? `<div class="card list">${list.map(nRow).join('')}</div>` : `<div class="empty"><b>まだ記事はありません。</b><p>最初の1枚を送ってくれた方の速報から、ここに並びます。</p></div>`}</section>
 ${b === 'results' ? '' : extra}</main>`;
   put(`/blogs/${b}`, page({ title: blogs[b], desc: intro, path: `/blogs/${b}`, cur: cur[b], body }));
 }
@@ -509,7 +527,7 @@ function discPage(key, handle) {
   const up = upcoming.filter((t) => t.disc === key && t.d >= today);
   const res = withResults.filter((t) => t.disc === key).slice(0, 12);
   const kw = key === 'carom' ? /キャロム|スリークッション|3C|3C|関東アマ|NBA|バンド|ADAM/ : key === 'heyball' ? /ヘイボール|HEYBALL|HeyBall/i : /ナインボール|9ボール|10ボール|JPBA|JAPA|ポケット|プール/;
-  const news = articles.filter((a) => a.blog !== 'house-tournament' && kw.test(a.title)).slice(0, 8);
+  const news = currentArticles.filter((a) => a.blog !== 'house-tournament' && kw.test(a.title)).slice(0, 8);
   const body = `<div class="band band-disc bd-${key}"><div class="wrap band-in"><p class="crumb"><a href="/" style="color:#fff">トップ</a></p>
 <span class="disp bd-en" style="font-size:clamp(56px,10vw,120px)">${d.en}</span><div class="ph" style="padding-top:0"><h1>${esc(pg?.title || d.ja)}</h1><p style="color:#fff;opacity:.85">${esc(stripTxt(pg?.body))}</p></div>
 <a class="btn btn-lime" href="/pages/tournaments?g=${key}">${d.ja}の大会をさがす</a></div></div>
