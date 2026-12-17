@@ -111,7 +111,9 @@ function home() {
     if (result) return [{ ...result, top: n.top }];
     return completed.some((t) => '/pages/tournament/' + t.handle === n.href) ? [] : [n];
   });
-  const resultLinks = [...hn.filter(n => n.date && n.top), ...newRes, ...hn.filter(n => n.date && !n.top)]
+  const newsLinks = currentArticles.filter(a => a.blog === 'news' && a.homeNote && a.date >= addDays(today, -2) && !a.supersededBy)
+    .map(a => ({ date:a.date, label:a.title, href:a.url, note:a.homeNote }));
+  const resultLinks = [...hn.filter(n => n.date && n.top), ...newsLinks, ...newRes, ...hn.filter(n => n.date && !n.top)]
     .sort((a,b) => b.date.localeCompare(a.date));
   const homeNew = [...hn.filter(n => n.top && !n.date), ...resultLinks, ...hn.filter(n => !n.top && !n.date)].slice(0, 4);
   const month = today.slice(0, 7);
