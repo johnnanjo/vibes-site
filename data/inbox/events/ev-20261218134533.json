@@ -1,0 +1,35 @@
+[
+  {
+    "organization": "KA3CF",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "2027年 第1回研修会",
+    "date": "2027-02-07",
+    "date_display": "2月7日（予定）",
+    "venue": "",
+    "result_summary": "",
+    "source_url": "https://ka3cf.jp/wp-content/uploads/2026/12/AMAREN_Kenshuukai_2027_renewal_v3.pdf"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "GP-EAST第1戦",
+    "date": "2027-02-20",
+    "date_display": "2月20日（土）〜21日（日）",
+    "venue": "",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/wp/schedule2027/"
+  },
+  {
+    "organization": "JPBA",
+    "category": "pocket",
+    "status": "upcoming",
+    "title": "GP-EAST 第2戦",
+    "date": "2027-03-20",
+    "date_display": "3月20日（土）〜21日（日）",
+    "venue": "",
+    "result_summary": "",
+    "source_url": "https://jpba.ne.jp/wp/schedule2027/"
+  }
+]
