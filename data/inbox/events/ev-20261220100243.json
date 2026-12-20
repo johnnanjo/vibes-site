@@ -1,0 +1,46 @@
+[
+  {
+    "organization": "NBA",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "第3回 全日本ジュニアスリークッション選手権大会",
+    "date": "2027-04-29",
+    "date_display": "2027年4月29日（木・祝）",
+    "venue": "霞が関／プラザホール（東京都）",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/wp-content/uploads/2026/12/2027_jpbf_schedule_0018.pdf"
+  },
+  {
+    "organization": "NBA",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "第34回 全日本女子3C選手権大会",
+    "date": "2027-04-30",
+    "date_display": "2027年4月30日（金）〜5月1日（土）",
+    "venue": "霞が関／プラザホール（東京都）",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/wp-content/uploads/2026/12/2027_jpbf_schedule_0018.pdf"
+  },
+  {
+    "organization": "NBA",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "第84回 全日本3C選手権大会",
+    "date": "2027-05-03",
+    "date_display": "2027年5月3日（月）〜5月6日（木）",
+    "venue": "霞が関／プラザホール（東京都）",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/wp-content/uploads/2026/12/2027_jpbf_schedule_0018.pdf"
+  },
+  {
+    "organization": "NBA",
+    "category": "carom",
+    "status": "upcoming",
+    "title": "第58回 全日本カードル47/2選手権大会",
+    "date": "2027-09-11",
+    "date_display": "2027年9月11日（土）〜9月12日（日）",
+    "venue": "名古屋／Dr.CAROM（愛知県）",
+    "result_summary": "",
+    "source_url": "https://jpbf.net/wp-content/uploads/2026/12/2027_jpbf_schedule_0018.pdf"
+  }
+]
