@@ -1,7 +1,7 @@
 {
  "handle": "form-261215134827-oswj",
  "title": "【JHBA】【第六回】HEYBALL JAPAN OPEN 2027",
- "starts_at": "2027-01-16T10:00:00+09:00",
+ "starts_at": "2027-01-16",
  "category": "house",
  "organizer": "shop",
  "venue_name": "JOY ACE BILLIARDS",
@@ -12,17 +12,18 @@
  "classes": "[\"open\"]",
  "features": "[\"handicap\"]",
  "rank": "other",
- "entry_status": "open",
+ "entry_status": "unknown",
  "fee_yen": "",
  "fee_note": "エントリーフィーは大会URLよりご確認ください",
  "handicap": "女子・U14：1ボールハンディ",
  "format": "予選ダブルイルミネーション",
  "capacity": "64名",
- "apply_method": "https://heyball-joy-japan.jp/",
+ "apply_method": "受付状況は主催者の大会一覧でご確認ください。",
  "contact": "info@joy-japan.jp",
- "notes": "【第六回】HEYBALL JAPAN OPEN 2027\n\n【主催】  \n一般社団法人 日本HeyBall協会\n\n【協賛】  \n株式会社丸一  \n株式会社グローバルビリヤードスポーツジャパン\n\n【開催日程】  \n2027年1月15日（金）〜1月17日（日）\n\n【予選会場・決勝会場】  \nJOY ACE BILLIARDS  \n埼玉県越谷市蒲生茜町19-8  \n蒲生ビューハイツ111室  \nhttps://powerjoy147.com/ja/\n\n【集合・開始時間】  \n9:30 集合  \n10:00 試合開始\n\n【申込締切】  \n規定人数に達した場合、もしくは大会前日の18:00までを締切とさ",
- "summary": "2027年1月16日予選　17日決勝ベスト16 JOY ACE BILLIARDS HEYBALL",
+ "notes": "【第六回】HEYBALL JAPAN OPEN 2027\n\n【主催】  \n一般社団法人 日本HeyBall協会\n\n【協賛】  \n株式会社丸一  \n株式会社グローバルビリヤードスポーツジャパン\n\n【開催日程】  \n2027年1月16日（土）予選・1月17日（日）決勝\n\n【予選会場・決勝会場】  \nJOY ACE BILLIARDS  \n埼玉県越谷市蒲生茜町19-8  \n蒲生ビューハイツ111室  \nhttps://powerjoy147.com/ja/\n\n申込開始予定（店舗からの掲載情報）：有料会員 12月21日（月）9:00、無料会員 12月28日（月）9:00。公式申込ページは12月20日確認時点で未確認。",
+ "summary": "2027年1月16日（土）予選・1月17日（日）決勝｜JOY ACE BILLIARDS",
  "source_url": "https://vibesbilliards.com/blogs/house-tournament/ht-261215134827-oswj",
  "source_name": "掲載フォーム",
- "source_id": "ht-261215134827-oswj"
+ "source_id": "ht-261215134827-oswj",
+ "ends_at": "2027-01-17"
 }
