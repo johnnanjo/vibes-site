@@ -130,15 +130,17 @@ function home() {
 <div class="hero">
 <div style="display:flex;flex-direction:column;gap:14px">${broadcast?.date === today ? watchBroadcast() : ''}
 ${n1 ? nextOfficial(n1, today, daysBetween(today, n1.d)) : ''}
-${today <= '2026-12-20' ? `<a class="jpbf-live" href="https://www.youtube.com/@jpbf_billiards" target="_blank" rel="noopener noreferrer" style="display:block;min-width:0;border:1px solid #414854;border-radius:16px;background:#20252e;color:#fff;text-decoration:none">
-<img src="/images/jpbf-adam-20261219.webp" width="3200" height="1800" alt="ADAM JAPAN杯 第37回 全日本プロ3C選手権大会　12月19日・20日 両日11時開始　ビリヤード ニュー文化" style="display:block;width:100%;height:auto;border-radius:15px 15px 0 0">
-<span style="display:block;padding:12px 15px 14px;font-size:14px;line-height:1.65;line-break:strict">
-<strong style="display:block;color:var(--lime);font-size:19px;margin-bottom:4px">JPBFライブ配信始動！</strong>
-12月19日（土）・20日（日）は、このバナーをタップしてJPBFのYouTubeチャンネルへ。配信中の試合を選んでご覧ください。
-<span style="display:block;margin-top:6px;font-size:13px;color:#d5dae2">VIBES BILLIARDSがライブ配信に協力します。</span>
-<strong style="display:block;margin-top:12px;padding:11px 6px;text-align:center;background:var(--lime);color:#151920;border-radius:10px;font-size:15px">▶ JPBFのYouTubeで試合を観る ↗</strong>
-</span>
-</a>` : ''}
+<section aria-label="ADAM JAPAN杯 最終結果" style="min-width:0;border:1px solid #414854;border-radius:16px;background:#20252e;color:#fff;overflow:hidden">
+<div style="padding:13px 15px 11px;line-height:1.5">
+<strong style="display:block;color:var(--tiff-l,#2ce6df);font-size:13px">12/20　ADAM JAPAN杯｜全36試合終了</strong>
+<strong style="display:block;font-size:20px;margin-top:3px">優勝　宮下崇生プロ</strong>
+</div>
+<a href="/img/live/adam-japan-20261220-final.svg" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:var(--lime)">
+<img src="/img/live/adam-japan-20261220-final.svg" width="3200" height="2100" alt="第37回 全日本プロ3C選手権大会 ADAM JAPAN杯 最終リーグ表" style="display:block;width:100%;height:auto">
+<span style="display:block;padding:11px;text-align:center;font-weight:700;font-size:15px">最終リーグ表を拡大する ↗</span>
+</a>
+<a href="/blogs/news/news-20261220-adam-japan-final/" style="display:block;margin:0 14px 14px;padding:12px 6px;text-align:center;background:var(--lime);color:#151920;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none">最終順位・試合結果を見る ›</a>
+</section>
 ${n2 ? `<a class="mini-next" href="${n2.url}"><span class="cal-chip"><b>${+n2.d.slice(8)}</b><small>${+n2.d.slice(5, 7)}月</small></span><span style="min-width:0"><span style="display:block;font-size:11px;font-weight:700;color:var(--lime)">注目 あと${daysBetween(today, n2.d)}日</span><span style="display:block;font-size:14px;font-weight:900;line-height:1.4">${esc(n2.title)}</span><span style="display:block;font-size:11px;color:var(--sub-d)">${esc(n2.venue)}</span></span>${svg('next', 18, '#A3A8B5', 2.4)}</a>` : ''}</div>
 <div class="olist">
 ${homeTicker(homeNew)}
