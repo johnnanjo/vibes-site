@@ -266,8 +266,24 @@ function tDetail(t) {
   const add = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
   const s = t.s, e = t.e;
   const calendarEnd = t.starts_at.length === 10 ? addDays(t.end, 1) : (t.ends_at || t.starts_at);
+  // 開始時刻だけが確定した大会には日ごとのリマインダーを登録する。
+  // Google Calendar の枠は15分。大会の終了時刻とは区別する。
+  const reminders = Array.isArray(t.calendar_start_reminders) ? t.calendar_start_reminders.filter(v =>
+    typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$/.test(v) && Number.isFinite(Date.parse(v))) : [];
+  const calendarLink = (start, end, label, reminder = false) => {
+    const params = new URLSearchParams({ action: 'TEMPLATE', text: t.title + (reminder ? '（開始時刻 / Start reminder）' : ''),
+      dates: start + '/' + end, ctz: 'Asia/Tokyo', location: t.venue });
+    if (reminder) params.set('details', '開始時刻の登録用（15分枠）。大会の終了時刻ではありません。\nStart reminder only (15 minutes); this is not the event end time.');
+    return `<a class="btn btn-dark" href="https://calendar.google.com/calendar/render?${esc(params.toString())}" target="_blank" rel="noopener">${svg('cal', 18)}${esc(label)}</a>`;
+  };
+  const compactJst = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 19).replace(/[-:]/g, '');
+  const calendarButtons = reminders.length ? reminders.map(start => {
+    const d = Date.parse(start);
+    return calendarLink(compactJst(d), compactJst(d + 15 * 60e3), `${+start.slice(5,7)}/${+start.slice(8,10)} ${start.slice(11,16)} 予定に追加`, true);
+  }).join('') : `<a class="btn btn-dark" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${t.starts_at.replace(/[-:]/g, '').slice(0, 15)}/${calendarEnd.replace(/[-:]/g, '').slice(0, 15)}&ctz=Asia/Tokyo&location=${encodeURIComponent(t.venue)}" target="_blank" rel="noopener">${svg('cal', 18)}予定に追加</a>`;
   let when = t.date_label || `${ymdJa(t.d)} ${hm(s)}`;
   if (t.ends_at && t.end !== t.d) when = `${ymdJa(t.d)}〜${mdJa(t.end)}`;
+  if (reminders.length) when = reminders.map(v => `${mdJa(v.slice(0,10))} ${v.slice(11,16)}開始`).join(' ／ ');
   add('日程', esc(when));
   add('会場', `${esc(t.venue)}${t.shop ? ` <small><a href="${t.shop.url}">お店のページ</a></small>` : ''}${t.pref || t.city ? `<small>${esc((t.pref || '') + (t.city || ''))}</small>` : ''}`);
   add('種目', esc(gamesLabel(t)));
@@ -342,7 +358,8 @@ ${broadcast?.href === t.url ? watchBroadcast() : ''}
 ${t.dead ? `<div class="msg ng">この大会は「${st}」となっています。最新情報は主催者にご確認ください。</div>` : ''}
 <dl class="card dl">${rows.join('')}</dl>
 ${flyer ? `<a href="${flyer}" target="_blank" rel="noopener" class="card" style="display:block;overflow:hidden"><img src="${flyer}" alt="${esc(t.title)}の大会要項" loading="lazy" style="display:block;width:100%"></a>` : ''}
-<div class="btns">${t.upcoming && !t.dead ? `<a class="btn btn-dark" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title)}&dates=${t.starts_at.replace(/[-:]/g, '').slice(0, 15)}/${calendarEnd.replace(/[-:]/g, '').slice(0, 15)}&ctz=Asia/Tokyo&location=${encodeURIComponent(t.venue)}" target="_blank" rel="noopener">${svg('cal', 18)}予定に追加</a>` : ''}<a class="btn btn-line" href="https://line.me/R/share?text=${encodeURIComponent(t.title + ' ' + SITE + t.url)}" target="_blank" rel="noopener">LINEで送る</a></div>
+<div class="btns">${t.upcoming && !t.dead ? calendarButtons : ''}<a class="btn btn-line" href="https://line.me/R/share?text=${encodeURIComponent(t.title + ' ' + SITE + t.url)}" target="_blank" rel="noopener">LINEで送る</a></div>
+${t.upcoming && !t.dead && reminders.length ? `<p class="muted" style="font-size:12px;margin:0">※開始時刻の登録用（15分枠）。大会の終了時刻ではありません。</p>` : ''}
 ${res}
 ${vidHtml}
 ${enHtml}
@@ -352,7 +369,7 @@ ${enHtml}
 ${transitBlock(station.replace(/駅$/, ''), '電車でこの会場へ', station ? `最寄り：${station}` : '会場の最寄り駅を入力')}
 ${same.length ? `<div class="sec-h"><h2 style="font-size:16px">近い日程の${t.cat === 'official' ? '公式戦' : t.cat === 'monthly' ? '月例会' : t.cat === 'event' ? 'イベント' : 'ハウストーナメント'}</h2></div><div class="card list">${same.map((x) => tRow(x, { showDate: true })).join('')}</div>` : ''}
 </div></div></main>`;
-  const ld = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: t.title, startDate: t.starts_at, endDate: t.ends_at || undefined, eventStatus: t.entry_status === 'cancelled' ? 'https://schema.org/EventCancelled' : t.entry_status === 'postponed' ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: t.venue || '会場', address: [t.pref, t.city].filter(Boolean).join('') || undefined }, sport: 'Billiards', url: SITE + t.url };
+  const ld = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: t.title, startDate: t.starts_at, endDate: reminders.length ? undefined : t.ends_at || undefined, eventStatus: t.entry_status === 'cancelled' ? 'https://schema.org/EventCancelled' : t.entry_status === 'postponed' ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: t.venue || '会場', address: [t.pref, t.city].filter(Boolean).join('') || undefined }, sport: 'Billiards', url: SITE + t.url };
   put(t.url, page({ title: `${t.title}（${mdJa(t.d)}）`, desc: `${mdJa(t.d)} ${t.venue}${t.pref ? '（' + t.pref + '）' : ''}・${gamesLabel(t)}。${t.summary || ''}`.slice(0, 160), path: t.url, cur: 't', body, extraHead: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`, scripts: `<script src="/js/transit.js?v=${VER}" defer></script>` }));
 }
 
@@ -860,6 +877,12 @@ function localize(html, code, prefix) {
     .replace('<html lang="ja">', `<html lang="${code}">`)
     .replace(/href="(\/[^"]*)"/g, (m, u) => (NO_PREFIX.test(u) || u.startsWith('//') ? m : `href="${prefix}${u}"`))
     .replace(/action="(\/[^"]*)"/g, (m, u) => `action="${prefix}${u}"`)
+    .replace('※開始時刻の登録用（15分枠）。大会の終了時刻ではありません。', ({
+      en: 'Start reminder only (15 minutes); this is not the event end time.',
+      ko: '시작 시간 알림용(15분)이며 대회 종료 시간이 아닙니다.',
+      'zh-CN': '仅用于提醒开始时间（15分钟），并非比赛结束时间。',
+      vi: 'Chỉ nhắc giờ bắt đầu (15 phút), không phải giờ kết thúc giải.'
+    })[code])
     .replace('</body>', `<script src="/i18n/vibes-i18n-${file}.js?v=${VER}"></script></body>`);
 }
 let n = 0;
