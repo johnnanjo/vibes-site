@@ -293,7 +293,10 @@ function tDetail(t) {
   add('ハンデ', esc(t.handicap));
   add('形式', esc(t.format));
   add('定員', esc(t.capacity));
-  if (t.upcoming && !t.dead) add('申込', `${esc(t.apply_method || '')}${t.apply_url ? `<small><a href="${esc(t.apply_url)}" target="_blank" rel="noopener">申込ページを開く</a></small>` : ''}`);
+  if (t.upcoming && !t.dead) {
+    if (t.entry_status === 'qualified') add('出場資格', `${esc(t.apply_method || '予選通過者のみ出場')}${t.guidelines_url ? `<small><a class="qualified-guidelines" href="${esc(t.guidelines_url)}" target="_blank" rel="noopener">大会要項</a></small>` : ''}`);
+    else add('申込', `${esc(t.apply_method || '')}${t.apply_url ? `<small><a href="${esc(t.apply_url)}" target="_blank" rel="noopener">申込ページを開く</a></small>` : ''}`);
+  }
   if (t.entry_deadline) add('締切', esc(ymdJa(t.entry_deadline.slice(0, 10)) + (t.entry_deadline.slice(11, 16) !== '00:00' ? ' ' + t.entry_deadline.slice(11, 16) : '')));
   add('問い合わせ', esc(t.contact));
   add('備考', esc(t.notes));
@@ -883,6 +886,15 @@ function localize(html, code, prefix) {
       'zh-CN': '仅用于提醒开始时间（15分钟），并非比赛结束时间。',
       vi: 'Chỉ nhắc giờ bắt đầu (15 phút), không phải giờ kết thúc giải.'
     })[code])
+    .replace('予選通過者のみ出場（一般申込なし）。1月24日の予選は店舗単位で申し込み（1月18日締切）。CSカード必須。', ({
+      en: 'Qualified players only; no public entry. Register for the Jan 24 qualifier through your billiards venue by Jan 18. CS card required.',
+      ko: '예선 통과자만 출전(일반 신청 없음). 1월 24일 예선은 1월 18일까지 당구장을 통해 신청. CS 카드 필수.',
+      'zh-CN': '仅限预选晋级选手参加（不接受公开报名）。1月24日预选须由球房统一报名，1月18日截止。须持CS卡。',
+      vi: 'Chỉ dành cho cơ thủ vượt qua vòng loại; không đăng ký tự do. Đăng ký vòng loại ngày 24/1 qua CLB trước ngày 18/1. Cần thẻ CS.'
+    })[code])
+    .replace('>予選通過者のみ</span>', '>' + ({en:'Qualified players only',ko:'예선 통과자만','zh-CN':'仅限预选晋级选手',vi:'Chỉ cơ thủ vượt qua vòng loại'})[code] + '</span>')
+    .replace('>出場資格</dt>', '>' + ({en:'Eligibility',ko:'출전 자격','zh-CN':'参赛资格',vi:'Điều kiện tham dự'})[code] + '</dt>')
+    .replace(/(<a class="qualified-guidelines"[^>]*>)大会要項<\/a>/, (_, tag) => tag + ({en:'Tournament details',ko:'대회 요강','zh-CN':'比赛规程',vi:'Điều lệ giải'})[code] + '</a>')
     .replace('</body>', `<script src="/i18n/vibes-i18n-${file}.js?v=${VER}"></script></body>`);
 }
 let n = 0;
