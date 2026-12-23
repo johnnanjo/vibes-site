@@ -224,7 +224,7 @@ export class BoardQuota extends DurableObject {
 // LINE の Webhook の届け先をここ（/api/line/hook）にする。届いた1対1のメッセージを運営者の LINE へ送り（公式LINEの友だちには届かない）、
 // 同じ中身を今までの受付（Make）へもそのまま渡す＝自動の返信やハウストーナメント受付は今までどおり。
 // 設定は Cloudflare の「シークレット」4つ（値はリポジトリに置かない）：LINE_SECRET（チャネルシークレット）／LINE_TOKEN（チャネルアクセストークン）／
-// LINE_OWNER（転送先＝運営者のユーザーID）／LINE_RELAY（今までの受付のアドレス。空なら渡さない）。
+// LINE_OWNER（転送先＝運営者のユーザーID）／LINE_RELAY（今までの受付のアドレス。空なら渡さない）。2026-12-24 から5つ目 LINE_RELAY_HT（ハウストーナメント受付のアドレス。空でもよい）。
 const LINE_KIND = { image: '画像', video: '動画', audio: '音声', file: 'ファイル', location: '位置情報', sticker: 'スタンプ' };
 export function lineForwardText(ev, name) {
   const m = ev.message || {};
@@ -232,6 +232,20 @@ export function lineForwardText(ev, name) {
   if (m.type === 'text') return '📩 公式LINEに届きました\n' + who + '\n\n' + String(m.text || '').slice(0, 4500);
   const k = LINE_KIND[m.type] || 'メッセージ';
   return '📩 公式LINEに' + k + 'が届きました\n' + who + (m.type === 'location' && m.address ? '\n\n' + m.address : '') + '\n\n→ 中身は LINE公式アカウントのチャットで確認してください。';
+}
+// Make へ渡す前の振り分け（2026-12-24。Make のクレジットの節約。運営者が了承）。Make の2本は中身を変えていない。
+// ①どちらのシナリオも何もしないもの（友だち追加・ブロック・スタンプ・動画・グループの発言など＝1対1の文字と写真以外）は、Make へ渡さない。
+// ②「デジラボ／シャフト」の文字（受付口のシナリオが通知・返信するもの。下の正規表現は受付口のフィルターと同じ）は、今までどおり受付口（LINE_RELAY）へそのまま。
+// ③それ以外の文字・写真は、受付口は素通しするだけなので、LINE_RELAY_HT（ハウストーナメント受付のアドレス）が入っていれば、そこへ直接渡す。入っていなければ今までどおり受付口へ。
+// 読めない中身は、今までどおり受付口へそのまま渡す（安全側）。
+const LINE_DESK = /デジラボ|デジタル\s*ラボ|[Dd][Ii][Gg][Ii][Tt][Aa][Ll]\s*[Ll][Aa][Bb]|[Dd][Ii][Gg][Ii]\s*[Ll][Aa][Bb]|デジタルカウント|スコアボード|利用コード|見積|シャフト/;
+const lineUseful = ev => !!ev && ev.type === 'message' && !!ev.source && ev.source.type === 'user' && !!ev.message && (ev.message.type === 'text' || ev.message.type === 'image');
+export function lineRoute(d, hasDirect) {
+  if (!d || !Array.isArray(d.events)) return { to: 'relay', body: null };
+  const use = d.events.filter(lineUseful);
+  if (!use.length) return { to: 'none', body: null };
+  if (!hasDirect || use.some(ev => ev.message.type === 'text' && LINE_DESK.test(String(ev.message.text || '')))) return { to: 'relay', body: null };
+  return { to: 'direct', body: use.length === d.events.length ? null : JSON.stringify({ ...d, events: use }) };
 }
 async function lineSignOk(env, body, sig) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.LINE_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -253,13 +267,15 @@ async function lineHook(req, env, ctx) {
   const ready = !!(env.LINE_SECRET && env.LINE_TOKEN && env.LINE_OWNER);
   if (req.method !== 'POST') { // 設定が入ったかを見るだけ（値は出さない）。bot＝トークンがどの公式LINEのものか（@から始まる公開のID）
     let bot = ''; if (env.LINE_TOKEN) { try { const r = await fetch('https://api.line.me/v2/bot/info', { headers: { Authorization: 'Bearer ' + env.LINE_TOKEN } }); bot = r.ok ? String((await r.json()).basicId || '') : 'token_rejected'; } catch (e) { bot = 'error'; } }
-    return json({ ok: true, ready, relay: !!env.LINE_RELAY, bot });
+    return json({ ok: true, ready, relay: !!env.LINE_RELAY, direct: !!env.LINE_RELAY_HT, route: 2, bot });
   }
   if (!env.LINE_SECRET) return json({ ok: false }, 503);
   const body = await req.text(), sig = req.headers.get('x-line-signature');
   if (!(await lineSignOk(env, body, sig))) return json({ ok: false }, 401);
   let d = null; try { d = JSON.parse(body); } catch (e) {}
-  if (env.LINE_RELAY) ctx.waitUntil(fetch(env.LINE_RELAY, { method: 'POST', headers: { 'content-type': 'application/json', 'x-line-signature': sig }, body }).catch(() => {}));
+  const rt = lineRoute(d, !!env.LINE_RELAY_HT);
+  const to = rt.to === 'direct' ? env.LINE_RELAY_HT : rt.to === 'relay' ? env.LINE_RELAY : '';
+  if (to) ctx.waitUntil(fetch(to, { method: 'POST', headers: { 'content-type': 'application/json', 'x-line-signature': sig }, body: rt.body == null ? body : rt.body }).catch(() => {}));
   if (ready && d && Array.isArray(d.events)) ctx.waitUntil(lineForward(env, d.events).catch(() => {}));
   return json({ ok: true });
 }
