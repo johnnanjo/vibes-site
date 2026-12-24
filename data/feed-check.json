@@ -13,6 +13,13 @@
   "note": "2026-12-07 照合：日付が2021年で誤り。正しい大会（2026/11/1）は登録済み",
   "at": "2026-12-07T04:41:22.608Z"
  },
+ "366abe5141ff324f": {
+  "v": "ng",
+  "title": "ADAM JAPAN杯 第37回 全日本プロ3C選手権大会 決勝",
+  "day": "2022-12-19",
+  "note": "日付ちがい：一覧の開催日が 2022-12-19。公式は 2026年12月19・20日（https://jpbf.net/news/2026_adam/ で確認。会場 Billiard NEW BUNKA）。結果は公式ページに未掲載で確認できず。同じ大会はサイトに登録済み（official-jpbf-20261219-adam-japan-final）",
+  "at": "2026-12-24T02:29:43.456Z"
+ },
  "0fbd47c9479ad095": {
   "v": "ng",
   "title": "22nd PRO 3-CUSHION Tournament Billiards Cafe GLANZ戦",
@@ -524,6 +531,13 @@
   "note": "ビリヤードデイズの結果記事（https://www.billiards-days.com/20261220-2/ ：優勝 宮下崇生・2位 界敦康・3位 梅田竜二、12/19〜20、会場 NEW BUNKA）と On the hill! の見出し（https://www.onthehill.jp/archives/110256 ：優勝は宮下崇生）で確認。JPBF公式サイトはこの回は読めず",
   "at": "2026-12-21T02:29:31.637Z"
  },
+ "4c63f0ec4580f02c": {
+  "v": "ng",
+  "title": "2027年度 JPBF年間スケジュール発表",
+  "day": "2026-12-19",
+  "note": "大会ではなく発表の項目。会場が「公式発表参照」。JPBF の 2026-2027 年末年始スケジュール（https://jpbf.net/news/2026-2027schedule/ 11/14付）はあるが、12/19 の「2027年度年間スケジュール発表」は確認できず",
+  "at": "2026-12-24T02:29:43.638Z"
+ },
  "5b54819bba6e0fa8": {
   "v": "ng",
   "title": "ADAM JAPAN杯 第37回 全日本プロ3C選手権大会 決勝",
@@ -572,6 +586,13 @@
   "day": "2026-12-20",
   "note": "実在を確かめられず。On the hill! 年間スケジュール(https://www.onthehill.jp/schedule)と Web CUE'S(https://www.billiards-cues.jp/schedule/)に「東日本14-1選手権」は無い。12/20 は 9-Ball Classic・全日本プロ3C・関西府県対抗戦・東海オープン。2026/12/12 確認",
   "at": "2026-12-12T01:29:36.736Z"
+ },
+ "69350fc2ffb6347d": {
+  "v": "ng",
+  "title": "2026年度 JPBF最終ランキング発表（MVP：梅田竜二）",
+  "day": "2026-12-21",
+  "note": "大会ではなく発表の項目。会場が「公式発表参照」。2026年度MVPは https://jpbf.net/news/2026_adam/ （最終戦でMVPが決定と記載のみ）・On the hill! の JPBF タグでは確認できず",
+  "at": "2026-12-24T02:29:43.555Z"
  },
  "4c29296ea7879d04": {
   "v": "ng",
