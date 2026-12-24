@@ -543,3 +543,17 @@ main,.sec,.cols>*{min-width:0}
 .vb-ticker.running:has(a:focus-visible) .vb-ticker-window{overflow-x:auto}
 .vb-ticker.running:has(a:focus-visible) .vb-ticker-track{animation:none!important;min-width:100%}
 .vb-ticker.running:has(a:focus-visible) [aria-hidden]{display:none}
+
+/* 2027年間大会スケジュール：トップ・NEWS共通 */
+.annual-schedule-sec{padding-top:20px}
+.annual-schedule-banner{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);align-items:center;gap:clamp(12px,2.2vw,28px);border-radius:18px;padding:clamp(12px,2vw,22px);border-left:5px solid var(--lime);background:var(--night);color:var(--chalk);text-decoration:none;min-width:0}
+.annual-schedule-banner:focus-visible{outline:3px solid var(--night);outline-offset:4px}
+.annual-schedule-preview{display:block;overflow:hidden;border:1px solid #414854;border-radius:10px;max-width:260px;min-width:0}
+.annual-schedule-preview img{display:block;width:100%;height:auto}
+.annual-schedule-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:5px}
+.annual-schedule-kicker{font-size:clamp(11px,1.3vw,14px);font-weight:800;color:var(--chalk);line-height:1.4}
+.annual-schedule-title{font-size:clamp(19px,3vw,32px);font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.annual-schedule-summary{font-size:clamp(11px,1.3vw,14px);line-height:1.5;color:var(--sub-d)}
+.annual-schedule-cta{display:inline-block;padding:7px 12px;margin-top:4px;font-size:clamp(12px,1.4vw,15px);font-weight:900;border-radius:7px;background:var(--lime);color:var(--night);line-height:1.35}
+.annual-schedule-banner:hover .annual-schedule-cta{text-decoration:underline}
+@media(max-width:380px){.annual-schedule-banner{grid-template-columns:minmax(0,29%) minmax(0,1fr);gap:9px;padding:10px}.annual-schedule-title{font-size:18px}.annual-schedule-cta{padding:6px 8px}}
