@@ -87,6 +87,22 @@ function homeTicker(homeNew) {
   </div>`;
 }
 
+/* 2026-12-25 運営者指定：年間予定表をトップとNEWS一覧から直接見られるようにする。 */
+function annualScheduleBanner() {
+  const item = artsOf('news').find(a => a.handle === 'news-20261225-kanto-annual-schedule-2027');
+  if (!item) return '';
+  return `<section class="sec annual-schedule-sec" aria-label="2027年 年間大会スケジュール">
+<a class="annual-schedule-banner" href="${esc(item.url)}">
+  <span class="annual-schedule-preview"><img src="/media/schedule/VIBES_2027_annual_schedule.webp" width="4210" height="2977" alt="" loading="lazy" decoding="async"></span>
+  <span class="annual-schedule-copy">
+    <span class="annual-schedule-kicker">関東地区・全国大会 ｜ 全51大会</span>
+    <strong class="annual-schedule-title">2027年 年間大会スケジュール</strong>
+    <span class="annual-schedule-summary">日程・参加費・締切を月別に確認。印刷用PDFも掲載。</span>
+    <span class="annual-schedule-cta">スケジュールを見る ›</span>
+  </span>
+</a></section>`;
+}
+
 function home() {
   const [first, highlight] = official;
   const n1 = official.find((t) => t.homeNextOfficial === true && t.d === first?.d) || first;
@@ -150,6 +166,7 @@ ${homeNew.length ? `<div class="hnew"><span class="hnew-b">NEW</span><ul>${homeN
 </div></div></div></div>
 
 <main class="wrap">
+${annualScheduleBanner()}
 ${config.youtubeChannel ? `<section class="sec" style="padding-top:20px;padding-bottom:0"><a class="tvb" href="/pages/tv" aria-label="VIBES BILLIARDS TV のページへ"><span class="tvb-bar"><span class="tvb-on"><i></i>ON AIR</span><span>CH.01</span><span class="tvb-sig" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span>YouTubeチャンネル開設</span></span><span class="tvb-t"><span>VIBES BILLIARDS</span><em>TV</em></span><span class="tvb-s">ビリヤードの「いま」を、映像で。</span><span class="tvb-go"><span class="tvb-tri"></span>番組を見る</span><span class="tvb-tick" aria-hidden="true"><span>LIVE STREAM ／ MATCH HIGHLIGHTS ／ HOW TO ／ SHAFT LAB ／ 3C SYSTEM ／ VIBES BILLIARDS TV ／ LIVE STREAM ／ MATCH HIGHLIGHTS ／ HOW TO ／ SHAFT LAB ／ 3C SYSTEM ／ VIBES BILLIARDS TV ／</span></span></a></section>` : ''}
 <section class="sec" style="padding-top:20px;padding-bottom:0"><div class="sec-h"><h2>カテゴリーから探す</h2></div>${discTiles()}</section>
 <div class="sec" style="padding-top:18px">
@@ -462,7 +479,7 @@ function blogIndex(b) {
 <div class="card dark pad" style="display:flex;flex-direction:column;gap:8px"><b class="disp" style="font-size:20px;color:var(--lime);letter-spacing:.04em">LIVE</b><p style="font-size:13px;line-height:1.7">台のスコアをそのまま中継する機能は、準備ができ次第リリースします。</p><span class="badge b-soft" style="align-self:flex-start">VIBES DIGITAL LAB 開発中</span></div>
 </div></section>` : '';
   const body = `<div class="band"><div class="wrap band-in"><p class="crumb"><a href="/">トップ</a></p><div class="ph"><h1>${blogs[b]}</h1><p>${intro}</p></div></div></div>
-<main class="wrap">${bulletin}${liveTop}${b === 'results' ? extra : ''}
+<main class="wrap">${bulletin}${liveTop}${b === 'results' ? extra : ''}${b === 'news' ? annualScheduleBanner() : ''}
 <section class="sec">${b === 'results' ? '<div class="sec-h"><h2>結果の記事・まとめ</h2></div>' : b === 'live' ? '<div class="sec-h"><h2>過去の会場速報</h2></div>' : ''}${list.length ? `<div class="card list">${list.map(nRow).join('')}</div>` : `<div class="empty"><b>まだ記事はありません。</b><p>最初の1枚を送ってくれた方の速報から、ここに並びます。</p></div>`}</section>
 ${b === 'results' ? '' : extra}</main>`;
   put(`/blogs/${b}`, page({ title: blogs[b], desc: intro, path: `/blogs/${b}`, cur: cur[b], body }));
