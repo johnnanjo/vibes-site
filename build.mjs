@@ -157,6 +157,17 @@ ${n1 ? nextOfficial(n1, today, daysBetween(today, n1.d)) : ''}
 </a>
 <a href="/blogs/news/news-20261220-adam-japan-final/" style="display:block;margin:0 14px 14px;padding:12px 6px;text-align:center;background:var(--lime);color:#151920;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none">最終順位・試合結果を見る ›</a>
 </section>
+<section aria-label="2026年 JPBA男子ランキング" style="min-width:0;border:1px solid #414854;border-radius:16px;background:#20252e;color:#fff;overflow:hidden">
+<div style="padding:13px 15px 11px;line-height:1.5">
+<strong style="display:block;color:var(--tiff-l,#2ce6df);font-size:13px">2026年 JPBA男子ランキング｜TOP30</strong>
+<strong style="display:block;font-size:20px;margin-top:3px">年間1位　羅立文プロ</strong>
+</div>
+<a href="/img/news/jpba-men-ranking-2026.webp" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:var(--lime)">
+<img src="/img/news/jpba-men-ranking-2026.webp" width="1600" height="1199" loading="lazy" alt="2026年 JPBA男子ランキング TOP30（1位 羅立文、2位 川端聡、3位 土方隼斗）" style="display:block;width:100%;height:auto">
+<span style="display:block;padding:11px;text-align:center;font-weight:700;font-size:15px">ランキング表を拡大する ↗</span>
+</a>
+<a href="/blogs/news/news-20261226-cues-jpba-men-2026/" style="display:block;margin:0 14px 14px;padding:12px 6px;text-align:center;background:var(--lime);color:#151920;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none">TOP30の一覧を見る ›</a>
+</section>
 ${n2 ? `<a class="mini-next" href="${n2.url}"><span class="cal-chip"><b>${+n2.d.slice(8)}</b><small>${+n2.d.slice(5, 7)}月</small></span><span style="min-width:0"><span style="display:block;font-size:11px;font-weight:700;color:var(--lime)">注目 あと${daysBetween(today, n2.d)}日</span><span style="display:block;font-size:14px;font-weight:900;line-height:1.4">${esc(n2.title)}</span><span style="display:block;font-size:11px;color:var(--sub-d)">${esc(n2.venue)}</span></span>${svg('next', 18, '#A3A8B5', 2.4)}</a>` : ''}</div>
 <div class="olist">
 ${homeTicker(homeNew)}
