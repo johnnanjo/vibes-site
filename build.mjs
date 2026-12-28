@@ -17,6 +17,13 @@ const THEME = path.join(ROOT, 'legacy');
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'static'), DIST);
+// Annual review: join the five binary parts in order for a single seekable MP4.
+{
+  const parts = ['00','01','02','03','04'].map(id =>
+    fs.readFileSync(path.join(ROOT, 'media-src/vibes-2026-3c', id + '.part')));
+  fs.mkdirSync(path.join(DIST, 'media'), { recursive: true });
+  fs.writeFileSync(path.join(DIST, 'media/vibes-2026-3c.mp4'), Buffer.concat(parts));
+}
 
 const D = loadAll();
 const { tours, shops, articles, pages, players, today, config } = D;
@@ -162,7 +169,7 @@ a.yr26{box-sizing:border-box;position:relative;isolation:isolate;display:flex;al
 @media(max-width:680px){a.yr26{padding:17px 14px}.yr26 .ytag{font-size:10px}.yr26 .yart{width:210px;right:-68px;top:57%}.yr26 .yart i:first-child{left:35%;top:84%;width:17%}.yr26 .yart i:nth-child(2){top:-14%;left:54%}.yr26 .ysub{font-size:11px;max-width:75%}.yr26 .ytitle{font-size:clamp(19px,5.9vw,29px)}.yr26 .ycopy{gap:8px}.yr26 .ygo{font-size:12px;padding:7px 13px}}
 </style>
 <a class="yr26" href="/blogs/news/year-in-review-2026/">
-<span class="ycopy"><span class="ytag">VIBES  /  YEAR IN REVIEW</span><span class="ytitle"><b>2026</b>年間総決算</span><span class="ysub">VIBES TV｜公式戦の結果と年間ランキング</span><span class="ygo">動画を見る　▶　2分02秒</span></span>
+<span class="ycopy"><span class="ytag">VIBES  /  YEAR IN REVIEW</span><span class="ytitle"><b>2026</b>年間総決算</span><span class="ysub">VIBES TV｜公式戦の結果と年間ランキング</span><span class="ygo">動画を見る　▶　2分19秒</span></span>
 <span aria-hidden="true" class="yart"><i></i><i></i><i><em>9</em></i></span></a>
 
 <div class="hero">
