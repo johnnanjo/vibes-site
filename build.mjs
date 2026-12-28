@@ -143,6 +143,28 @@ function home() {
 
   const body = `
 <div class="band"><div class="wrap">
+<style>
+a.yr26{box-sizing:border-box;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at 82% 125%,#086266,transparent 62%),linear-gradient(112deg,#080f19,#122c38);border-radius:16px;text-decoration:none;color:#fff;text-align:left;margin:0 0 18px;padding:24px 4%;line-height:1.25;box-shadow:0 6px 20px #04132022}
+.yr26 .ycopy{display:grid;gap:10px;z-index:1}
+.yr26 .ytag{color:#2ce6df;font:700 12px/1.2 Oswald,sans-serif;letter-spacing:.17em}
+.yr26 .ytitle{font:900 clamp(26px,4vw,49px)/1.18 'Noto Sans JP',sans-serif;letter-spacing:.015em;color:white}
+.yr26 .ytitle b{color:#C0FC09;font:700 1.15em/1 Oswald,sans-serif;margin-right:.23em}
+.yr26 .ysub{font-size:14px;font-weight:700;color:white}
+.yr26 .ygo{display:inline-block;justify-self:start;font-weight:900;font-size:13px;padding:9px 17px;border-radius:30px;background:#C0FC09;color:#0a202a;margin-top:3px}
+.yr26:hover .ygo,.yr26:focus-visible .ygo{background:white}
+.yr26 .yart{position:absolute;width:clamp(280px,43%,475px);right:2%;top:50%;transform:translateY(-50%);aspect-ratio:2}
+.yr26 .yart:before{content:"";position:absolute;inset:49% -35%;transform:rotate(-30deg);border-top:1px dashed #ffdc8d88;border-bottom:1px solid #ffdc8d66;height:45%}
+.yr26 .yart i{position:absolute;display:grid;place-items:center;aspect-ratio:1;border-radius:100%;background:radial-gradient(ellipse 23% 12% at 33% 17%,#fff9,transparent),radial-gradient(circle at 37% 31%,#ffffff55 2%,transparent 41%,#0009 72%,#fff6 84%),var(--ball);box-shadow:8px 15px 15px #0007,inset 1px 1px 3px #fffb}
+.yr26 .yart i:nth-child(1){--ball:#ed3824;width:22%;left:18%;top:41%}
+.yr26 .yart i:nth-child(2){--ball:#f4f0de;width:19%;left:69%;top:9%}
+.yr26 .yart i:last-child{--ball:linear-gradient(#faf4df 17%,#ffb300 18% 81%,#faf4df 82%);width:34%;left:40%;top:21%;transform:rotate(24deg)}
+.yr26 .yart em{display:grid;place-items:center;width:46%;aspect-ratio:1;border-radius:50%;background:#fff9eb;color:#121a23;font:bold clamp(24px,3.6vw,46px)/1 Arial;text-decoration:underline}
+@media(max-width:680px){a.yr26{padding:17px 14px}.yr26 .ytag{font-size:10px}.yr26 .yart{width:210px;right:-68px;top:57%}.yr26 .yart i:first-child{left:35%;top:84%;width:17%}.yr26 .yart i:nth-child(2){top:-14%;left:54%}.yr26 .ysub{font-size:11px;max-width:75%}.yr26 .ytitle{font-size:clamp(19px,5.9vw,29px)}.yr26 .ycopy{gap:8px}.yr26 .ygo{font-size:12px;padding:7px 13px}}
+</style>
+<a class="yr26" href="/blogs/news/year-in-review-2026/">
+<span class="ycopy"><span class="ytag">VIBES  /  YEAR IN REVIEW</span><span class="ytitle"><b>2026</b>年間総決算</span><span class="ysub">ビリヤード公式戦の結果と年間ランキング</span><span class="ygo">特集を読む　→</span></span>
+<span aria-hidden="true" class="yart"><i></i><i></i><i><em>9</em></i></span></a>
+
 <div class="hero">
 <div style="display:flex;flex-direction:column;gap:14px">${broadcast?.date === today ? watchBroadcast() : ''}
 ${n1 ? nextOfficial(n1, today, daysBetween(today, n1.d)) : ''}
