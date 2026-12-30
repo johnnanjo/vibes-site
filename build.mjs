@@ -281,6 +281,14 @@ ${wind ? `<a class="card pad" href="${wind.url}" style="display:grid;grid-templa
 
 /* ================= TOURNAMENTS ================= */
 const PREFS = '北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県'.split(',');
+// 運営者指定（2026-12-31）：追加加工・ラジアルジョイントの調整案内。紹介と注文で共通の文面を出す。
+function shaftServiceNotice(intro = false) {
+  const details = `<h3 style="font-size:16px;margin:12px 0 4px">トビが気になる方へ</h3><p style="margin:0;line-height:1.8">追加料金 <strong>＋8,000円</strong> で、トビを減らす改造を行います。ご希望の方は、WIND 阿部までご相談ください。</p>
+<h3 style="font-size:16px;margin:16px 0 4px">ラジアルジョイントをご使用の方へ</h3><p style="margin:0;line-height:1.8">ラジアルピンの太さが均一ではないため、シャフトが入らない、またはきつい場合があります。その際は、旋盤で穴の大きさを広げる調整を<strong>無料</strong>で行います。</p>`;
+  return intro
+    ? `<section id="shaft-service"><div class="head two"><h2 class="t-l">Service</h2><p class="sm">追加加工・ジョイント調整のご案内</p></div><div class="notice">${details}</div></section>`
+    : `<section id="shaft-service" class="card pad" style="margin-top:20px;font-size:14px"><h2 style="font-size:18px;margin:0">追加加工・ジョイント調整のご案内</h2>${details}</section>`;
+}
 // 商品ページの「納品したシャフトの仕様」。中身は data/shaft-deliveries.json（行を足すと表に出る。文面は運営者指定）
 function shaftDeliv() {
   let d; try { d = JSON.parse(fs.readFileSync('data/shaft-deliveries.json', 'utf8')); } catch (e) { return ''; }
@@ -671,7 +679,7 @@ function port(file, { upcomingHtml = '', snippets = {}, orange, css = '' } = {})
     .replace(/\{%-?\s*render '([^']+)'\s*-?%\}/g, (m, n) => snippets[n] ?? '')
     .replace(/\{%-?\s*assign[\s\S]*?%\}/g, '')
     .replace(/\{\{\s*shaft_url\s*\}\}/g, '/products/vibes-carbon-shaft')
-    .replace(/\{\{\s*shaft_delivered\s*\}\}/g, () => shaftDelivSx())
+    .replace(/\{\{\s*shaft_delivered\s*\}\}/g, () => shaftServiceNotice(true) + shaftDelivSx())
     .replace(/\{\{\s*icon\s*\}\}&width=\d+/g, '/img/icon-512.png').replace(/\{\{\s*icon\s*\}\}/g, '/img/icon-512.png');
   h = fixHtml(h).replace(/Shopifyのカートは使いません。/g, '').replace(/#C6FF1F/gi, '#C0FC09').replace(/#0A0A09/gi, '#171A22');
   const left = h.match(/\{[{%][^}]*[}%]\}/g);
@@ -854,7 +862,7 @@ function order() {
   const body = `<div class="band"><div class="wrap band-in narrow"><p class="crumb"><a href="/">トップ</a> ／ <a href="/pages/shaft">Vibes Carbon Shaft</a></p>
 <div class="ph"><h1>Vibes Carbon Shaft をつくる</h1><p>仕様を選んで、公式LINEで送信してください。スタッフがLINEでご注文内容を確認し、お届け先と振込先をご案内します。お支払いは銀行振込のみです（ご入金確認後に工場へ発注します）。カード決済は12月から対応予定です。</p></div>
 <span class="disp" style="font-size:52px;color:var(--lime)">¥25,000</span><span class="hero-sub">税込・送料込・刻印込み・納期3〜4週間</span></div></div>
-<main class="wrap narrow"><form class="form" style="padding-top:20px" id="vb-order" novalidate>
+<main class="wrap narrow">${shaftServiceNotice()}<form class="form" style="padding-top:20px" id="vb-order" novalidate>
 <div class="card pad form">
 ${sel('vb-len', 'length', '01 長さ', ['27in（68.6cm）標準', '28in（71.1cm）', '29in（73.7cm）', '30in（76.2cm）', '31in（78.7cm）'])}
 ${sel('vb-taper', 'taper', '02 テーパー', ['MELLOW（ストレート・ポケット向き）', 'JAZZY（コニカル・スリークッション向き）'])}
