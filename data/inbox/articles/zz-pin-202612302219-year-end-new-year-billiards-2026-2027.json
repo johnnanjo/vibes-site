@@ -1,0 +1,2341 @@
+{
+  "handle": "year-end-new-year-billiards-2026-2027",
+  "title": "【年末年始特集】2026→2027 ビリヤード場 営業店舗一覧",
+  "summary": "大晦日・元日・1/2・1/3に営業する店舗を都道府県別でチェック。公式情報を確認した39都道府県・136店舗を掲載。",
+  "tags": [
+    "特集",
+    "ビリヤード場",
+    "年末年始"
+  ],
+  "isPublished": true,
+  "publishedAt": "2026-12-30T13:19:00Z",
+  "updatedAt": "2026-12-30T13:19:00Z",
+  "blog": {
+    "handle": "news",
+    "title": "NEWS / 大会情報"
+  },
+  "image": null,
+  "holidayCount": 136,
+  "holidayPrefCount": 39,
+  "holidayDateCounts": [
+    134,
+    126,
+    134,
+    135
+  ],
+  "holidayRows": [
+    {
+      "name": "バグース銀座店",
+      "pref": "東京都",
+      "city": "中央区",
+      "group": "BAGUS",
+      "days": [
+        "15:00〜23:00",
+        "休業",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-12852",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース新橋店",
+      "pref": "東京都",
+      "city": "港区",
+      "group": "BAGUS",
+      "days": [
+        "13:00〜翌5:00",
+        "休業",
+        "13:00〜翌5:00",
+        "13:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13341",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース道玄坂店",
+      "pref": "東京都",
+      "city": "渋谷区",
+      "group": "BAGUS",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-11053",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バネバグース宮益坂店",
+      "pref": "東京都",
+      "city": "渋谷区",
+      "group": "BAGUS",
+      "days": [
+        "14:00〜翌5:00",
+        "休業",
+        "14:00〜翌5:00",
+        "14:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-12853",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース新宿靖国通り店",
+      "pref": "東京都",
+      "city": "新宿区",
+      "group": "BAGUS",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-12854",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース新宿西口店",
+      "pref": "東京都",
+      "city": "新宿区",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13332",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース池袋店",
+      "pref": "東京都",
+      "city": "豊島区",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-12855",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース池袋西口店",
+      "pref": "東京都",
+      "city": "豊島区",
+      "group": "BAGUS",
+      "days": [
+        "10:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-18950",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース上野店",
+      "pref": "東京都",
+      "city": "台東区",
+      "group": "BAGUS",
+      "days": [
+        "11:00〜翌6:00",
+        "12:00〜翌6:00",
+        "11:00〜翌6:00",
+        "11:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13316",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース秋葉原店",
+      "pref": "東京都",
+      "city": "千代田区",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13145",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース錦糸町店",
+      "pref": "東京都",
+      "city": "墨田区",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌7:00",
+        "12:00〜翌5:00",
+        "12:00〜翌7:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13421",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バネバグース赤坂見附店",
+      "pref": "東京都",
+      "city": "港区",
+      "group": "BAGUS",
+      "days": [
+        "14:00〜23:00",
+        "休業",
+        "休業",
+        "休業"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13342",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース吉祥寺店",
+      "pref": "東京都",
+      "city": "武蔵野市",
+      "group": "BAGUS",
+      "days": [
+        "10:00〜翌5:00",
+        "12:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-11201",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース町田東口店",
+      "pref": "東京都",
+      "city": "町田市",
+      "group": "BAGUS",
+      "days": [
+        "10:00〜翌5:00",
+        "12:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13649",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース川崎店",
+      "pref": "神奈川県",
+      "city": "川崎市",
+      "group": "BAGUS",
+      "days": [
+        "10:00〜翌5:00",
+        "12:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bagus-kawasaki",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース横浜西口店",
+      "pref": "神奈川県",
+      "city": "横浜市",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌7:00",
+        "12:00〜翌5:00",
+        "12:00〜翌7:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13834",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース大宮店",
+      "pref": "埼玉県",
+      "city": "さいたま市",
+      "group": "BAGUS",
+      "days": [
+        "13:00〜翌5:00",
+        "13:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-12856",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース所沢店",
+      "pref": "埼玉県",
+      "city": "所沢市",
+      "group": "BAGUS",
+      "days": [
+        "10:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00",
+        "10:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-10840",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース船橋店",
+      "pref": "千葉県",
+      "city": "船橋市",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌7:00",
+        "12:00〜翌5:00",
+        "12:00〜翌7:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース名古屋栄店",
+      "pref": "愛知県",
+      "city": "名古屋市",
+      "group": "BAGUS",
+      "days": [
+        "13:00〜翌5:00",
+        "17:00〜翌5:00",
+        "13:00〜翌5:00",
+        "13:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-19000",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バネバグース仙台店",
+      "pref": "宮城県",
+      "city": "仙台市",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌5:00",
+        "18:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-12857",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース梅田店",
+      "pref": "大阪府",
+      "city": "大阪市",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-19530",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース心斎橋店",
+      "pref": "大阪府",
+      "city": "大阪市",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌5:00",
+        "休業",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13733",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "バグース天神店",
+      "pref": "福岡県",
+      "city": "福岡市",
+      "group": "BAGUS",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://bagus-99.com/lp/new_end_year-timetable2026-2027/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13554",
+      "note": "年末年始の特別料金・貸切は店舗へ確認",
+      "extraSource": "https://www.bagus-99.com/shops/?act=search&co=b"
+    },
+    {
+      "name": "Link 西川口店",
+      "pref": "埼玉県",
+      "city": "川口市",
+      "group": "Link",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/nishikawaguchi/"
+    },
+    {
+      "name": "Link 和光市店",
+      "pref": "埼玉県",
+      "city": "和光市",
+      "group": "Link",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/wakou/"
+    },
+    {
+      "name": "Link 所沢店",
+      "pref": "埼玉県",
+      "city": "所沢市",
+      "group": "Link",
+      "days": [
+        "13:00〜翌5:00",
+        "13:00〜翌5:00",
+        "13:00〜翌5:00",
+        "13:00〜翌5:00"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/tokorozawa/"
+    },
+    {
+      "name": "Link 川越店",
+      "pref": "埼玉県",
+      "city": "川越市",
+      "group": "Link",
+      "days": [
+        "11:00〜翌4:30",
+        "11:00〜翌4:30",
+        "11:00〜翌4:30",
+        "11:00〜翌4:30"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/kawagoedonki"
+    },
+    {
+      "name": "Link 北千住店（3F）",
+      "pref": "東京都",
+      "city": "足立区",
+      "group": "Link",
+      "days": [
+        "12:00〜24:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜24:00"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/store/"
+    },
+    {
+      "name": "Link 松戸店",
+      "pref": "千葉県",
+      "city": "松戸市",
+      "group": "Link",
+      "days": [
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00",
+        "12:00〜翌5:00"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/matsudo"
+    },
+    {
+      "name": "Link 本八幡店",
+      "pref": "千葉県",
+      "city": "市川市",
+      "group": "Link",
+      "days": [
+        "14:00〜翌5:00",
+        "14:00〜翌5:00",
+        "14:00〜翌5:00",
+        "14:00〜翌2:00"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/motoyawata/"
+    },
+    {
+      "name": "Link つくば店",
+      "pref": "茨城県",
+      "city": "つくば市",
+      "group": "Link",
+      "days": [
+        "14:00〜翌5:00",
+        "14:00〜翌5:00",
+        "14:00〜翌5:00",
+        "14:00〜翌2:00"
+      ],
+      "source": "https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "期間中入店チャージ300円（会員含む）",
+      "extraSource": "https://orangeline.top/tsukuba"
+    },
+    {
+      "name": "REVE",
+      "pref": "東京都",
+      "city": "江戸川区",
+      "group": "個別店舗",
+      "days": [
+        "16:00〜翌4:00",
+        "16:00〜最長翌2:00",
+        "16:00〜最長翌2:00",
+        "16:00〜最長翌2:00"
+      ],
+      "source": "https://club-reve.jp/news/6420/",
+      "facility": "ポケット・キャロム",
+      "handle": "billiard-club-reve",
+      "note": "1/1〜3の最終受付24:00",
+      "extraSource": ""
+    },
+    {
+      "name": "セスパ上尾店",
+      "pref": "埼玉県",
+      "city": "上尾市",
+      "group": "個別店舗",
+      "days": [
+        "10:00〜22:00",
+        "12:00〜22:00",
+        "10:00〜翌3:00",
+        "8:00〜翌1:00"
+      ],
+      "source": "https://www.cespa.co.jp/info/businesshours-s/",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-13170",
+      "note": "12/29〜1/4 エクストラパックは毎日3台限定",
+      "extraSource": ""
+    },
+    {
+      "name": "ビリヤード ロリエ（ビッグバン）",
+      "pref": "神奈川県",
+      "city": "大和市",
+      "group": "個別店舗",
+      "days": [
+        "10:30〜18:00",
+        "休業",
+        "10:30〜翌2:00",
+        "10:30〜23:30"
+      ],
+      "source": "https://www.big-bang.co.jp/news/1660",
+      "facility": "ポケット・キャロム",
+      "handle": "bw-10807",
+      "note": "1/11までサービスタイム休止",
+      "extraSource": ""
+    },
+    {
+      "name": "インフィニティ",
+      "pref": "神奈川県",
+      "city": "横須賀市",
+      "group": "個別店舗",
+      "days": [
+        "休業",
+        "14:00〜翌4:00",
+        "14:00〜翌4:00",
+        "14:00〜翌4:00"
+      ],
+      "source": "https://www.billiard-infinity.com/",
+      "facility": "ビリヤード・ダーツ",
+      "handle": "bw-10731",
+      "note": "",
+      "extraSource": ""
+    },
+    {
+      "name": "イーアールスポーツ（アミューズエリア）",
+      "pref": "千葉県",
+      "city": "千葉市",
+      "group": "個別店舗",
+      "days": [
+        "10:00〜16:00",
+        "休業",
+        "10:00〜16:00",
+        "10:00〜16:00"
+      ],
+      "source": "https://www.er-sports.com/html/page103.html",
+      "facility": "ビリヤード設置店",
+      "handle": "bw-19320",
+      "note": "営業日の最終受付15:30",
+      "extraSource": ""
+    },
+    {
+      "name": "Billiards JIN -神-",
+      "pref": "愛知県",
+      "city": "名古屋市",
+      "group": "個別店舗",
+      "days": [
+        "13:00〜22:00",
+        "13:00〜翌3:00",
+        "9:00〜翌3:00",
+        "9:00〜翌1:00"
+      ],
+      "source": "https://www.billiards-jin.com/news/%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E3%82%A6%E3%82%A3%E3%83%BC%E3%82%AF%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "facility": "ポケット・キャロム・スヌーカー",
+      "handle": "bw-11659",
+      "note": "",
+      "extraSource": ""
+    },
+    {
+      "name": "B-DAMA",
+      "pref": "静岡県",
+      "city": "浜松市",
+      "group": "個別店舗",
+      "days": [
+        "14:00〜22:00",
+        "休業",
+        "14:00〜翌1:00",
+        "14:00〜翌1:00"
+      ],
+      "source": "https://b-dama.jimdofree.com/",
+      "facility": "ビリヤード・ダーツ",
+      "handle": "",
+      "note": "",
+      "extraSource": ""
+    },
+    {
+      "name": "藤枝グランドボウル",
+      "pref": "静岡県",
+      "city": "藤枝市",
+      "group": "個別店舗",
+      "days": [
+        "9:00〜翌2:00",
+        "9:00〜翌2:00",
+        "9:00〜翌2:00",
+        "9:00〜翌2:00"
+      ],
+      "source": "https://www.grandbowl.jp/fujieda/",
+      "facility": "施設営業時間・ビリヤード設置",
+      "handle": "",
+      "note": "個別ビリヤード利用時間は来店前確認",
+      "extraSource": ""
+    },
+    {
+      "name": "アンセーズ（un-Seize）",
+      "pref": "大阪府",
+      "city": "大阪市",
+      "group": "個別店舗",
+      "days": [
+        "休業",
+        "休業",
+        "休業",
+        "15:00〜23:00"
+      ],
+      "source": "https://www.un-seize.com/index",
+      "facility": "ビリヤード専門店",
+      "handle": "bw-13603",
+      "note": "1/3は通常営業時間、最終入店22:00。ノーゲストの場合は早期閉店あり",
+      "extraSource": ""
+    },
+    {
+      "name": "アップルナイン",
+      "pref": "福岡県",
+      "city": "大野城市",
+      "group": "個別店舗",
+      "days": [
+        "11:30〜翌4:00",
+        "休業",
+        "11:30〜翌4:00",
+        "11:30〜翌4:00"
+      ],
+      "source": "https://fukutama.com/applenine/",
+      "facility": "ビリヤード・ダーツ",
+      "handle": "",
+      "note": "公式案内の定休日は1/1。その他は通常時間",
+      "extraSource": ""
+    },
+    {
+      "name": "自遊空間 SELF恵庭住吉店",
+      "pref": "北海道",
+      "city": "恵庭市",
+      "group": "自遊空間",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://jiqoo.jp/shop/9931657/",
+      "facility": "ビリヤード設置店",
+      "handle": "",
+      "note": "年末年始は特別料金・セルフ入店",
+      "extraSource": ""
+    },
+    {
+      "name": "JOYJOY 信州中野店",
+      "pref": "長野県",
+      "city": "中野市",
+      "group": "JOYJOY",
+      "days": [
+        "9:00〜翌6:00",
+        "9:00〜翌6:00",
+        "9:00〜翌6:00",
+        "9:00〜翌6:00"
+      ],
+      "source": "https://www.joyjoy.co.jp/store/view/Shinshu-Nakano",
+      "facility": "施設営業時間・ビリヤード設置",
+      "handle": "",
+      "note": "",
+      "extraSource": ""
+    },
+    {
+      "name": "JOYJOY 東海名和店",
+      "pref": "愛知県",
+      "city": "東海市",
+      "group": "JOYJOY",
+      "days": [
+        "9:00〜翌6:00",
+        "9:00〜翌6:00",
+        "9:00〜翌6:00",
+        "9:00〜翌6:00"
+      ],
+      "source": "https://www.joyjoy.co.jp/store/view/Tokai-Nawa",
+      "facility": "施設営業時間・ビリヤード設置",
+      "handle": "",
+      "note": "",
+      "extraSource": ""
+    },
+    {
+      "name": "ラウンドワン 仙台苦竹店",
+      "pref": "宮城県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13478",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 大宮店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-10830",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン わらび店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-10907",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 草加店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13469",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン さいたま・鴻巣店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13471",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 南砂店",
+      "pref": "東京都",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-10983",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 板橋店",
+      "pref": "東京都",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード・スポッチャ（施設営業時間）",
+      "handle": "bw-12996",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 横浜綱島店",
+      "pref": "神奈川県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-10692",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 横浜駅西口店",
+      "pref": "神奈川県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-10681",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 千種店",
+      "pref": "愛知県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-11630",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 富士店",
+      "pref": "静岡県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13462",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 京都河原町店",
+      "pref": "京都府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-11826",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 三宮駅前店",
+      "pref": "兵庫県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12138",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン JR尼崎駅前店",
+      "pref": "兵庫県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12164",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 伊丹店",
+      "pref": "兵庫県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12171",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 加古川店",
+      "pref": "兵庫県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12192",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 姫路飾磨店",
+      "pref": "兵庫県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12195",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 東淀川店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-11896",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 豊中店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-11997",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 守口店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12024",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 東大阪店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12039",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 博多・半道橋店",
+      "pref": "福岡県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード・スポッチャ（施設営業時間）",
+      "handle": "bw-13456",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 大野城店",
+      "pref": "福岡県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13457",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 青森店",
+      "pref": "青森県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13057",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン さいたま・上里店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13470",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 市原店",
+      "pref": "千葉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13472",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 習志野店",
+      "pref": "千葉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード・スポッチャ（施設営業時間）",
+      "handle": "bw-13473",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 市川鬼高店",
+      "pref": "千葉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13474",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 町田店",
+      "pref": "東京都",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-12960",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 府中本町駅前店",
+      "pref": "東京都",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13186",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 静岡・駿河店",
+      "pref": "静岡県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13463",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン モレラ岐阜店",
+      "pref": "岐阜県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13464",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 京都伏見店",
+      "pref": "京都府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード・スポッチャ（施設営業時間）",
+      "handle": "bw-12862",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 城東放出店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード・スポッチャ（施設営業時間）",
+      "handle": "bw-13446",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 高槻店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード・スポッチャ（施設営業時間）",
+      "handle": "bw-13448",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 堺中央環状店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード・スポッチャ（施設営業時間）",
+      "handle": "bw-13449",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 岸和田店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13450",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 梅田店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13451",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 広島店",
+      "pref": "広島県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13460",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 福山店",
+      "pref": "広島県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13459",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 徳島・万代店",
+      "pref": "徳島県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13306",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 高知店",
+      "pref": "高知県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13452",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 沖縄・南風原店",
+      "pref": "沖縄県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "ビリヤード（施設営業時間）",
+      "handle": "bw-13454",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 函館店",
+      "pref": "北海道",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 旭川店",
+      "pref": "北海道",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 札幌北21条店",
+      "pref": "北海道",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 札幌・白石本通店",
+      "pref": "北海道",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 盛岡店",
+      "pref": "岩手県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 仙台泉店",
+      "pref": "宮城県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 秋田店",
+      "pref": "秋田県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 福島店",
+      "pref": "福島県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 郡山店",
+      "pref": "福島県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 金沢店",
+      "pref": "石川県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 新潟店",
+      "pref": "新潟県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 長野店",
+      "pref": "長野県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 宇都宮店",
+      "pref": "栃木県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 前橋店",
+      "pref": "群馬県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 朝霞店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 上尾店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン さいたま・栗橋店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 入間店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00",
+        "8:00〜翌6:00"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン ららぽーと新三郷店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 所沢店",
+      "pref": "埼玉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン アリオ柏",
+      "pref": "千葉県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン ダイバーシティ東京 プラザ店",
+      "pref": "東京都",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "bw-13476",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 武蔵村山店",
+      "pref": "東京都",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "bw-12995",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 川崎大師店",
+      "pref": "神奈川県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン さいか屋横須賀店",
+      "pref": "神奈川県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 中川1号線店",
+      "pref": "愛知県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "bw-13461",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 名古屋西春店",
+      "pref": "愛知県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 半田店",
+      "pref": "愛知県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 豊橋店",
+      "pref": "愛知県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン ヨロッカ春日井店",
+      "pref": "愛知県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 浜松店",
+      "pref": "静岡県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン みえ・川越IC店",
+      "pref": "三重県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 津・高茶屋店",
+      "pref": "三重県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "bw-13465",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 浜大津アーカス店",
+      "pref": "滋賀県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 堺駅前店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 千日前店",
+      "pref": "大阪府",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 奈良 ミ・ナーラ店",
+      "pref": "奈良県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 和歌山店",
+      "pref": "和歌山県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 岡山妹尾店",
+      "pref": "岡山県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 高松店",
+      "pref": "香川県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 松山店",
+      "pref": "愛媛県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "bw-13453",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 小倉店",
+      "pref": "福岡県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 佐賀店",
+      "pref": "佐賀県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 大分店",
+      "pref": "大分県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 熊本店",
+      "pref": "熊本県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 宮崎店",
+      "pref": "宮崎県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 鹿児島宇宿店",
+      "pref": "鹿児島県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    },
+    {
+      "name": "ラウンドワン 沖縄・宜野湾店",
+      "pref": "沖縄県",
+      "city": "",
+      "group": "ROUND1",
+      "days": [
+        "24時間",
+        "24時間",
+        "24時間",
+        "24時間"
+      ],
+      "source": "https://www.round1.co.jp/service/2026_2027/time01.html",
+      "facility": "スポッチャ内ビリヤード（施設営業時間）",
+      "handle": "",
+      "note": "店舗・施設の営業時間。各設備の受付・利用制限は店舗確認",
+      "extraSource": "https://www.round1.co.jp/service/2026_2027/time02.html"
+    }
+  ],
+  "body": "<style>\n#holiday-guide{color:var(--ink,#171A22);line-height:1.55}\n#holiday-guide *{box-sizing:border-box}\n#holiday-guide .hg-lead{background:linear-gradient(120deg,#171A22,#2C3D35);color:#fff;border-radius:16px;padding:18px;margin:0 0 18px}\n#holiday-guide .hg-lead strong{font-size:clamp(25px,5vw,40px);color:#C0FC09;line-height:1.2;display:block}\n#holiday-guide .hg-lead p{margin:6px 0;color:#fff}\n#holiday-guide .hg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}\n#holiday-guide .hg-stat{border:1px solid #DFE5D5;border-radius:9px;padding:9px 5px;text-align:center;background:#F3F4EF}\n#holiday-guide .hg-stat b{font-size:22px;display:block;color:#171A22}\n#holiday-guide .hg-region-nav{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}\n#holiday-guide .hg-region-nav a{display:inline-flex;padding:9px 12px;border-radius:99px;background:#171A22;color:#fff;text-decoration:none;font-weight:700;font-size:13px}\n#holiday-guide .hg-pref{margin:9px 0;border:1px solid #D8DED0;border-radius:12px;background:#fff;overflow:hidden}\n#holiday-guide .hg-pref summary{padding:12px 11px;cursor:pointer;font-size:15px;font-weight:800;background:#F3F4EF;color:#171A22}\n#holiday-guide .hg-pref summary span{float:right;color:#52604C;font-size:12px;white-space:nowrap}\n#holiday-guide .hg-shop{padding:11px;border-top:1px solid #E5E7E1}\n#holiday-guide .hg-shop h4{margin:0 0 3px;font-size:15px;font-weight:900;line-height:1.4;color:#171A22}\n#holiday-guide .hg-meta{font-size:11px;color:#59635B;margin:0 0 7px}\n#holiday-guide .hg-day{padding:5px 4px;min-width:0;border-radius:6px;background:#F0F6E7;color:#171A22;text-align:center;line-height:1.33}\n#holiday-guide .hg-day small{display:block;color:#596546;font-size:11px}\n#holiday-guide .hg-day b{display:block;font-size:12px;word-break:normal;overflow-wrap:anywhere}\n#holiday-guide .hg-day.hg-closed{background:#F0F0F0;color:#707070}\n#holiday-guide .hg-day.hg-closed small{color:#707070}\n#holiday-guide .hg-note{font-size:12px;color:#4E5650;margin:7px 0 2px}\n#holiday-guide .hg-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:5px;font-size:12px}\n#holiday-guide .hg-links a{font-weight:700;color:#17633A;overflow-wrap:anywhere}\n#holiday-guide .hg-src{font-size:12px;overflow-wrap:anywhere}\n@media(max-width:440px){#holiday-guide .hg-lead{padding:15px}#holiday-guide .hg-shop .hg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#holiday-guide .hg-stat{padding:6px 2px}#holiday-guide .hg-stat b{font-size:18px}#holiday-guide .hg-stat small{font-size:11px}#holiday-guide .hg-pref summary{font-size:14px}#holiday-guide .hg-pref summary span{float:none;margin-left:5px}}\n</style><div id=\"holiday-guide\">\n<div class=\"hg-lead\"><strong>136店舗・39都道府県</strong><p>2026年12月31日(木)〜2027年1月3日(日)</p><p>撞き納めも撞き初めも。公式の営業案内とビリヤード設備を確認した店舗を、日別にまとめました。</p></div>\n<div class=\"hg-grid\" aria-label=\"日別営業予定店舗数\"><div class=\"hg-stat\"><small>12/31(木)</small><b>134<small> 店</small></b></div><div class=\"hg-stat\"><small>1/1(金)</small><b>126<small> 店</small></b></div><div class=\"hg-stat\"><small>1/2(土)</small><b>134<small> 店</small></b></div><div class=\"hg-stat\"><small>1/3(日)</small><b>135<small> 店</small></b></div></div>\n<p><b>最終確認：2026年12月30日</b>。全国すべての店舗を網羅したものではありません。時間は各店舗が案内する日本時間です。翌日終了は「翌」と表記。ラウンドワン等の複合施設は店舗・施設の営業時間であり、ビリヤード台の利用時間・最終受付・満席・入場制限は各店舗に確認してください。</p>\n<p><b>見方：</b>下のエリアを押し、都道府県名をタップすると全店舗の4日分を表示します。休業日も明示しています。</p>\n<nav class=\"hg-region-nav\" aria-label=\"エリアから探す\"><a href=\"#holiday-area-1\">北海道・東北 13店</a><a href=\"#holiday-area-2\">関東 59店</a><a href=\"#holiday-area-3\">中部 21店</a><a href=\"#holiday-area-4\">近畿 24店</a><a href=\"#holiday-area-5\">中国・四国 7店</a><a href=\"#holiday-area-6\">九州・沖縄 12店</a></nav><section id=\"holiday-area-1\" style=\"scroll-margin-top:92px\"><h2>北海道・東北</h2><details class=\"hg-pref\"><summary>北海道<span>5店・元日 5店</span></summary><div class=\"hg-shop\"><h4>自遊空間 SELF恵庭住吉店</h4><p class=\"hg-meta\">恵庭市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><p class=\"hg-note\">年末年始は特別料金・セルフ入店</p><div class=\"hg-links\"><a href=\"https://jiqoo.jp/shop/9931657/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 旭川店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 札幌・白石本通店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 札幌北21条店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 函館店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>青森県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 青森店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13057/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>岩手県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 盛岡店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>宮城県<span>3店・元日 3店</span></summary><div class=\"hg-shop\"><h4>バネバグース仙台店</h4><p class=\"hg-meta\">仙台市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>18:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-12857/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 仙台苦竹店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13478/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 仙台泉店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>秋田県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 秋田店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>福島県<span>2店・元日 2店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 郡山店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 福島店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details></section><section id=\"holiday-area-2\" style=\"scroll-margin-top:92px\"><h2>関東</h2><details class=\"hg-pref\"><summary>茨城県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>Link つくば店</h4><p class=\"hg-meta\">つくば市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>14:00〜翌2:00</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/tsukuba\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div></details><details class=\"hg-pref\"><summary>栃木県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 宇都宮店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>群馬県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 前橋店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>8:00〜翌6:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>埼玉県<span>18店・元日 18店</span></summary><div class=\"hg-shop\"><h4>セスパ上尾店</h4><p class=\"hg-meta\">上尾市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:00〜22:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜22:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜翌3:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>8:00〜翌1:00</b></div></div><p class=\"hg-note\">12/29〜1/4 エクストラパックは毎日3台限定</p><div class=\"hg-links\"><a href=\"https://www.cespa.co.jp/info/businesshours-s/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"/pages/shop/bw-13170/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース所沢店</h4><p class=\"hg-meta\">所沢市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-10840/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース大宮店</h4><p class=\"hg-meta\">さいたま市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-12856/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>Link 所沢店</h4><p class=\"hg-meta\">所沢市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>13:00〜翌5:00</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/tokorozawa/\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>Link 西川口店</h4><p class=\"hg-meta\">川口市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/nishikawaguchi/\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>Link 川越店</h4><p class=\"hg-meta\">川越市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>11:00〜翌4:30</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>11:00〜翌4:30</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>11:00〜翌4:30</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>11:00〜翌4:30</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/kawagoedonki\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>Link 和光市店</h4><p class=\"hg-meta\">和光市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/wakou/\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン さいたま・栗橋店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン さいたま・鴻巣店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13471/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン さいたま・上里店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13470/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン ららぽーと新三郷店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン わらび店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-10907/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 所沢店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 上尾店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 草加店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>8:00〜翌6:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13469/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 大宮店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-10830/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 朝霞店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 入間店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>8:00〜翌6:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>千葉県<span>8店・元日 7店</span></summary><div class=\"hg-shop\"><h4>イーアールスポーツ（アミューズエリア）</h4><p class=\"hg-meta\">千葉市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:00〜16:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜16:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:00〜16:00</b></div></div><p class=\"hg-note\">営業日の最終受付15:30</p><div class=\"hg-links\"><a href=\"https://www.er-sports.com/html/page103.html\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"/pages/shop/bw-19320/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース船橋店</h4><p class=\"hg-meta\">船橋市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌7:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌7:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>Link 松戸店</h4><p class=\"hg-meta\">松戸市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/matsudo\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>Link 本八幡店</h4><p class=\"hg-meta\">市川市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>14:00〜翌2:00</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/motoyawata/\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン アリオ柏</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 市原店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13472/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 市川鬼高店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13474/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 習志野店</h4><p class=\"hg-meta\">ビリヤード・スポッチャ（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13473/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>東京都<span>22店・元日 18店</span></summary><div class=\"hg-shop\"><h4>REVE</h4><p class=\"hg-meta\">江戸川区｜ポケット・キャロム</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>16:00〜翌4:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>16:00〜最長翌2:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>16:00〜最長翌2:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>16:00〜最長翌2:00</b></div></div><p class=\"hg-note\">1/1〜3の最終受付24:00</p><div class=\"hg-links\"><a href=\"https://club-reve.jp/news/6420/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"/pages/shop/billiard-club-reve/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース吉祥寺店</h4><p class=\"hg-meta\">武蔵野市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-11201/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース錦糸町店</h4><p class=\"hg-meta\">墨田区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌7:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌7:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13421/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース銀座店</h4><p class=\"hg-meta\">中央区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>15:00〜23:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-12852/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース秋葉原店</h4><p class=\"hg-meta\">千代田区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13145/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース上野店</h4><p class=\"hg-meta\">台東区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>11:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>11:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>11:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13316/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース新橋店</h4><p class=\"hg-meta\">港区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>13:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13341/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース新宿西口店</h4><p class=\"hg-meta\">新宿区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13332/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース新宿靖国通り店</h4><p class=\"hg-meta\">新宿区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-12854/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース池袋西口店</h4><p class=\"hg-meta\">豊島区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-18950/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース池袋店</h4><p class=\"hg-meta\">豊島区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-12855/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース町田東口店</h4><p class=\"hg-meta\">町田市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13649/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース道玄坂店</h4><p class=\"hg-meta\">渋谷区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-11053/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バネバグース宮益坂店</h4><p class=\"hg-meta\">渋谷区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>14:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>14:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-12853/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バネバグース赤坂見附店</h4><p class=\"hg-meta\">港区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>14:00〜23:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day hg-closed\"><small>1/2(土)</small><b>休業</b></div><div class=\"hg-day hg-closed\"><small>1/3(日)</small><b>休業</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13342/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>Link 北千住店（3F）</h4><p class=\"hg-meta\">足立区｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜24:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜24:00</b></div></div><p class=\"hg-note\">期間中入店チャージ300円（会員含む）</p><div class=\"hg-links\"><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://orangeline.top/store/\" target=\"_blank\" rel=\"noopener\">設備案内</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン ダイバーシティ東京 プラザ店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13476/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 町田店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12960/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 南砂店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-10983/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 板橋店</h4><p class=\"hg-meta\">ビリヤード・スポッチャ（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12996/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 府中本町駅前店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13186/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 武蔵村山店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12995/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>神奈川県<span>8店・元日 7店</span></summary><div class=\"hg-shop\"><h4>インフィニティ</h4><p class=\"hg-meta\">横須賀市｜ビリヤード・ダーツ</p><div class=\"hg-grid\"><div class=\"hg-day hg-closed\"><small>12/31(木)</small><b>休業</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>14:00〜翌4:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>14:00〜翌4:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>14:00〜翌4:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.billiard-infinity.com/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"/pages/shop/bw-10731/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ビリヤード ロリエ（ビッグバン）</h4><p class=\"hg-meta\">大和市｜ポケット・キャロム</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:30〜18:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:30〜翌2:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:30〜23:30</b></div></div><p class=\"hg-note\">1/11までサービスタイム休止</p><div class=\"hg-links\"><a href=\"https://www.big-bang.co.jp/news/1660\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"/pages/shop/bw-10807/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース横浜西口店</h4><p class=\"hg-meta\">横浜市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌7:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌7:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13834/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース川崎店</h4><p class=\"hg-meta\">川崎市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>10:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>10:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bagus-kawasaki/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン さいか屋横須賀店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 横浜駅西口店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-10681/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 横浜綱島店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-10692/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 川崎大師店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details></section><section id=\"holiday-area-3\" style=\"scroll-margin-top:92px\"><h2>中部</h2><details class=\"hg-pref\"><summary>新潟県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 新潟店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>石川県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 金沢店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>長野県<span>2店・元日 2店</span></summary><div class=\"hg-shop\"><h4>JOYJOY 信州中野店</h4><p class=\"hg-meta\">中野市｜施設営業時間・ビリヤード設置</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>9:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>9:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>9:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>9:00〜翌6:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.joyjoy.co.jp/store/view/Shinshu-Nakano\" target=\"_blank\" rel=\"noopener\">公式営業案内</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 長野店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>岐阜県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン モレラ岐阜店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13464/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>静岡県<span>5店・元日 4店</span></summary><div class=\"hg-shop\"><h4>B-DAMA</h4><p class=\"hg-meta\">浜松市｜ビリヤード・ダーツ</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>14:00〜22:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>14:00〜翌1:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>14:00〜翌1:00</b></div></div><div class=\"hg-links\"><a href=\"https://b-dama.jimdofree.com/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a></div></div><div class=\"hg-shop\"><h4>藤枝グランドボウル</h4><p class=\"hg-meta\">藤枝市｜施設営業時間・ビリヤード設置</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>9:00〜翌2:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>9:00〜翌2:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>9:00〜翌2:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>9:00〜翌2:00</b></div></div><p class=\"hg-note\">個別ビリヤード利用時間は来店前確認</p><div class=\"hg-links\"><a href=\"https://www.grandbowl.jp/fujieda/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 静岡・駿河店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>8:00〜翌6:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13463/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 浜松店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 富士店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13462/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>愛知県<span>9店・元日 9店</span></summary><div class=\"hg-shop\"><h4>Billiards JIN -神-</h4><p class=\"hg-meta\">名古屋市｜ポケット・キャロム・スヌーカー</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>13:00〜22:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>13:00〜翌3:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>9:00〜翌3:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>9:00〜翌1:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.billiards-jin.com/news/%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E3%82%A6%E3%82%A3%E3%83%BC%E3%82%AF%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"/pages/shop/bw-11659/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース名古屋栄店</h4><p class=\"hg-meta\">名古屋市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>17:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>13:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>13:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-19000/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>JOYJOY 東海名和店</h4><p class=\"hg-meta\">東海市｜施設営業時間・ビリヤード設置</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>9:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>9:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>9:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>9:00〜翌6:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.joyjoy.co.jp/store/view/Tokai-Nawa\" target=\"_blank\" rel=\"noopener\">公式営業案内</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン ヨロッカ春日井店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 千種店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-11630/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 中川1号線店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13461/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 半田店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 豊橋店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 名古屋西春店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>三重県<span>2店・元日 2店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン みえ・川越IC店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 津・高茶屋店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13465/\">店舗情報</a></div></div></details></section><section id=\"holiday-area-4\" style=\"scroll-margin-top:92px\"><h2>近畿</h2><details class=\"hg-pref\"><summary>滋賀県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 浜大津アーカス店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>京都府<span>2店・元日 2店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 京都河原町店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-11826/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 京都伏見店</h4><p class=\"hg-meta\">ビリヤード・スポッチャ（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12862/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>大阪府<span>14店・元日 12店</span></summary><div class=\"hg-shop\"><h4>アンセーズ（un-Seize）</h4><p class=\"hg-meta\">大阪市｜ビリヤード専門店</p><div class=\"hg-grid\"><div class=\"hg-day hg-closed\"><small>12/31(木)</small><b>休業</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day hg-closed\"><small>1/2(土)</small><b>休業</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>15:00〜23:00</b></div></div><p class=\"hg-note\">1/3は通常営業時間、最終入店22:00。ノーゲストの場合は早期閉店あり</p><div class=\"hg-links\"><a href=\"https://www.un-seize.com/index\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"/pages/shop/bw-13603/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース心斎橋店</h4><p class=\"hg-meta\">大阪市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13733/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>バグース梅田店</h4><p class=\"hg-meta\">大阪市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-19530/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 岸和田店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13450/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 高槻店</h4><p class=\"hg-meta\">ビリヤード・スポッチャ（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13448/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 堺駅前店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 堺中央環状店</h4><p class=\"hg-meta\">ビリヤード・スポッチャ（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13449/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 守口店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12024/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 城東放出店</h4><p class=\"hg-meta\">ビリヤード・スポッチャ（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13446/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 千日前店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 東大阪店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12039/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 東淀川店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-11896/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 梅田店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13451/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 豊中店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-11997/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>兵庫県<span>5店・元日 5店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン JR尼崎駅前店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>8:00〜翌6:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>8:00〜翌6:00</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12164/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 伊丹店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12171/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 加古川店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12192/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 三宮駅前店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12138/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 姫路飾磨店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-12195/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>奈良県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 奈良 ミ・ナーラ店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>和歌山県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 和歌山店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details></section><section id=\"holiday-area-5\" style=\"scroll-margin-top:92px\"><h2>中国・四国</h2><details class=\"hg-pref\"><summary>岡山県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 岡山妹尾店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>広島県<span>2店・元日 2店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 広島店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13460/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 福山店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13459/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>徳島県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 徳島・万代店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13306/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>香川県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 高松店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>愛媛県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 松山店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13453/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>高知県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 高知店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13452/\">店舗情報</a></div></div></details></section><section id=\"holiday-area-6\" style=\"scroll-margin-top:92px\"><h2>九州・沖縄</h2><details class=\"hg-pref\"><summary>福岡県<span>5店・元日 4店</span></summary><div class=\"hg-shop\"><h4>アップルナイン</h4><p class=\"hg-meta\">大野城市｜ビリヤード・ダーツ</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>11:30〜翌4:00</b></div><div class=\"hg-day hg-closed\"><small>1/1(金)</small><b>休業</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>11:30〜翌4:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>11:30〜翌4:00</b></div></div><p class=\"hg-note\">公式案内の定休日は1/1。その他は通常時間</p><div class=\"hg-links\"><a href=\"https://fukutama.com/applenine/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a></div></div><div class=\"hg-shop\"><h4>バグース天神店</h4><p class=\"hg-meta\">福岡市｜ビリヤード設置店</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>12:00〜翌5:00</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>12:00〜翌5:00</b></div></div><p class=\"hg-note\">年末年始の特別料金・貸切は店舗へ確認</p><div class=\"hg-links\"><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">公式営業案内</a><a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">設備案内</a><a href=\"/pages/shop/bw-13554/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 小倉店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 大野城店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13457/\">店舗情報</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 博多・半道橋店</h4><p class=\"hg-meta\">ビリヤード・スポッチャ（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13456/\">店舗情報</a></div></div></details><details class=\"hg-pref\"><summary>佐賀県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 佐賀店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>熊本県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 熊本店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>大分県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 大分店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>宮崎県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 宮崎店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>鹿児島県<span>1店・元日 1店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 鹿児島宇宿店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div></details><details class=\"hg-pref\"><summary>沖縄県<span>2店・元日 2店</span></summary><div class=\"hg-shop\"><h4>ラウンドワン 沖縄・宜野湾店</h4><p class=\"hg-meta\">スポッチャ内ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a></div></div><div class=\"hg-shop\"><h4>ラウンドワン 沖縄・南風原店</h4><p class=\"hg-meta\">ビリヤード（施設営業時間）</p><div class=\"hg-grid\"><div class=\"hg-day\"><small>12/31(木)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/1(金)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/2(土)</small><b>24時間</b></div><div class=\"hg-day\"><small>1/3(日)</small><b>24時間</b></div></div><div class=\"hg-links\"><a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">公式 年末</a><a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">公式 年始</a><a href=\"/pages/shop/bw-13454/\">店舗情報</a></div></div></details></section><section class=\"hg-src\"><h2>公式情報・確認方法</h2><ul><li><a href=\"https://bagus-99.com/lp/new_end_year-timetable2026-2027/\" target=\"_blank\" rel=\"noopener\">BAGUS 年末年始営業時間</a> と <a href=\"https://www.bagus-99.com/shops/?act=search&amp;co=b\" target=\"_blank\" rel=\"noopener\">ビリヤード設備検索</a> を照合（営業のある24店）。</li><li><a href=\"https://orangeline.top/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B2026%E2%86%922027/\" target=\"_blank\" rel=\"noopener\">Link 年末年始営業案内</a> と <a href=\"https://orangeline.top/store/\" target=\"_blank\" rel=\"noopener\">店舗設備案内</a> を照合。</li><li>ラウンドワン：<a href=\"https://www.round1.co.jp/service/2026_2027/time01.html\" target=\"_blank\" rel=\"noopener\">年末</a>／<a href=\"https://www.round1.co.jp/service/2026_2027/time02.html\" target=\"_blank\" rel=\"noopener\">年始</a> の店舗営業時間と、<a href=\"https://www.round1.co.jp/service/billiard/table_shokai.html\" target=\"_blank\" rel=\"noopener\">ビリヤード台</a>／<a href=\"https://www.round1.co.jp/service/spo-cha/item/billiard.html\" target=\"_blank\" rel=\"noopener\">スポッチャ内ビリヤード</a> の設置店を突合（重複を除く91店）。</li><li>個別店舗・自遊空間・JOYJOYは各店舗の公式案内を参照。</li></ul><p>新しい情報をお持ちのお店の方は、<a href=\"/pages/contact/\">VIBESのお問い合わせ</a> から店舗名・日別営業時間・公式発表URLをお知らせください。掲載内容は変更になる場合があります。</p></section></div>"
+}
