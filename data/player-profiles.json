@@ -1,5 +1,5 @@
 {
- "_readme": "選手ページに出すプロフィール（本人から公式LINEで届き、運営者が確認したものだけ入れる）。キー＝選手名（大会の結果に載る表記）。項目：kana, en, kind（プロ／アマチュア）, org, shop, sponsor, pro_year, cls, cue, shaft, tip, titles[], world[], best, insta, x, yt, msg。入れた項目だけ表示される。",
+ "_readme": "選手ページに出すプロフィール（本人から公式LINEで届き、運営者が確認したものだけ入れる）。キー＝選手名（大会の結果に載る表記）。項目：kana, en, kind（プロ／アマチュア）, org, shop, sponsor, pro_year, cls, cue, shaft, tip, titles[], world[], best, insta, x, yt, msg。入れた項目だけ表示される。 foot＝特集ページのいちばん下の一文（運営者が作ったページのとき）。",
  "安藤達也": {
   "kana": "あんどう たつや",
   "en": "TATSUYA ANDO",
@@ -34,5 +34,38 @@
    "AMATEUR PLAYER",
    "3-CUSHION."
   ]
+ },
+ "加藤陽向": {
+  "en": "KATO",
+  "kind": "アマチュア",
+  "cls": "ジュニア（中学1年生）",
+  "titles": [
+   "2026年 第5回 BRIGHT MATSURI スリークッション・トーナメント 優勝（39名出場）"
+  ],
+  "best": "2026年 第5回 BRIGHT MATSURI　予選リーグから決勝まで5戦全勝。決勝は7イニングで持ち点に到達。",
+  "nums": [
+   {
+    "n": "1X",
+    "label": "TITLE",
+    "sub": "BRIGHT MATSURI 優勝"
+   },
+   {
+    "n": "5-0",
+    "label": "RECORD",
+    "sub": "大会5戦全勝"
+   },
+   {
+    "n": "JR",
+    "label": "CLASS",
+    "sub": "ジュニア・中学1年生"
+   }
+  ],
+  "feature": "street",
+  "tagline": [
+   "NEXT GENERATION",
+   "JUNIOR / 3-CUSHION."
+  ],
+  "msg": "中学1年。39人の頂点。物語は、まだ1ページ目。",
+  "foot": "VIBES に掲載した大会結果をもとに、運営が作成しました。"
  }
 }
