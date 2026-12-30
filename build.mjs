@@ -110,6 +110,26 @@ function annualScheduleBanner() {
 </a></section>`;
 }
 
+/* 2026年末年始限定特集。期限後のビルドではトップの枠だけ非表示、記事は保存する。 */
+function holidayGuideBanner() {
+  if (today < '2026-12-30' || today > '2027-01-03') return '';
+  const item = artsOf('news').find(a => a.handle === 'year-end-new-year-billiards-2026-2027');
+  if (!item || !Number.isSafeInteger(item.holidayCount) || !Number.isSafeInteger(item.holidayPrefCount) || item.holidayCount < 1 || item.holidayPrefCount < 1) return '';
+  return `<section aria-label="年末年始のビリヤード場営業特集" class="holiday-feature">
+<style>
+.holiday-feature{margin:0 0 16px}
+.holiday-feature a{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px 20px;border:1px solid #5D7050;border-radius:16px;text-decoration:none;background:radial-gradient(circle at 95% 10%,#38543A,transparent 70%),linear-gradient(120deg,#171A22,#23392A);color:#fff}
+.holiday-feature .holiday-copy{display:grid;gap:6px;min-width:0}
+.holiday-feature .holiday-tag{color:#C0FC09;font-size:12px;font-weight:900;letter-spacing:.12em}
+.holiday-feature strong{font-size:clamp(23px,4.4vw,39px);line-height:1.22;font-weight:900;color:white;word-break:normal}
+.holiday-feature small{color:#E2E7D9;font-size:13px;font-weight:700;line-height:1.45}
+.holiday-feature .holiday-cta{display:block;flex:0 0 auto;padding:10px 14px;border-radius:100px;background:#C0FC09;color:#171A22;font-weight:900;font-size:13px;white-space:nowrap}
+.holiday-feature a:focus-visible{outline:3px solid #C0FC09;outline-offset:3px}
+@media(max-width:520px){.holiday-feature a{align-items:flex-start;flex-direction:column;padding:15px;gap:10px}.holiday-feature strong{font-size:clamp(22px,6vw,30px)}.holiday-feature .holiday-cta{padding:7px 12px}}
+</style>
+<a href="${esc(item.url)}"><span class="holiday-copy"><span class="holiday-tag">SPECIAL ｜ 12/31〜1/3</span><strong>年末年始 ビリヤード場営業特集</strong><small>公式情報を確認：${item.holidayPrefCount}都道府県・${item.holidayCount}店舗<br>大晦日・元日・三が日の営業時間</small></span><span class="holiday-cta">お店を探す ›</span></a></section>`;
+}
+
 function home() {
   const [first, highlight] = official;
   const n1 = official.find((t) => t.homeNextOfficial === true && t.d === first?.d) || first;
@@ -168,6 +188,7 @@ a.yr26{box-sizing:border-box;position:relative;isolation:isolate;display:flex;al
 .yr26 .yart em{display:grid;place-items:center;width:46%;aspect-ratio:1;border-radius:50%;background:#fff9eb;color:#121a23;font:bold clamp(24px,3.6vw,46px)/1 Arial;text-decoration:underline}
 @media(max-width:680px){a.yr26{padding:17px 14px}.yr26 .ytag{font-size:10px}.yr26 .yart{width:210px;right:-68px;top:57%}.yr26 .yart i:first-child{left:35%;top:84%;width:17%}.yr26 .yart i:nth-child(2){top:-14%;left:54%}.yr26 .ysub{font-size:11px;max-width:75%}.yr26 .ytitle{font-size:clamp(19px,5.9vw,29px)}.yr26 .ycopy{gap:8px}.yr26 .ygo{font-size:12px;padding:7px 13px}}
 </style>
+${holidayGuideBanner()}
 <a class="yr26" href="/blogs/news/year-in-review-2026/">
 <span class="ycopy"><span class="ytag">VIBES  /  YEAR IN REVIEW</span><span class="ytitle"><b>2026</b>年間総決算</span><span class="ysub">VIBES TV｜公式戦の結果と年間ランキング</span><span class="ygo">動画を見る　▶　2分19秒</span></span>
 <span aria-hidden="true" class="yart"><i></i><i></i><i><em>9</em></i></span></a>
