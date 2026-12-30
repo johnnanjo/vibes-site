@@ -808,7 +808,7 @@ ${o.extra || ''}<section class="sec"><div class="sec-h"><h2>${o.h2}</h2></div><d
   }
   for (const h of ['tournament-form', 'tournament-entry']) {
     const p = pages[h];
-    put(`/pages/${h}`, page({ title: p.title, path: `/pages/${h}`, desc: '店舗様向け：ハウストーナメントをVIBESに無料で掲載できます。', body: `<div class="band"><div class="wrap band-in narrow"><div class="ph"><h1>${esc(p.title)}</h1><p>入力して送信するだけで、大会カレンダーと公式LINE配信に掲載されます。掲載は無料です。</p></div></div></div><main class="wrap narrow" style="padding-top:20px">${fixHtml(p.body)}</main>` }));
+    put(`/pages/${h}`, page({ title: p.title, path: `/pages/${h}`, desc: '店舗様向け：ハウストーナメントをVIBESに無料で掲載できます。', body: `<div class="band"><div class="wrap band-in narrow"><div class="ph"><h1>${esc(p.title)}</h1><p>送信すると受付番号が発行され、大会掲載処理が順次行われます。掲載は無料です。</p></div></div></div><main class="wrap narrow" style="padding-top:20px">${fixHtml(p.body)}</main>` }));
   }
 }
 
