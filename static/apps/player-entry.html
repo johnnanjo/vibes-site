@@ -104,7 +104,7 @@
 (function () {
   var f = document.getElementById('pe'), R = document.getElementById('peR'), M = document.getElementById('peM');
   if (!f) return;
-  var KEY = 'vibes-player-entry', HOOK = 'https://hook.eu1.make.com/rr8hm4xzn8h0kh8wywcg4j47myary3mk'; /* Make「VIBES 選手情報の登録」（9070126）。フォームの受付口＝ページに出る前提のアドレス */
+  var KEY = 'vibes-player-entry', HOOK = 'https://vibes-intake-preflight.mocotaro.chatgpt.site/live/player'; /* VIBES direct intake, Make-free after approved cutover */
   function val(n) { var e = f.elements[n]; if (!e) return ''; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) if (e[i].checked) return e[i].value; return ''; } return (e.value || '').trim(); }
   /* 途中まで書いた内容は、この端末の中だけに残す（送信はしない） */
   try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(s).forEach(function (k) { var e = f.elements[k]; if (!e) return; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) e[i].checked = e[i].value === s[k]; } else if (e.type !== 'checkbox') e.value = s[k]; }); } catch (e) {}
@@ -126,19 +126,40 @@
     var data = { consent: true }; ['name', 'kana', 'en', 'disc', 'kind', 'org', 'shop', 'sponsor', 'pro_year', 'cls', 'cue', 'shaft', 'tip', 'titles', 'world', 'best', 'insta', 'x', 'yt', 'msg'].forEach(function (k) { var x = val(k); if (x) data[k] = x; });
     if (val('sex') === '男性') data.feature = 'street'; /* 性別そのものは送らない（デザインの種類だけ） */
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '送信中…';
-    var send = HOOK ? fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ payload: JSON.stringify(data), hp: val('hp') || undefined }) }).then(function (r) { if (!r.ok) throw 0; return true; }).catch(function () { return false; }) : Promise.resolve(false);
-    send.then(function (ok) {
+    // Keep the same submission ID after a lost response or retry. Never send automatically to a second intake.
+    var send = (async function () {
+      var fingerprint = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(data))))).map(function (x) { return x.toString(16).padStart(2,'0'); }).join('');
+      var draft = null;
+      try { draft = JSON.parse(localStorage.getItem(KEY + '-submission') || 'null'); } catch (e) {}
+      if (!draft || draft.fingerprint !== fingerprint || !draft.id) {
+        draft = { fingerprint: fingerprint, id: crypto.randomUUID() };
+        try { localStorage.setItem(KEY + '-submission', JSON.stringify(draft)); } catch (e) {}
+      }
+      var r = await fetch(HOOK, { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ submissionId:draft.id, payload:JSON.stringify(data), hp:val('hp') || undefined }) });
+      var j = await r.json();
+      if (j.accepted === true && (j.state === 'VERIFIED' || j.state === 'PENDING' || j.state === 'HOLD')) return j;
+      if (j.accepted === false && ['INVALID','RATE_LIMITED','DISABLED','CONFLICT'].indexOf(j.state) >= 0) return {accepted:false,state:j.state};
+      return {state:'UNKNOWN'};
+    })().catch(function () { return {state:'UNKNOWN'}; });
+    send.then(function (outcome) {
+    var ok = outcome.accepted === true;
     btn.disabled = false; btn.textContent = '登録する';
     R.innerHTML = '';
     if (ok) {
       var d = document.createElement('div'); d.className = 'v';
-      var h = document.createElement('b'); h.textContent = '登録しました。ありがとうございます。'; d.appendChild(h);
-      var t = document.createElement('p'); t.className = 'note'; t.style.color = 'inherit'; t.textContent = '数分でサイトに掲載されます。選手ページ：vibesbilliards.com/pages/player/' + val('name').replace(/[\s　]/g, '') + '（大会の結果がすでに載っている方は、その選手ページに追加されます）。内容を直したいときは、もう一度このフォームから送ってください。削除は公式LINE（@361mehjz）で受け付けます。'; d.appendChild(t);
+      var h = document.createElement('b'); h.textContent = outcome.state === 'VERIFIED' ? '登録しました。ありがとうございます。' : '受付が完了しました。反映確認をお待ちください。'; d.appendChild(h);
+      var t = document.createElement('p'); t.className = 'note'; t.style.color = 'inherit'; t.textContent = (outcome.state === 'VERIFIED' ? 'サイトへの掲載まで数分かかる場合があります。選手ページ：vibesbilliards.com/pages/player/' + val('name').replace(/[\s　]/g, '') : '自動確認の完了後にサイトへ反映します。同じ内容を再送する必要はありません。') + '。内容を直したいときは、もう一度このフォームから送ってください。削除は公式LINE（@361mehjz）で受け付けます。'; d.appendChild(t);
       R.appendChild(d); R.hidden = false; R.scrollIntoView({ behavior: 'smooth', block: 'start' }); try { localStorage.removeItem(KEY); } catch (e) {}
       return;
     }
+    if (outcome.state === 'UNKNOWN' || outcome.state === 'CONFLICT') {
+      var uncertain = document.createElement('div'); uncertain.className = 'v';
+      var uh = document.createElement('b'); uh.textContent = '受付の確認ができませんでした。'; uncertain.appendChild(uh);
+      var up = document.createElement('p'); up.textContent = '内容を変えずに、もう一度「登録する」を押してください。重複登録を防ぐため、公式LINEへの二重送信はしないでください。'; uncertain.appendChild(up);
+      R.appendChild(uncertain); R.hidden = false; R.scrollIntoView({behavior:'smooth',block:'start'}); return;
+    }
     var v = document.createElement('div'); v.className = 'v';
-    var b = document.createElement('b'); b.textContent = '送信できませんでした。この内容を、公式LINEで送ってください'; v.appendChild(b);
+    var b = document.createElement('b'); b.textContent = '受付できませんでした。入力内容をご確認ください。公式LINEでもご相談いただけます。'; v.appendChild(b);
     var pre = document.createElement('pre'); pre.textContent = msg; v.appendChild(pre);
     var act = document.createElement('div'); act.className = 'act';
     var a = document.createElement('a'); a.className = 'btn btn-sm'; a.style.cssText = 'background:#06C755;color:#fff'; a.target = '_blank'; a.rel = 'noopener'; a.href = 'https://line.me/R/oaMessage/%40361mehjz/?' + encodeURIComponent(msg); a.textContent = '公式LINEで送る'; act.appendChild(a);
