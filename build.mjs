@@ -110,24 +110,21 @@ function annualScheduleBanner() {
 </a></section>`;
 }
 
-/* 2026年末年始限定特集。期限後のビルドではトップの枠だけ非表示、記事は保存する。 */
+/* 2027年新年営業特集。期限後はトップ枠を非表示、営業店舗の記事は保存する。 */
 function holidayGuideBanner() {
-  if (today < '2026-12-30' || today > '2027-01-03') return '';
+  if (today < '2027-01-01' || today > '2027-01-03') return '';
   const item = artsOf('news').find(a => a.handle === 'year-end-new-year-billiards-2026-2027');
   if (!item || !Number.isSafeInteger(item.holidayCount) || !Number.isSafeInteger(item.holidayPrefCount) || item.holidayCount < 1 || item.holidayPrefCount < 1) return '';
-  return `<section aria-label="年末年始のビリヤード場営業特集" class="holiday-feature">
+  return `<section aria-label="2027年 新年営業ビリヤード場特集" class="holiday-feature">
 <style>
 .holiday-feature{margin:0 0 16px}
-.holiday-feature a{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px 20px;border:1px solid #5D7050;border-radius:16px;text-decoration:none;background:radial-gradient(circle at 95% 10%,#38543A,transparent 70%),linear-gradient(120deg,#171A22,#23392A);color:#fff}
-.holiday-feature .holiday-copy{display:grid;gap:6px;min-width:0}
-.holiday-feature .holiday-tag{color:#C0FC09;font-size:12px;font-weight:900;letter-spacing:.12em}
-.holiday-feature strong{font-size:clamp(23px,4.4vw,39px);line-height:1.22;font-weight:900;color:white;word-break:normal}
-.holiday-feature small{color:#E2E7D9;font-size:13px;font-weight:700;line-height:1.45}
-.holiday-feature .holiday-cta{display:block;flex:0 0 auto;padding:10px 14px;border-radius:100px;background:#C0FC09;color:#171A22;font-weight:900;font-size:13px;white-space:nowrap}
-.holiday-feature a:focus-visible{outline:3px solid #C0FC09;outline-offset:3px}
-@media(max-width:520px){.holiday-feature a{align-items:flex-start;flex-direction:column;padding:15px;gap:10px}.holiday-feature strong{font-size:clamp(22px,6vw,30px)}.holiday-feature .holiday-cta{padding:7px 12px}}
+.holiday-feature a{display:block;border-radius:18px;overflow:hidden;border:1px solid #9A84B5;text-decoration:none;background:#EAD3FF;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.holiday-feature img{display:block;width:100%;height:auto}
+.holiday-feature a:focus-visible{outline:3px solid #C0FC09;outline-offset:4px}
 </style>
-<a href="${esc(item.url)}"><span class="holiday-copy"><span class="holiday-tag">SPECIAL ｜ 12/31〜1/3</span><strong>年末年始 ビリヤード場営業特集</strong><small>公式情報を確認：${item.holidayPrefCount}都道府県・${item.holidayCount}店舗<br>大晦日・元日・三が日の営業時間</small></span><span class="holiday-cta">お店を探す ›</span></a></section>`;
+<a href="${esc(item.url)}" aria-label="2027年1月1日から3日に営業するビリヤード場を探す。掲載 ${item.holidayPrefCount}都道府県・${item.holidayCount}店舗">
+<img src="https://cdn.shopify.com/s/files/1/0792/5533/9107/files/95840a59b802_vibes_2027_hero_45.jpg?v=1798744338" alt="VIBES BILLIARDS 2027 A HAPPY NEW YEAR。新年営業しているビリヤード場を探す" width="639" height="500" fetchpriority="high" decoding="async">
+</a></section>`;
 }
 
 function home() {
