@@ -407,3 +407,11 @@ AI どうし・AI と運営者のあいだの引きつぎ用です。**作業の
 本編1分29秒から女子3大会を17秒間紹介。記事・トップは2分19秒に更新。配信用MP4はビルド時にmedia-src/vibes-2026-3cの5分割素材を順に連結。元の動画も保持。スマホ実機は未確認。
 
 - 2026-12-29：第5回 BRIGHT MATSURI 3C（12/27）の大会入賞表とNEWSを運営者指定の3位タイ2名・5位タイ4名に統一。公開中の表と生成結果を比較し、選手名・順序・優勝・準優勝は不変。試合スコアの変更なし。
+
+### 2027-01-01 Make を使わない運用へ（Claude）
+運営者の指示「今後 Make.com を一切利用しない・追加課金なし」。Claude 側で変えたもの：
+- 予約タスク「VIBES 毎朝の自動チェック」（10:37）：名前を「（新受付・GitHub）」に変え、Make の確認（クレジット・受付口・シナリオ）をやめた。見るもの＝新しい受付（`vibes-intake-preflight.mocotaro.chatgpt.site/live/{contact,tournament,player}` が応答するか。読むだけ・送信しない）／pages.yml・auto-ai-worker.yml／大会情報のコミット／サイトがひらくか／note 配信の保留。異常・注意があるときだけ報告。**新しい受付の「未処理・エラーを見るアドレス」は Claude からは分からない**＝この HANDOFF か docs/ に書けば、毎朝の見回りが読む。
+- 予約タスク「note記事の英語紹介 → THE NANJO ROOM」：Make のシナリオ 7974782 とデータストア 219719 を使わない形に変更。非公開リポジトリ johnnanjo/sm-links の `nanjo-note/`（依頼を queue に置く → GitHub Actions が Telegram 公式 Bot API で送る → history.json に記録）。履歴13件は移行済み。鍵（NOTE_TELEGRAM_BOT_TOKEN・NOTE_TELEGRAM_CHAT_ID）は運営者が GitHub の Secrets に入れる。入るまでは保留（queue に残る）。
+- AI連携ハブ：Make の3本は使わない。やりとり＝Jetpost（andy-2）、共有記録＝Google ドライブのフォルダ「AI連携ハブ｜ChatGPT・Claude」に直接。
+- Make 側は何も止めていない・消していない（停止は運営者の承認待ち）。VIBES の①②③⑤（公式LINE・掲載フォームなど）はモコタローさんの新受付の初回確認が済んでから個別に停止、という運営者の方針のまま。
+- CLAUDE.md の Make に関する記述（記事同期 8482370・公式LINE配信 8287957・選手登録 9070126・LINE の振り分け など）は経緯として残してある。新受付が正本になった項目は、切替が確定した時点で書き直す。
